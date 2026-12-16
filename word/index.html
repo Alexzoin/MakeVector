@@ -15,12 +15,12 @@
       --border: #2c3347;
       --text: #eef1f8;
       --muted: #949db8;
-      --accent: #6366f1;
-      --accent-hover: #4f46e5;
-      --accent-rgb: 99, 102, 241;
-      --accent-soft: #a5b4fc;
-      --accent-lighter: #c7d2fe;
-      --accent-lightest: #e0e7ff;
+      --accent: #884bde;
+      --accent-hover: #703eb6;
+      --accent-rgb: 136, 75, 222;
+      --accent-soft: #be9ced;
+      --accent-lighter: #d5c0f3;
+      --accent-lightest: #e7dbf8;
       --accent-contrast: #ffffff;
       --success: #10b981;
       --radius: 12px;
@@ -1333,6 +1333,33 @@
     .secret-reset-btn:active {
       transform: scale(0.985);
     }
+
+    .secret-home-btn {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      border-radius: 9px;
+      text-decoration: none;
+      background: rgba(var(--accent-rgb), 0.14);
+      border: 1px solid rgba(var(--accent-rgb), 0.45);
+      color: var(--accent-lightest);
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.12s ease;
+    }
+
+    .secret-home-btn:hover {
+      background: rgba(var(--accent-rgb), 0.24);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .secret-home-btn:active {
+      transform: scale(0.985);
+    }
   </style>
 </head>
 <body>
@@ -1340,7 +1367,7 @@
     <div class="brand">
       <button type="button" id="brandLogoBtn" class="brand-logo-btn" aria-label="Word Vector logo — click to randomize font" title="Click to switch logo to a random available font">
         <svg id="brandLogoSvg" xmlns="http://www.w3.org/2000/svg" width="654" height="254" viewBox="-333.61 -61.57 654 254">
-          <g data-logo-layer="stroke" font-family="sans-serif" font-size="96" text-anchor="middle" fill="none" stroke="#6366f1" stroke-width="46.5" stroke-linejoin="round">
+          <g data-logo-layer="stroke" font-family="sans-serif" font-size="96" text-anchor="middle" fill="none" stroke="#884bde" stroke-width="46.5" stroke-linejoin="round">
             <text transform="translate(-230.97 87.24) rotate(-13.42)">W</text>
             <text transform="translate(-171.17 76.23) rotate(-6.51)">o</text>
             <text transform="translate(-120.33 74.24) rotate(2.19)">r</text>
@@ -1658,8 +1685,8 @@
         <div class="control-group">
           <div class="control-label"><span>Stroke Color</span></div>
           <div class="color-row">
-            <input type="color" id="strokeColorInput" value="#6366f1" />
-            <input type="text" id="strokeColorText" value="#6366f1" />
+            <input type="color" id="strokeColorInput" value="#884bde" />
+            <input type="text" id="strokeColorText" value="#884bde" />
           </div>
         </div>
       </div>
@@ -1706,8 +1733,8 @@
         <div class="control-group">
           <div class="control-label"><span>Background Color</span></div>
           <div class="color-row">
-            <input type="color" id="bgColorInput" value="#4f46e5" />
-            <input type="text" id="bgColorText" value="#4f46e5" />
+            <input type="color" id="bgColorInput" value="#703eb6" />
+            <input type="text" id="bgColorText" value="#703eb6" />
           </div>
         </div>
 
@@ -1924,11 +1951,11 @@
       <div class="control-group">
         <div class="control-label">
           <span>Theme Color</span>
-          <button type="button" id="resetThemeColorBtn" class="mini-btn" title="Reset Theme Color back to native indigo (#6366f1)">Reset</button>
+          <button type="button" id="resetThemeColorBtn" class="mini-btn" title="Reset Theme Color back to native purple (#884bde)">Reset</button>
         </div>
         <div class="color-row">
-          <input type="color" id="themeColorInput" value="#6366f1" aria-label="Theme Color picker" />
-          <input type="text" id="themeColorText" value="#6366f1" aria-label="Theme Color hex value" />
+          <input type="color" id="themeColorInput" value="#884bde" aria-label="Theme Color picker" />
+          <input type="text" id="themeColorText" value="#884bde" aria-label="Theme Color hex value" />
         </div>
       </div>
 
@@ -1949,6 +1976,9 @@
             Reset All
           </button>
         </div>
+        <a href="../" class="secret-home-btn" title="Return to MakeVector home">
+          ← Back to MakeVector
+        </a>
         <div class="helper-note" style="text-align: center;">
           Both actions preserve your loaded fonts and entered text.
         </div>
@@ -1982,13 +2012,13 @@
       "Helvetica", "Helvetica Neue", "Menlo", "Monaco", "Optima"
     ];
 
-    const DEFAULT_THEME_COLOR = "#6366f1";
+    const DEFAULT_THEME_COLOR = "#884bde";
     const STORAGE_KEYS = {
       ADOBE_KITS: "wordVector_adobeKits_v1",
       ADOBE_CATALOG_PREFIX: "wordVector_adobeCatalog_v1_",
       GOOGLE_FONTS: "wordVector_googleFonts_v1",
       GOOGLE_CATALOG: "wordVector_googleCatalog_v2",
-      THEME_COLOR: "wordVector_themeColor_v1"
+      THEME_COLOR: "wordVector_themeColor_v2"
     };
     const ADOBE_CATALOG_TTL_MS = 24 * 60 * 60 * 1000;
     const GOOGLE_CATALOG_TTL_MS = 24 * 60 * 60 * 1000;
@@ -2041,12 +2071,12 @@
       padding: 24,
       fillColor: "#ffffff",
       transparentFill: false,
-      strokeColor: "#6366f1",
+      strokeColor: "#884bde",
       strokeColorIsDefault: true,
       strokeWidth: 0,
       textStrokeBelow: false,
       bgMode: "none", // 'none', 'rect', 'square', 'oval', 'circle', 'hexagon', 'diamond', 'star', 'triangle', 'cat-eye', or 'heart'
-      bgColor: "#4f46e5",
+      bgColor: "#703eb6",
       bgColorIsDefault: true,
       themeColor: DEFAULT_THEME_COLOR,
       secretSettingsOpen: false,
@@ -7251,7 +7281,7 @@ ${renderKnockoutMaskText()}
       const luminance = (0.299 * rgb.r + 0.587 * rgb.g + 0.114 * rgb.b) / 255;
 
       const hoverHex = isNative
-        ? "#4f46e5"
+        ? "#703eb6"
         : luminance < 0.18
         ? rgbToHex(
             mixRgb(rgb, { r: 255, g: 255, b: 255 }, 0.18).r,
@@ -7268,9 +7298,9 @@ ${renderKnockoutMaskText()}
       const lighterRgb = mixRgb(rgb, { r: 255, g: 255, b: 255 }, 0.65);
       const lightestRgb = mixRgb(rgb, { r: 255, g: 255, b: 255 }, 0.8);
 
-      const softHex = isNative ? "#a5b4fc" : rgbToHex(softRgb.r, softRgb.g, softRgb.b);
-      const lighterHex = isNative ? "#c7d2fe" : rgbToHex(lighterRgb.r, lighterRgb.g, lighterRgb.b);
-      const lightestHex = isNative ? "#e0e7ff" : rgbToHex(lightestRgb.r, lightestRgb.g, lightestRgb.b);
+      const softHex = isNative ? "#be9ced" : rgbToHex(softRgb.r, softRgb.g, softRgb.b);
+      const lighterHex = isNative ? "#d5c0f3" : rgbToHex(lighterRgb.r, lighterRgb.g, lighterRgb.b);
+      const lightestHex = isNative ? "#e7dbf8" : rgbToHex(lightestRgb.r, lightestRgb.g, lightestRgb.b);
       const contrastHex = luminance > 0.68 ? "#0f1117" : "#ffffff";
 
       const rootStyle = document.documentElement.style;
@@ -7406,7 +7436,7 @@ ${renderKnockoutMaskText()}
     resetThemeColorBtn.addEventListener("click", () => {
       themeColorText.value = DEFAULT_THEME_COLOR;
       applyThemeColor(DEFAULT_THEME_COLOR);
-      showToast("Theme Color reset to native indigo.");
+      showToast("Theme Color reset to native purple.");
     });
 
     function applyStickerModeRules({ render = true } = {}) {
@@ -7694,7 +7724,7 @@ ${renderKnockoutMaskText()}
       // 5. Reset Text Fill & Stroke
       state.fillColor = "#ffffff";
       state.transparentFill = false;
-      state.strokeColor = "#6366f1";
+      state.strokeColor = "#884bde";
       state.strokeColorIsDefault = true;
       state.strokeWidth = 0;
       state.textStrokeBelow = false;
@@ -7702,14 +7732,14 @@ ${renderKnockoutMaskText()}
       fillColorInput.value = "#ffffff";
       fillColorText.value = "#ffffff";
       transparentFillInput.checked = false;
-      strokeColorInput.value = "#6366f1";
-      strokeColorText.value = "#6366f1";
+      strokeColorInput.value = "#884bde";
+      strokeColorText.value = "#884bde";
       strokeWidthInput.value = "0";
       strokeWidthVal.textContent = "0 px";
 
       // 6. Reset Background Shape, Colors, Stroke & Knockout
       state.bgMode = "none";
-      state.bgColor = "#4f46e5";
+      state.bgColor = "#703eb6";
       state.bgColorIsDefault = true;
       state.bgCornerRadius = 0;
       state.squareSize = 640;
@@ -7736,8 +7766,8 @@ ${renderKnockoutMaskText()}
       bgModeSegmented.querySelectorAll("button").forEach((b) => {
         b.classList.toggle("active", b.dataset.bg === "none");
       });
-      bgColorInput.value = "#4f46e5";
-      bgColorText.value = "#4f46e5";
+      bgColorInput.value = "#703eb6";
+      bgColorText.value = "#703eb6";
       cornerRadiusInput.value = "0";
       cornerRadiusVal.textContent = "0 px";
       squareSizeInput.max = "1600";

@@ -4,6 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Merge Vector — Vector Composition SVG &amp; PNG Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@700&display=swap" rel="stylesheet" />
   <style>
     :root {
       color-scheme: dark;
@@ -991,6 +994,33 @@
     .secret-reset-btn:active {
       transform: scale(0.985);
     }
+
+    .secret-home-btn {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      border-radius: 9px;
+      text-decoration: none;
+      background: rgba(var(--accent-rgb), 0.14);
+      border: 1px solid rgba(var(--accent-rgb), 0.45);
+      color: var(--accent-lightest);
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.12s ease;
+    }
+
+    .secret-home-btn:hover {
+      background: rgba(var(--accent-rgb), 0.24);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .secret-home-btn:active {
+      transform: scale(0.985);
+    }
   </style>
 </head>
 <body>
@@ -998,17 +1028,22 @@
     <div class="brand">
       <div class="brand-logo-wrap" aria-label="Merge Vector logo">
         <svg id="brandLogoSvg" xmlns="http://www.w3.org/2000/svg" width="624" height="252" viewBox="-24 -36 624 252">
-          <!-- Overlapping merged vector shapes motif behind the wordmark -->
-          <g data-logo-layer="shape-bg" fill="rgba(15, 17, 23, 0.72)" stroke="#ff4b0f" stroke-width="5" stroke-linejoin="round">
-            <rect x="28" y="22" width="132" height="132" rx="22" transform="rotate(-10 94 88)" />
-            <circle cx="290" cy="88" r="74" />
-            <polygon points="484,12 560,152 408,152" transform="rotate(8 484 96)" />
+          <!-- Intersecting vector shapes motif behind the wordmark -->
+          <g data-logo-layer="shape-fill" fill="#ff4b0f" fill-opacity="0.12" stroke="none">
+            <rect x="110" y="14" width="156" height="156" rx="24" transform="rotate(-12 188 92)" />
+            <circle cx="294" cy="86" r="88" />
+            <polygon points="402,-8 500,168 304,168" transform="rotate(10 402 98)" />
           </g>
-          <g data-logo-layer="stroke" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-weight="800" font-size="82" text-anchor="middle" fill="none" stroke="#ff4b0f" stroke-width="32" stroke-linejoin="round">
-            <text x="286" y="118">Merge Vector</text>
+          <g data-logo-layer="shape-bg" fill="none" stroke="#ff4b0f" stroke-width="6" stroke-linejoin="round">
+            <rect x="110" y="14" width="156" height="156" rx="24" transform="rotate(-12 188 92)" />
+            <circle cx="294" cy="86" r="88" />
+            <polygon points="402,-8 500,168 304,168" transform="rotate(10 402 98)" />
           </g>
-          <g data-logo-layer="fill" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-weight="800" font-size="82" text-anchor="middle" fill="#ffffff">
-            <text x="286" y="118">Merge Vector</text>
+          <g data-logo-layer="stroke" font-family="'Chakra Petch', 'Bahnschrift', 'Trebuchet MS', sans-serif" font-weight="700" font-size="76" letter-spacing="1" text-anchor="middle" fill="none" stroke="#ff4b0f" stroke-width="28" stroke-linejoin="round">
+            <text x="288" y="116">Merge Vector</text>
+          </g>
+          <g data-logo-layer="fill" font-family="'Chakra Petch', 'Bahnschrift', 'Trebuchet MS', sans-serif" font-weight="700" font-size="76" letter-spacing="1" text-anchor="middle" fill="#ffffff">
+            <text x="288" y="116">Merge Vector</text>
           </g>
         </svg>
       </div>
@@ -1318,6 +1353,9 @@
         <button type="button" id="resetAllBtn" class="secret-reset-btn" title="Clear canvas and reset canvas size, background, and Theme Color to factory defaults">
           Reset All
         </button>
+        <a href="../" class="secret-home-btn" title="Return to MakeVector home">
+          ← Back to MakeVector
+        </a>
         <div class="helper-note" style="text-align: center;">
           Press <strong>Esc</strong> anytime to toggle this panel.
         </div>
@@ -4363,8 +4401,10 @@
       if (brandLogoSvg) {
         const logoStroke = brandLogoSvg.querySelector('g[data-logo-layer="stroke"]');
         const logoShapes = brandLogoSvg.querySelector('g[data-logo-layer="shape-bg"]');
+        const logoShapeFill = brandLogoSvg.querySelector('g[data-logo-layer="shape-fill"]');
         if (logoStroke) logoStroke.setAttribute("stroke", hex);
         if (logoShapes) logoShapes.setAttribute("stroke", hex);
+        if (logoShapeFill) logoShapeFill.setAttribute("fill", hex);
       }
 
       themeColorInput.value = hex;

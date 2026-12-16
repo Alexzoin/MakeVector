@@ -1,0 +1,5 @@
+# Local URL shortcuts
+*.url
+
+# Markdown documentation / developer notes
+*.md
