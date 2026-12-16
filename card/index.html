@@ -1,0 +1,2924 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Card Vector — Precision Card Mask SVG &amp; PNG Studio</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0f1117;
+      --panel: #171a24;
+      --panel-2: #1f2433;
+      --border: #2c3347;
+      --text: #eef1f8;
+      --muted: #949db8;
+      --accent: #ff7ac1;
+      --accent-hover: #d1649e;
+      --accent-rgb: 255, 122, 193;
+      --accent-soft: #ffb6dd;
+      --accent-lighter: #ffd0e9;
+      --accent-lightest: #ffe4f3;
+      --accent-contrast: #0f1117;
+      --success: #10b981;
+      --radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      scrollbar-width: thin;
+      scrollbar-color: #2f364d #12151f;
+    }
+
+    *::-webkit-scrollbar {
+      width: 10px;
+      height: 10px;
+    }
+
+    *::-webkit-scrollbar-track {
+      background: #12151f;
+    }
+
+    *::-webkit-scrollbar-thumb {
+      background: #2f364d;
+      border-radius: 999px;
+      border: 2px solid #12151f;
+    }
+
+    *::-webkit-scrollbar-thumb:hover {
+      background: #465070;
+    }
+
+    *::-webkit-scrollbar-corner {
+      background: #12151f;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      padding: 8px 20px;
+      min-height: 48px;
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      flex-shrink: 0;
+      position: relative;
+      z-index: 30;
+      overflow: visible;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      min-width: 345px;
+      min-height: 30px;
+    }
+
+    .brand-logo-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      padding: 0;
+      border-radius: 10px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      position: absolute;
+      top: -10px;
+      left: 4px;
+      z-index: 40;
+      filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.45));
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+
+    .brand-logo-btn:hover {
+      background: transparent;
+      border-color: transparent;
+      transform: scale(1.03);
+      filter: drop-shadow(0 8px 22px rgba(var(--accent-rgb), 0.55));
+    }
+
+    .brand-logo-btn:active {
+      transform: scale(0.98);
+    }
+
+    .brand-logo-btn.is-static,
+    .brand-logo-btn.is-static:hover,
+    .brand-logo-btn.is-static:active {
+      cursor: default;
+      transform: none;
+      filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.45));
+    }
+
+    .brand-logo-btn svg {
+      display: block;
+      height: 138px;
+      width: auto;
+      overflow: visible;
+    }
+
+    .brand p {
+      font-size: 12px;
+      color: var(--muted);
+      margin-left: 356px;
+    }
+
+    @media (max-width: 1560px) {
+      .brand p {
+        display: none;
+      }
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .header-actions button {
+      padding: 6px 13px;
+      font-size: 12.5px;
+    }
+
+    .header-scale-select {
+      width: auto;
+      padding: 5px 9px;
+      font-size: 12px;
+      font-weight: 600;
+      border-radius: 8px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    button, .btn-label {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      color: var(--text);
+      padding: 9px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.15s ease;
+      user-select: none;
+    }
+
+    button:hover, .btn-label:hover {
+      border-color: #465070;
+      background: #262c3f;
+    }
+
+    button.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-contrast);
+    }
+
+    button.primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+      color: var(--accent-contrast);
+    }
+
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    main {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 400px 1fr;
+      min-height: 0;
+    }
+
+    .sidebar {
+      background: var(--panel);
+      border-right: 1px solid var(--border);
+      padding: 90px 20px 24px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      overflow-y: auto;
+      min-height: 0;
+    }
+
+    @media (max-width: 900px) {
+      body {
+        height: auto;
+        min-height: 100vh;
+        overflow: auto;
+      }
+      main {
+        grid-template-columns: 1fr;
+      }
+      .brand {
+        min-width: 0;
+      }
+      .brand-logo-btn {
+        position: static;
+      }
+      .brand-logo-btn svg {
+        height: 96px;
+      }
+      .sidebar {
+        padding: 20px;
+      }
+    }
+
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .control-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      gap: 8px;
+    }
+
+    .control-label span.val {
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+      text-transform: none;
+      white-space: nowrap;
+    }
+
+    .sub-card {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 12px;
+      background: rgba(var(--accent-rgb), 0.07);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    select {
+      width: 100%;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 9px 11px;
+      font-size: 14px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    input[type="number"] {
+      font-variant-numeric: tabular-nums;
+    }
+
+    input[type="text"]:focus,
+    input[type="number"]:focus,
+    select:focus {
+      border-color: var(--accent);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .color-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    input[type="color"] {
+      appearance: none;
+      width: 36px;
+      height: 36px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: transparent;
+      cursor: pointer;
+      padding: 2px;
+      flex-shrink: 0;
+    }
+
+    input[type="color"]::-webkit-color-swatch-wrapper {
+      padding: 0;
+    }
+
+    input[type="color"]::-webkit-color-swatch {
+      border: none;
+      border-radius: 5px;
+    }
+
+    .segmented {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: var(--panel-2);
+      padding: 3px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      gap: 2px;
+    }
+
+    .segmented.two {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .segmented button {
+      border: none;
+      background: transparent;
+      padding: 6px 8px;
+      font-size: 12px;
+      justify-content: center;
+      border-radius: 6px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .segmented button.active {
+      background: var(--accent);
+      color: var(--accent-contrast);
+    }
+
+    .mini-btn {
+      padding: 3px 8px;
+      font-size: 11px;
+      border-radius: 6px;
+      line-height: 1.2;
+    }
+
+    .mini-btn.active {
+      background: rgba(var(--accent-rgb), 0.25);
+      border-color: var(--accent);
+      color: var(--accent-lightest);
+    }
+
+    .preset-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .preset-chip {
+      padding: 4px 9px;
+      font-size: 11px;
+      border-radius: 999px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    .preset-chip:hover {
+      color: var(--text);
+      border-color: var(--accent);
+      background: rgba(var(--accent-rgb), 0.16);
+    }
+
+    .preset-chip.active {
+      background: rgba(var(--accent-rgb), 0.24);
+      border-color: var(--accent);
+      color: var(--accent-lightest);
+    }
+
+    .color-chip-swatch {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      flex-shrink: 0;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--text);
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .checkbox-row input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--accent);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .helper-note {
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .dim-input-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .dim-num-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dim-num-row input[type="number"] {
+      padding: 7px 9px;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+
+    .dim-unit {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    .sidebar-footer {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      gap: 8px;
+    }
+
+    .sidebar-footer button {
+      flex: 1;
+      justify-content: center;
+      padding: 8px 12px;
+      font-size: 12.5px;
+    }
+
+    .workspace {
+      display: flex;
+      flex-direction: column;
+      background: #0b0d12;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .workspace-toolbar {
+      padding: 12px 20px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(23, 26, 36, 0.75);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .badge.ok {
+      border-color: rgba(16, 185, 129, 0.4);
+      color: #6ee7b7;
+    }
+
+    .canvas-stage-wrap {
+      flex: 1;
+      position: relative;
+      display: flex;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .stage-overlay-controls {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .grid-toggle-btn {
+      padding: 6px 11px;
+      font-size: 12px;
+      border-radius: 999px;
+      background: rgba(23, 26, 36, 0.85);
+      border: 1px solid var(--border);
+      color: var(--text);
+      backdrop-filter: blur(6px);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+    }
+
+    .grid-toggle-btn:hover {
+      background: rgba(38, 44, 63, 0.95);
+      border-color: #465070;
+    }
+
+    .grid-toggle-btn.active {
+      background: rgba(15, 17, 23, 0.88);
+      border-color: var(--accent);
+      color: var(--accent-lightest);
+      box-shadow: 0 4px 14px rgba(15, 17, 23, 0.32);
+    }
+
+    .nine-slice-readout {
+      position: absolute;
+      bottom: 14px;
+      right: 14px;
+      z-index: 10;
+      display: none;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(15, 17, 23, 0.88);
+      border: 1px solid rgba(56, 189, 248, 0.55);
+      color: #e0f2fe;
+      font-size: 11.5px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      backdrop-filter: blur(6px);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+      pointer-events: none;
+    }
+
+    .nine-slice-readout.visible {
+      display: inline-flex;
+    }
+
+    .nine-slice-readout strong {
+      color: #38bdf8;
+      font-weight: 700;
+    }
+
+    .canvas-stage {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px;
+      overflow: hidden;
+      min-width: 0;
+      min-height: 0;
+      background-color: #0b0d12;
+      background-image:
+        linear-gradient(45deg, #191f2e 25%, transparent 25%),
+        linear-gradient(-45deg, #191f2e 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #191f2e 75%),
+        linear-gradient(-45deg, transparent 75%, #191f2e 75%);
+      background-size: 24px 24px;
+      background-position: 0 0, 0 12px, 12px -12px, -12px 0;
+    }
+
+    .canvas-stage.light-grid {
+      background-color: #ffffff;
+      background-image:
+        linear-gradient(45deg, #dfe4ee 25%, transparent 25%),
+        linear-gradient(-45deg, #dfe4ee 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #dfe4ee 75%),
+        linear-gradient(-45deg, transparent 75%, #dfe4ee 75%);
+    }
+
+    .svg-preview-container {
+      max-width: 100%;
+      max-height: 100%;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px dashed rgba(255, 255, 255, 0.16);
+      border-radius: 0;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      overflow: hidden;
+      transition: transform 0.15s ease;
+    }
+
+    .canvas-stage.light-grid .svg-preview-container {
+      border-color: rgba(15, 17, 23, 0.22);
+      box-shadow: 0 14px 36px rgba(15, 17, 23, 0.16);
+    }
+
+    .svg-preview-container svg {
+      display: block;
+      max-width: 100%;
+      max-height: 100%;
+    }
+
+    .code-drawer {
+      border-top: 1px solid var(--border);
+      background: var(--panel);
+      padding: 12px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .code-drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .code-drawer-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .code-drawer-controls .segmented {
+      display: inline-grid;
+      padding: 2px;
+    }
+
+    .code-drawer-controls .segmented button {
+      padding: 4px 10px;
+      font-size: 11.5px;
+      white-space: nowrap;
+    }
+
+    .code-drawer pre {
+      background: #0b0d12;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-family: "Cascadia Code", Consolas, monospace;
+      font-size: 12px;
+      color: var(--accent-soft);
+      max-height: 110px;
+      overflow: auto;
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+
+    .svg-mode-notice {
+      display: none;
+      padding: 7px 11px;
+      border-radius: 7px;
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      color: #fde68a;
+      font-size: 12px;
+      line-height: 1.4;
+    }
+
+    .tip-bar-btn {
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 400;
+      line-height: 1.35;
+      text-align: left;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: baseline;
+      gap: 6px;
+      max-width: 640px;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .tip-bar-btn:hover {
+      background: rgba(var(--accent-rgb), 0.12);
+      border-color: rgba(var(--accent-rgb), 0.3);
+      color: var(--text);
+    }
+
+    .tip-prefix {
+      font-weight: 800;
+      font-size: 14px;
+      color: var(--text);
+      flex-shrink: 0;
+      letter-spacing: 0.01em;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--panel-2);
+      border: 1px solid var(--accent);
+      color: var(--text);
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 100;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Secret Settings Modal (Esc) */
+    .secret-settings-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(10, 12, 18, 0.72);
+      backdrop-filter: blur(4px) grayscale(60%);
+      -webkit-backdrop-filter: blur(4px) grayscale(60%);
+    }
+
+    .secret-settings-overlay.open {
+      display: flex;
+    }
+
+    .secret-settings-modal {
+      width: min(410px, calc(100vw - 32px));
+      background: var(--panel);
+      border: 1px solid var(--accent);
+      border-radius: 14px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(var(--accent-rgb), 0.25);
+      padding: 18px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .secret-settings-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .secret-settings-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .secret-settings-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: 0.01em;
+    }
+
+    .secret-kbd {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .secret-close-btn {
+      padding: 4px 9px;
+      font-size: 14px;
+      line-height: 1;
+      border-radius: 7px;
+      color: var(--muted);
+    }
+
+    .secret-close-btn:hover {
+      color: var(--text);
+    }
+
+    .secret-toggle-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      cursor: pointer;
+      user-select: none;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .secret-toggle-card:hover {
+      border-color: var(--accent);
+    }
+
+    .secret-toggle-card input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      margin-top: 2px;
+      accent-color: var(--accent);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .secret-toggle-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .secret-toggle-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .secret-toggle-desc {
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    .secret-danger-section {
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .secret-actions-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .secret-danger-btn {
+      width: 100%;
+      justify-content: center;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      border-radius: 9px;
+      background: #dc2626;
+      border: 1px solid #ef4444;
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(220, 38, 38, 0.35);
+    }
+
+    .secret-danger-btn:hover {
+      background: #b91c1c;
+      border-color: #f87171;
+      color: #ffffff;
+      box-shadow: 0 6px 20px rgba(220, 38, 38, 0.5);
+    }
+
+    .secret-danger-btn:active {
+      transform: scale(0.985);
+    }
+
+    .secret-reset-btn {
+      width: 100%;
+      justify-content: center;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      border-radius: 9px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .secret-reset-btn:hover {
+      background: #262c3f;
+      border-color: #525f85;
+      color: #ffffff;
+    }
+
+    .secret-reset-btn:active {
+      transform: scale(0.985);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <button type="button" id="brandLogoBtn" class="brand-logo-btn is-static" aria-label="Card Vector logo" title="Card Vector">
+        <svg id="brandLogoSvg" xmlns="http://www.w3.org/2000/svg" width="624" height="252" viewBox="-24 -36 624 252">
+          <!-- Fanned card mask motif behind the wordmark -->
+          <g data-logo-layer="card-bg" fill="rgba(15, 17, 23, 0.72)" stroke="#ff7ac1" stroke-width="5" stroke-linejoin="round">
+            <g transform="translate(88 94) rotate(-13)">
+              <rect x="-52" y="-74" width="104" height="148" rx="18" />
+            </g>
+            <g transform="translate(278 90) rotate(2)">
+              <rect x="-54" y="-76" width="108" height="152" rx="18" />
+              <rect x="-40" y="-62" width="80" height="124" rx="10" fill="none" stroke-opacity="0.6" />
+            </g>
+            <g transform="translate(466 94) rotate(12)">
+              <rect x="-52" y="-74" width="104" height="148" rx="18" />
+            </g>
+          </g>
+          <g data-logo-layer="stroke" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-weight="800" font-size="88" text-anchor="middle" fill="none" stroke="#ff7ac1" stroke-width="34" stroke-linejoin="round">
+            <text x="282" y="120">Card Vector</text>
+          </g>
+          <g data-logo-layer="fill" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-weight="800" font-size="88" text-anchor="middle" fill="#ffffff">
+            <text x="282" y="120">Card Vector</text>
+          </g>
+        </svg>
+      </button>
+      <p>Generate rounded card masks &amp; hollow border frames for Unity, games &amp; UI as crisp SVGs &amp; transparent PNGs</p>
+    </div>
+
+    <div class="header-actions">
+      <select id="pngScaleSelect" class="header-scale-select" title="PNG export resolution multiplier">
+        <option value="1" selected>PNG 1×</option>
+        <option value="2">PNG 2×</option>
+        <option value="4">PNG 4×</option>
+      </select>
+      <button id="downloadPngBtn" title="Export a transparent PNG card mask">Export .PNG</button>
+      <button id="downloadSvgBtn" class="primary" title="Export a scalable SVG vector card mask">Export .SVG</button>
+    </div>
+  </header>
+
+  <main>
+    <aside class="sidebar">
+      <!-- 1. Common Aspect Ratios / Card Presets -->
+      <div class="control-group">
+        <div class="control-label">
+          <span>Card Dimension Preset</span>
+          <span class="val" id="ratioVal">2:3</span>
+        </div>
+        <select id="ratioSelect" aria-label="Card dimension presets">
+          <option value="" disabled selected hidden>Select a card preset…</option>
+          <option value="playingCard">Playing Card / Poker (2.5" × 3.5")</option>
+          <option value="bridgeCard">Bridge Card (2.25" × 3.5")</option>
+          <option value="tarotCard">Tarot Card (2.75" × 4.75")</option>
+          <option value="miniEuro">Mini Euro (44mm × 68mm)</option>
+          <option value="mtg">Magic: The Gathering (63mm × 88mm)</option>
+          <option value="yugioh">Yu-Gi-Oh! (59mm × 86mm)</option>
+          <option value="square">Square (1:1)</option>
+          <option value="businessCard">Business Card (3.5" × 2")</option>
+        </select>
+      </div>
+
+      <!-- 2. Card Dimensions -->
+      <div class="control-group">
+        <div class="control-label">
+          <span>Card Dimensions</span>
+          <span style="display:inline-flex;align-items:center;gap:6px;">
+            <button type="button" id="swapDimsBtn" class="mini-btn" title="Swap width and height (portrait ↔ landscape)">⇄ Swap</button>
+            <button type="button" id="aspectLockBtn" class="mini-btn" aria-pressed="false" title="Lock current width-to-height aspect ratio while resizing">🔓 Free</button>
+          </span>
+        </div>
+        <div class="grid-2">
+          <div class="dim-input-stack">
+            <div class="control-label" style="font-size:11px;"><span>Width</span></div>
+            <div class="dim-num-row">
+              <input type="number" id="widthInput" min="10" max="4096" step="1" value="300" aria-label="Width in pixels" />
+              <span class="dim-unit">px</span>
+            </div>
+            <input type="range" id="widthSlider" min="10" max="1200" step="1" value="300" aria-label="Width slider" />
+          </div>
+          <div class="dim-input-stack">
+            <div class="control-label" style="font-size:11px;"><span>Height</span></div>
+            <div class="dim-num-row">
+              <input type="number" id="heightInput" min="10" max="4096" step="1" value="450" aria-label="Height in pixels" />
+              <span class="dim-unit">px</span>
+            </div>
+            <input type="range" id="heightSlider" min="10" max="1200" step="1" value="450" aria-label="Height slider" />
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Corner Radius -->
+      <div class="control-group">
+        <div class="control-label">
+          <span>Corner Radius</span>
+          <span style="display:inline-flex;align-items:center;gap:6px;">
+            <span class="val" id="radiusVal">40 px</span>
+            <button type="button" id="cornersLinkedBtn" class="mini-btn active" aria-pressed="true" title="Link all four corners or set each corner radius independently">🔗 Linked</button>
+          </span>
+        </div>
+
+        <div id="uniformRadiusGroup" class="dim-input-stack">
+          <div class="dim-num-row">
+            <input type="number" id="radiusInput" min="0" max="2048" step="1" value="40" aria-label="Corner radius in pixels" />
+            <span class="dim-unit">px</span>
+          </div>
+          <input type="range" id="radiusSlider" min="0" max="150" step="1" value="40" aria-label="Corner radius slider" />
+          <div class="preset-chips" id="radiusPresetChips">
+            <button type="button" class="preset-chip" data-radius="0">Sharp</button>
+            <button type="button" class="preset-chip" data-radius="16">16</button>
+            <button type="button" class="preset-chip" data-radius="24">24</button>
+            <button type="button" class="preset-chip active" data-radius="40">40</button>
+            <button type="button" class="preset-chip" data-radius="64">64</button>
+            <button type="button" class="preset-chip" data-radius="pill">Pill</button>
+          </div>
+        </div>
+
+        <div id="independentRadiusGroup" class="sub-card" style="display:none;">
+          <div class="grid-2">
+            <div class="dim-input-stack">
+              <div class="control-label" style="font-size:11px;"><span>Top-Left</span></div>
+              <div class="dim-num-row">
+                <input type="number" id="radiusTLInput" min="0" max="2048" step="1" value="40" />
+                <span class="dim-unit">px</span>
+              </div>
+            </div>
+            <div class="dim-input-stack">
+              <div class="control-label" style="font-size:11px;"><span>Top-Right</span></div>
+              <div class="dim-num-row">
+                <input type="number" id="radiusTRInput" min="0" max="2048" step="1" value="40" />
+                <span class="dim-unit">px</span>
+              </div>
+            </div>
+            <div class="dim-input-stack">
+              <div class="control-label" style="font-size:11px;"><span>Bottom-Left</span></div>
+              <div class="dim-num-row">
+                <input type="number" id="radiusBLInput" min="0" max="2048" step="1" value="40" />
+                <span class="dim-unit">px</span>
+              </div>
+            </div>
+            <div class="dim-input-stack">
+              <div class="control-label" style="font-size:11px;"><span>Bottom-Right</span></div>
+              <div class="dim-num-row">
+                <input type="number" id="radiusBRInput" min="0" max="2048" step="1" value="40" />
+                <span class="dim-unit">px</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. Mask Color -->
+      <div class="control-group">
+        <div class="control-label">
+          <span>Mask Color</span>
+          <span class="val" id="colorLabelVal">White</span>
+        </div>
+        <div class="preset-chips" id="colorPresetChips">
+          <button type="button" class="preset-chip active" data-color="#FFFFFF"><span class="color-chip-swatch" style="background:#FFFFFF"></span>White</button>
+          <button type="button" class="preset-chip" data-color="#000000"><span class="color-chip-swatch" style="background:#000000"></span>Black</button>
+          <button type="button" class="preset-chip" data-color="#A0A0A0"><span class="color-chip-swatch" style="background:#A0A0A0"></span>Grey</button>
+          <button type="button" class="preset-chip" data-color="#FF00FF"><span class="color-chip-swatch" style="background:#FF00FF"></span>Placeholder Pink</button>
+        </div>
+        <div class="color-row">
+          <input type="color" id="customColorInput" value="#ffffff" aria-label="Custom mask color picker" />
+          <input type="text" id="hexInput" value="#FFFFFF" aria-label="Custom mask hex color" />
+        </div>
+        <div class="control-label" style="margin-top:4px;">
+          <span>Mask Opacity</span>
+          <span class="val" id="opacityVal">100%</span>
+        </div>
+        <input type="range" id="opacitySlider" min="5" max="100" step="1" value="100" aria-label="Mask opacity" />
+      </div>
+
+      <!-- 5. Cutout & Invert Mask -->
+      <div class="control-group">
+        <div class="control-label">
+          <span>Mask Cutout &amp; Invert</span>
+          <span class="val" id="hollowStatusVal">Solid</span>
+        </div>
+        <div class="sub-card">
+          <label class="checkbox-row" for="innerTransparencyCheckbox">
+            <input type="checkbox" id="innerTransparencyCheckbox" />
+            <span>Inner Transparency (Hollow Frame)</span>
+          </label>
+          <div id="borderWidthContainer" style="display:none;flex-direction:column;gap:8px;">
+            <div class="control-label" style="font-size:11px;">
+              <span>Frame Thickness</span>
+              <span class="val" id="borderWidthVal">20 px</span>
+            </div>
+            <div class="dim-num-row">
+              <input type="number" id="borderWidthInput" min="1" max="1024" step="1" value="20" aria-label="Border width in pixels" />
+              <span class="dim-unit">px</span>
+            </div>
+            <input type="range" id="borderWidthSlider" min="1" max="150" step="1" value="20" aria-label="Border width slider" />
+            <div class="helper-note">
+              Punches a concentric transparent rounded window inside the card (inner radius = max(0, radius − thickness)).
+            </div>
+          </div>
+
+          <label class="checkbox-row" for="invertMaskCheckbox" style="padding-top:4px;border-top:1px solid rgba(255,255,255,0.06);">
+            <input type="checkbox" id="invertMaskCheckbox" />
+            <span>Invert Mask (Stencil Cutout)</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- 6. Outer Card Border Stroke -->
+      <div class="control-group">
+        <div class="control-label">
+          <span>Outer Border Stroke</span>
+          <span class="val" id="outerStrokeStatusVal">Off</span>
+        </div>
+        <div class="sub-card">
+          <label class="checkbox-row" for="outerStrokeCheckbox">
+            <input type="checkbox" id="outerStrokeCheckbox" />
+            <span>Add Outer Border Stroke</span>
+          </label>
+          <div id="outerStrokeContainer" style="display:none;flex-direction:column;gap:8px;">
+            <div class="control-label" style="font-size:11px;">
+              <span>Stroke Width</span>
+              <span class="val" id="outerStrokeWidthVal">8 px</span>
+            </div>
+            <div class="dim-num-row">
+              <input type="number" id="outerStrokeWidthInput" min="1" max="256" step="1" value="8" aria-label="Outer stroke width in pixels" />
+              <span class="dim-unit">px</span>
+            </div>
+            <input type="range" id="outerStrokeWidthSlider" min="1" max="60" step="1" value="8" aria-label="Outer stroke width slider" />
+            <div class="control-label" style="font-size:11px;margin-top:2px;">
+              <span>Stroke Color</span>
+              <span class="val" id="outerStrokeColorVal">#000000</span>
+            </div>
+            <div class="color-row">
+              <input type="color" id="outerStrokeColorInput" value="#000000" aria-label="Outer stroke color picker" />
+              <input type="text" id="outerStrokeColorText" value="#000000" aria-label="Outer stroke hex color" />
+            </div>
+            <div class="helper-note">
+              Inset inside the card bounds so exact export dimensions stay unchanged.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 7. Canvas Padding -->
+      <div class="control-group">
+        <div class="control-label">
+          <span>Canvas Padding</span>
+          <span class="val" id="paddingVal">0 px</span>
+        </div>
+        <input type="range" id="paddingInput" min="0" max="120" step="1" value="0" aria-label="Canvas padding in pixels" />
+      </div>
+
+      <div class="sidebar-footer">
+        <button type="button" id="resetBtn" title="Reset card dimensions, corners, color, and cutout to defaults">Reset Defaults</button>
+      </div>
+    </aside>
+
+    <section class="workspace">
+      <div class="workspace-toolbar">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span class="badge" id="cardSummaryBadge">Solid Mask • Custom</span>
+          <span class="badge ok" id="renderModeBadge">Mode: Compact &lt;path&gt;</span>
+          <span class="badge" id="dimensionsBadge">SVG: 300 × 450 px • PNG: 300 × 450 px</span>
+        </div>
+        <button type="button" id="tipBarBtn" class="tip-bar-btn" title="Click for another random tip">
+          <strong id="tipPrefix" class="tip-prefix">Tip:</strong>
+          <span id="tipText"></span>
+        </button>
+      </div>
+
+      <div class="canvas-stage-wrap">
+        <div class="stage-overlay-controls">
+          <button type="button" id="nineSliceGuidesToggleBtn" class="grid-toggle-btn" aria-pressed="false" title="Toggle preview-only Unity 9-slice cut guides (never exported)">
+            📐 9-Slice Guides
+          </button>
+          <button type="button" id="lightGridToggleBtn" class="grid-toggle-btn" aria-pressed="false" title="Toggle light checkered backdrop for previewing dark masks">
+            ☀️ Light Grid
+          </button>
+        </div>
+        <div class="canvas-stage" id="canvasStage">
+          <div class="svg-preview-container" id="svgPreviewContainer"></div>
+        </div>
+        <div class="nine-slice-readout" id="nineSliceReadout" aria-live="polite"></div>
+      </div>
+
+      <div class="code-drawer">
+        <div class="code-drawer-header">
+          <div class="control-label" style="gap: 10px;">
+            <span>Generated SVG Markup</span>
+            <span class="val" id="svgSizeLabel">0 B</span>
+          </div>
+          <div class="code-drawer-controls">
+            <span style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.04em;color:var(--muted);">SVG Output Mode:</span>
+            <div class="segmented two" id="exportModeSegmented">
+              <button type="button" data-mode="compact" class="active" title="Outputs a single minimal <path> (with evenodd cutout when hollow)">Compact (&lt;path&gt;)</button>
+              <button type="button" data-mode="elements" title="Outputs editable <rect> shapes (with SVG <mask> when Inner Transparency is enabled)">Editable Shapes</button>
+            </div>
+            <button type="button" id="copySvgBtn" class="mini-btn" style="padding:5px 10px;font-size:12px;" title="Copy generated SVG markup to clipboard">📋 Copy SVG</button>
+          </div>
+        </div>
+        <div class="svg-mode-notice" id="svgModeNotice" role="alert"></div>
+        <pre id="svgCodeOutput"></pre>
+      </div>
+    </section>
+  </main>
+
+  <!-- Secret Settings Modal (toggled via Esc) -->
+  <div class="secret-settings-overlay" id="secretSettingsOverlay" aria-hidden="true">
+    <div class="secret-settings-modal" id="secretSettingsModal" role="dialog" aria-modal="true" aria-labelledby="secretSettingsTitle">
+      <div class="secret-settings-header">
+        <div class="secret-settings-title-wrap">
+          <span class="secret-settings-title" id="secretSettingsTitle">Secret Settings</span>
+          <span class="secret-kbd">Esc</span>
+        </div>
+        <button type="button" id="closeSecretSettingsBtn" class="secret-close-btn" aria-label="Close Secret Settings" title="Close (Esc)">×</button>
+      </div>
+
+      <div class="control-group">
+        <div class="control-label">
+          <span>Theme Color</span>
+          <button type="button" id="resetThemeColorBtn" class="mini-btn" title="Reset Theme Color back to native pink (#ff7ac1)">Reset</button>
+        </div>
+        <div class="color-row">
+          <input type="color" id="themeColorInput" value="#ff7ac1" aria-label="Theme Color picker" />
+          <input type="text" id="themeColorText" value="#ff7ac1" aria-label="Theme Color hex value" />
+        </div>
+      </div>
+
+      <label class="secret-toggle-card" for="nineSliceModeInput">
+        <input type="checkbox" id="nineSliceModeInput" />
+        <span class="secret-toggle-copy">
+          <span class="secret-toggle-title">Unity 9-Slice Preset</span>
+          <span class="secret-toggle-desc">Configures a compact 128 × 128 white sprite mask with 24 px corners — ideal for Unity UI Image Sliced mode at any aspect ratio.</span>
+        </span>
+      </label>
+
+      <div class="secret-danger-section">
+        <div class="secret-actions-row">
+          <button type="button" id="fullRandomizeBtn" class="secret-danger-btn" disabled title="Color randomization is currently disabled">
+            Randomize Colors
+          </button>
+          <button type="button" id="resetAllBtn" class="secret-reset-btn" title="Reset every setting and Theme Color back to factory defaults">
+            Reset All
+          </button>
+        </div>
+        <div class="helper-note" style="text-align: center;">
+          Press <strong>Esc</strong> anytime to toggle this panel.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const DEFAULT_THEME_COLOR = "#ff7ac1";
+    const ENABLE_RANDOMIZE_FEATURES = false;
+    const STORAGE_KEYS = {
+      THEME_COLOR: "cardVector_themeColor_v2"
+    };
+
+    const RATIO_PRESETS = {
+      playingCard: { label: "Playing Card", width: 300, height: 420 },
+      bridgeCard: { label: "Bridge Card", width: 270, height: 420 },
+      tarotCard: { label: "Tarot Card", width: 300, height: 518 },
+      miniEuro: { label: "Mini Euro", width: 260, height: 402 },
+      mtg: { label: "Magic: The Gathering", width: 298, height: 415 },
+      yugioh: { label: "Yu-Gi-Oh!", width: 300, height: 437 },
+      square: { label: "Square (1:1)", width: 300, height: 300 },
+      businessCard: { label: "Business Card", width: 420, height: 240 }
+    };
+
+    const COLOR_PRESETS = {
+      "#FFFFFF": "White",
+      "#000000": "Black",
+      "#A0A0A0": "Grey",
+      "#FF00FF": "Placeholder Pink"
+    };
+
+    const APP_TIPS = [
+      "White (#FFFFFF) masks work seamlessly with Unity UI Mask and Sprite Mask components while letting you tint the card color in-engine.",
+      "Enable 'Inner Transparency' to generate hollow card borders and overlay frames with crisp concentric inner corners.",
+      "Use the PNG 1× / 2× / 4× selector in the header to export exact native pixels (1×) or Retina-sharp high-DPI card sprites (2×/4×).",
+      "Toggle '☀️ Light Grid' on the canvas stage whenever you switch Mask Color to Black (#000000) or dark shades.",
+      "Press Esc anytime to open Secret Settings with a live Theme Color picker and Unity 9-Slice Preset.",
+      ...(ENABLE_RANDOMIZE_FEATURES
+        ? ["Click the Card Vector logo in the top-left corner to fan the logo cards and roll a random mask color."]
+        : []),
+      "Lock the aspect ratio (🔗 Locked) after picking a card preset like MTG or Tarot to scale to higher resolutions without distorting proportions.",
+      "Compact (<path>) mode uses fill-rule='evenodd' for hollow frames, making the SVG compatible with Unity Vector Graphics, Figma, and Illustrator.",
+      "Unlock 'Linked' under Corner Radius to sculpt asymmetric card masks with independent Top-Left, Top-Right, Bottom-Left, and Bottom-Right corners.",
+      "Click '⇄ Swap' under Card Dimensions to flip any portrait card preset into a landscape card layout in one click.",
+      "Toggle '📐 9-Slice Guides' on the canvas stage to preview Unity Sprite Editor cut lines and exact L/R/T/B pixel borders without adding them to exports.",
+      "Enable 'Invert Mask' to turn the card into a stencil overlay with a transparent rounded window and opaque outer corners.",
+      "Turn on 'Outer Border Stroke' to build ready-to-use bordered card bases while keeping exact export pixel dimensions intact.",
+      "Use 'Editable Shapes' mode in the code drawer when you want clean <rect> elements and an SVG <mask> you can tweak by hand."
+    ];
+
+    const state = {
+      ratioKey: "",
+      width: 300,
+      height: 450,
+      aspectLocked: false,
+      lockedRatio: 300 / 450,
+      cornersLinked: true,
+      radius: 40,
+      radiusTL: 40,
+      radiusTR: 40,
+      radiusBR: 40,
+      radiusBL: 40,
+      maskColor: "#FFFFFF",
+      maskOpacity: 100,
+      innerTransparency: false,
+      borderWidth: 20,
+      invertMask: false,
+      outerStrokeEnabled: false,
+      outerStrokeWidth: 8,
+      outerStrokeColor: "#000000",
+      outerStrokeColorIsDefault: true,
+      padding: 0,
+      exportMode: "compact", // compact, elements
+      pngScale: 1,
+      lightGrid: false,
+      showNineSliceGuides: false,
+      themeColor: DEFAULT_THEME_COLOR,
+      secretSettingsOpen: false,
+      nineSliceMode: false,
+      lastTipIndex: -1,
+      lastRenderResult: null,
+      currentSvgString: ""
+    };
+
+    // DOM References
+    const brandLogoBtn = document.getElementById("brandLogoBtn");
+    const brandLogoSvg = document.getElementById("brandLogoSvg");
+    const pngScaleSelect = document.getElementById("pngScaleSelect");
+    const downloadPngBtn = document.getElementById("downloadPngBtn");
+    const downloadSvgBtn = document.getElementById("downloadSvgBtn");
+
+    const ratioSelect = document.getElementById("ratioSelect");
+    const ratioVal = document.getElementById("ratioVal");
+    const swapDimsBtn = document.getElementById("swapDimsBtn");
+    const aspectLockBtn = document.getElementById("aspectLockBtn");
+    const widthInput = document.getElementById("widthInput");
+    const widthSlider = document.getElementById("widthSlider");
+    const heightInput = document.getElementById("heightInput");
+    const heightSlider = document.getElementById("heightSlider");
+
+    const radiusVal = document.getElementById("radiusVal");
+    const cornersLinkedBtn = document.getElementById("cornersLinkedBtn");
+    const uniformRadiusGroup = document.getElementById("uniformRadiusGroup");
+    const independentRadiusGroup = document.getElementById("independentRadiusGroup");
+    const radiusInput = document.getElementById("radiusInput");
+    const radiusSlider = document.getElementById("radiusSlider");
+    const radiusPresetChips = document.getElementById("radiusPresetChips");
+    const radiusTLInput = document.getElementById("radiusTLInput");
+    const radiusTRInput = document.getElementById("radiusTRInput");
+    const radiusBLInput = document.getElementById("radiusBLInput");
+    const radiusBRInput = document.getElementById("radiusBRInput");
+
+    const colorLabelVal = document.getElementById("colorLabelVal");
+    const colorPresetChips = document.getElementById("colorPresetChips");
+    const customColorInput = document.getElementById("customColorInput");
+    const hexInput = document.getElementById("hexInput");
+    const opacitySlider = document.getElementById("opacitySlider");
+    const opacityVal = document.getElementById("opacityVal");
+
+    const hollowStatusVal = document.getElementById("hollowStatusVal");
+    const innerTransparencyCheckbox = document.getElementById("innerTransparencyCheckbox");
+    const borderWidthContainer = document.getElementById("borderWidthContainer");
+    const borderWidthInput = document.getElementById("borderWidthInput");
+    const borderWidthSlider = document.getElementById("borderWidthSlider");
+    const borderWidthVal = document.getElementById("borderWidthVal");
+    const invertMaskCheckbox = document.getElementById("invertMaskCheckbox");
+
+    const outerStrokeStatusVal = document.getElementById("outerStrokeStatusVal");
+    const outerStrokeCheckbox = document.getElementById("outerStrokeCheckbox");
+    const outerStrokeContainer = document.getElementById("outerStrokeContainer");
+    const outerStrokeWidthInput = document.getElementById("outerStrokeWidthInput");
+    const outerStrokeWidthSlider = document.getElementById("outerStrokeWidthSlider");
+    const outerStrokeWidthVal = document.getElementById("outerStrokeWidthVal");
+    const outerStrokeColorVal = document.getElementById("outerStrokeColorVal");
+    const outerStrokeColorInput = document.getElementById("outerStrokeColorInput");
+    const outerStrokeColorText = document.getElementById("outerStrokeColorText");
+    const paddingInput = document.getElementById("paddingInput");
+    const paddingVal = document.getElementById("paddingVal");
+    const resetBtn = document.getElementById("resetBtn");
+
+    const cardSummaryBadge = document.getElementById("cardSummaryBadge");
+    const renderModeBadge = document.getElementById("renderModeBadge");
+    const dimensionsBadge = document.getElementById("dimensionsBadge");
+    const tipBarBtn = document.getElementById("tipBarBtn");
+    const tipText = document.getElementById("tipText");
+    const nineSliceGuidesToggleBtn = document.getElementById("nineSliceGuidesToggleBtn");
+    const nineSliceReadout = document.getElementById("nineSliceReadout");
+    const lightGridToggleBtn = document.getElementById("lightGridToggleBtn");
+    const canvasStage = document.getElementById("canvasStage");
+    const svgPreviewContainer = document.getElementById("svgPreviewContainer");
+
+    const svgSizeLabel = document.getElementById("svgSizeLabel");
+    const exportModeSegmented = document.getElementById("exportModeSegmented");
+    const copySvgBtn = document.getElementById("copySvgBtn");
+    const svgModeNotice = document.getElementById("svgModeNotice");
+    const svgCodeOutput = document.getElementById("svgCodeOutput");
+
+    const secretSettingsOverlay = document.getElementById("secretSettingsOverlay");
+    const closeSecretSettingsBtn = document.getElementById("closeSecretSettingsBtn");
+    const resetThemeColorBtn = document.getElementById("resetThemeColorBtn");
+    const themeColorInput = document.getElementById("themeColorInput");
+    const themeColorText = document.getElementById("themeColorText");
+    const nineSliceModeInput = document.getElementById("nineSliceModeInput");
+    const fullRandomizeBtn = document.getElementById("fullRandomizeBtn");
+    const resetAllBtn = document.getElementById("resetAllBtn");
+
+    // Utilities
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => toast.classList.remove("show"), 3200);
+    }
+
+    function fmtNum(n) {
+      if (!Number.isFinite(n)) return "0";
+      return String(Number(n.toFixed(2)));
+    }
+
+    function clampInt(val, min, max, fallback) {
+      const n = parseInt(val, 10);
+      if (!Number.isFinite(n)) return fallback;
+      return Math.max(min, Math.min(max, n));
+    }
+
+    function normalizeHex(raw) {
+      const s = String(raw || "").trim();
+      const m6 = s.match(/^#?([0-9a-fA-F]{6})$/);
+      if (m6) return `#${m6[1].toUpperCase()}`;
+      const m3 = s.match(/^#?([0-9a-fA-F]{3})$/);
+      if (m3) {
+        const [r, g, b] = m3[1].split("");
+        return `#${r}${r}${g}${g}${b}${b}`.toUpperCase();
+      }
+      return null;
+    }
+
+    function parseHexRgb(hex) {
+      const norm = normalizeHex(hex);
+      if (!norm) return null;
+      const n = parseInt(norm.slice(1), 16);
+      return { r: (n >> 16) & 255, g: (n >> 8) & 255, b: n & 255 };
+    }
+
+    function rgbToHex(r, g, b) {
+      const clamp = (v) => Math.max(0, Math.min(255, Math.round(Number(v) || 0)));
+      return (
+        "#" +
+        [clamp(r), clamp(g), clamp(b)]
+          .map((v) => v.toString(16).padStart(2, "0"))
+          .join("")
+      );
+    }
+
+    function mixRgb(rgb, target, amount) {
+      return {
+        r: rgb.r + (target.r - rgb.r) * amount,
+        g: rgb.g + (target.g - rgb.g) * amount,
+        b: rgb.b + (target.b - rgb.b) * amount
+      };
+    }
+
+    function safeStorageGet(key) {
+      try { return window.localStorage.getItem(key); } catch (_) { return null; }
+    }
+
+    function safeStorageSet(key, val) {
+      try { window.localStorage.setItem(key, val); } catch (_) {}
+    }
+
+    function gcd(a, b) {
+      a = Math.abs(Math.round(a));
+      b = Math.abs(Math.round(b));
+      while (b) {
+        const t = b;
+        b = a % b;
+        a = t;
+      }
+      return a || 1;
+    }
+
+    function formatAspectRatio(w, h) {
+      const d = gcd(w, h);
+      const rw = Math.round(w / d);
+      const rh = Math.round(h / d);
+      if (rw <= 32 && rh <= 32) return `${rw}:${rh}`;
+      return `${(w / h).toFixed(2)}:1`;
+    }
+
+    function showRandomTip() {
+      if (!APP_TIPS.length) return;
+      let idx = Math.floor(Math.random() * APP_TIPS.length);
+      if (APP_TIPS.length > 1 && idx === state.lastTipIndex) {
+        idx = (idx + 1) % APP_TIPS.length;
+      }
+      state.lastTipIndex = idx;
+      tipText.textContent = APP_TIPS[idx];
+    }
+
+    // =====================================================
+    // GEOMETRY & SVG GENERATION
+    // =====================================================
+    function clampCornerRadii(w, h, tl, tr, br, bl) {
+      let cTL = Math.max(0, Number(tl) || 0);
+      let cTR = Math.max(0, Number(tr) || 0);
+      let cBR = Math.max(0, Number(br) || 0);
+      let cBL = Math.max(0, Number(bl) || 0);
+      const factors = [1];
+      if (cTL + cTR > w && cTL + cTR > 0) factors.push(w / (cTL + cTR));
+      if (cBL + cBR > w && cBL + cBR > 0) factors.push(w / (cBL + cBR));
+      if (cTL + cBL > h && cTL + cBL > 0) factors.push(h / (cTL + cBL));
+      if (cTR + cBR > h && cTR + cBR > 0) factors.push(h / (cTR + cBR));
+      const f = Math.min(...factors);
+      return [cTL * f, cTR * f, cBR * f, cBL * f];
+    }
+
+    function roundedRectPathD(x, y, w, h, tl, tr, br, bl) {
+      const [rTL, rTR, rBR, rBL] = clampCornerRadii(w, h, tl, tr, br, bl);
+      if (rTL <= 0.001 && rTR <= 0.001 && rBR <= 0.001 && rBL <= 0.001) {
+        return `M${fmtNum(x)} ${fmtNum(y)}H${fmtNum(x + w)}V${fmtNum(y + h)}H${fmtNum(x)}Z`;
+      }
+      const x1 = x + w;
+      const y1 = y + h;
+      const cmds = [`M${fmtNum(x + rTL)} ${fmtNum(y)}`];
+      cmds.push(`H${fmtNum(x1 - rTR)}`);
+      if (rTR > 0.001) cmds.push(`A${fmtNum(rTR)} ${fmtNum(rTR)} 0 0 1 ${fmtNum(x1)} ${fmtNum(y + rTR)}`);
+      cmds.push(`V${fmtNum(y1 - rBR)}`);
+      if (rBR > 0.001) cmds.push(`A${fmtNum(rBR)} ${fmtNum(rBR)} 0 0 1 ${fmtNum(x1 - rBR)} ${fmtNum(y1)}`);
+      cmds.push(`H${fmtNum(x + rBL)}`);
+      if (rBL > 0.001) cmds.push(`A${fmtNum(rBL)} ${fmtNum(rBL)} 0 0 1 ${fmtNum(x)} ${fmtNum(y1 - rBL)}`);
+      cmds.push(`V${fmtNum(y + rTL)}`);
+      if (rTL > 0.001) cmds.push(`A${fmtNum(rTL)} ${fmtNum(rTL)} 0 0 1 ${fmtNum(x + rTL)} ${fmtNum(y)}`);
+      cmds.push("Z");
+      return cmds.join("");
+    }
+
+    function traceRoundedRectCanvas(ctx, x, y, w, h, tl, tr, br, bl) {
+      const [rTL, rTR, rBR, rBL] = clampCornerRadii(w, h, tl, tr, br, bl);
+      ctx.beginPath();
+      ctx.moveTo(x + rTL, y);
+      ctx.lineTo(x + w - rTR, y);
+      if (rTR > 0) ctx.arcTo(x + w, y, x + w, y + rTR, rTR);
+      ctx.lineTo(x + w, y + h - rBR);
+      if (rBR > 0) ctx.arcTo(x + w, y + h, x + w - rBR, y + h, rBR);
+      ctx.lineTo(x + rBL, y + h);
+      if (rBL > 0) ctx.arcTo(x, y + h, x, y + h - rBL, rBL);
+      ctx.lineTo(x, y + rTL);
+      if (rTL > 0) ctx.arcTo(x, y, x + rTL, y, rTL);
+      ctx.closePath();
+    }
+
+    function getActiveRadii() {
+      if (state.cornersLinked) {
+        return [state.radius, state.radius, state.radius, state.radius];
+      }
+      return [state.radiusTL, state.radiusTR, state.radiusBR, state.radiusBL];
+    }
+
+    function computeNineSliceBorders(totalW, totalH, outerRadii, hasCutout, borderWidth, outerStrokeWidth, pad = 0) {
+      const [oTL, oTR, oBR, oBL] = outerRadii;
+      const bw = hasCutout ? borderWidth : 0;
+      const sw = outerStrokeWidth > 0 ? outerStrokeWidth : 0;
+      const halfW = Math.floor(totalW / 2);
+      const halfH = Math.floor(totalH / 2);
+      const L = Math.min(halfW, pad + Math.ceil(Math.max(oTL, oBL, bw, sw)));
+      const R = Math.min(halfW, pad + Math.ceil(Math.max(oTR, oBR, bw, sw)));
+      const T = Math.min(halfH, pad + Math.ceil(Math.max(oTL, oTR, bw, sw)));
+      const B = Math.min(halfH, pad + Math.ceil(Math.max(oBL, oBR, bw, sw)));
+      return { L, R, T, B };
+    }
+
+    function buildNineSliceGuideMarkup(w, h, slices) {
+      const { L, R, T, B } = slices;
+      const xR = Math.max(L, w - R);
+      const yB = Math.max(T, h - B);
+      const strokeW = Math.max(1, Math.min(w, h) * 0.0045);
+      const dash = `${fmtNum(strokeW * 4)} ${fmtNum(strokeW * 3)}`;
+      const segs = [];
+      if (L > 0 && L < w) segs.push(`M${fmtNum(L)} 0V${h}`);
+      if (R > 0 && xR > 0 && xR < w && xR !== L) segs.push(`M${fmtNum(xR)} 0V${h}`);
+      if (T > 0 && T < h) segs.push(`M0 ${fmtNum(T)}H${w}`);
+      if (B > 0 && yB > 0 && yB < h && yB !== T) segs.push(`M0 ${fmtNum(yB)}H${w}`);
+      if (!segs.length) return "";
+      const d = segs.join(" ");
+      return [
+        `  <g id="preview-9slice-guides" fill="none" pointer-events="none">`,
+        `    <path d="${d}" stroke="rgba(15, 17, 23, 0.72)" stroke-width="${fmtNum(strokeW * 2.2)}" stroke-dasharray="${dash}" />`,
+        `    <path d="${d}" stroke="#38bdf8" stroke-width="${fmtNum(strokeW)}" stroke-dasharray="${dash}" />`,
+        `  </g>`
+      ].join("\n");
+    }
+
+    function buildCardMaskSvg() {
+      const w = Math.max(10, state.width);
+      const h = Math.max(10, state.height);
+      const pad = Math.max(0, Math.round(Number(state.padding) || 0));
+      const totalW = w + 2 * pad;
+      const totalH = h + 2 * pad;
+      const ox = pad;
+      const oy = pad;
+
+      const [rawTL, rawTR, rawBR, rawBL] = getActiveRadii();
+      const [oTL, oTR, oBR, oBL] = clampCornerRadii(w, h, rawTL, rawTR, rawBR, rawBL);
+      const isUniformCorners =
+        Math.abs(oTL - oTR) < 0.01 &&
+        Math.abs(oTL - oBR) < 0.01 &&
+        Math.abs(oTL - oBL) < 0.01;
+
+      const bw = Math.max(1, state.borderWidth);
+      const iw = w - 2 * bw;
+      const ih = h - 2 * bw;
+      const hasCutout = state.innerTransparency && iw > 0 && ih > 0;
+      const [iTL, iTR, iBR, iBL] = hasCutout
+        ? clampCornerRadii(iw, ih, Math.max(0, oTL - bw), Math.max(0, oTR - bw), Math.max(0, oBR - bw), Math.max(0, oBL - bw))
+        : [0, 0, 0, 0];
+
+      const isInverted = Boolean(state.invertMask);
+      const color = state.maskColor;
+      const opacity = Math.max(0.05, Math.min(1, state.maskOpacity / 100));
+      const opAttr = opacity < 0.999 ? ` fill-opacity="${fmtNum(opacity)}"` : "";
+      const fullCanvasD = `M0 0H${totalW}V${totalH}H0Z`;
+      const outerD = roundedRectPathD(ox, oy, w, h, oTL, oTR, oBR, oBL);
+      const innerD = hasCutout ? roundedRectPathD(ox + bw, oy + bw, iw, ih, iTL, iTR, iBR, iBL) : "";
+
+      // Inset outer border stroke so exact card dimensions stay W x H
+      const rawStrokeW = state.outerStrokeEnabled ? Math.max(1, state.outerStrokeWidth) : 0;
+      const strokeW = rawStrokeW > 0 ? Math.min(rawStrokeW, Math.min(w, h)) : 0;
+      let outerStrokeSpec = null;
+      if (strokeW > 0) {
+        const half = strokeW / 2;
+        const sw = Math.max(0.01, w - strokeW);
+        const sh = Math.max(0.01, h - strokeW);
+        const sRadii = clampCornerRadii(
+          sw,
+          sh,
+          Math.max(0, oTL - half),
+          Math.max(0, oTR - half),
+          Math.max(0, oBR - half),
+          Math.max(0, oBL - half)
+        );
+        const isStrokeUniform =
+          Math.abs(sRadii[0] - sRadii[1]) < 0.01 &&
+          Math.abs(sRadii[0] - sRadii[2]) < 0.01 &&
+          Math.abs(sRadii[0] - sRadii[3]) < 0.01;
+        outerStrokeSpec = {
+          x: ox + half,
+          y: oy + half,
+          w: sw,
+          h: sh,
+          width: strokeW,
+          color: state.outerStrokeColor,
+          radii: sRadii,
+          isUniform: isStrokeUniform,
+          d: roundedRectPathD(ox + half, oy + half, sw, sh, sRadii[0], sRadii[1], sRadii[2], sRadii[3])
+        };
+      }
+
+      // Inset non-inverted mask fill to the stroke centerline when an outer border stroke is active
+      // so the fill never bleeds anti-aliased fringe pixels past the curved outer edge of the stroke.
+      let fillRectSpec = {
+        x: ox,
+        y: oy,
+        w,
+        h,
+        radii: [oTL, oTR, oBR, oBL],
+        isUniform: isUniformCorners,
+        d: outerD
+      };
+      if (!isInverted && outerStrokeSpec) {
+        const fillInset = outerStrokeSpec.width / 2;
+        const fw = w - 2 * fillInset;
+        const fh = h - 2 * fillInset;
+        if (fw > 0.01 && fh > 0.01 && (!hasCutout || fillInset < bw)) {
+          const fRadii = clampCornerRadii(
+            fw,
+            fh,
+            Math.max(0, oTL - fillInset),
+            Math.max(0, oTR - fillInset),
+            Math.max(0, oBR - fillInset),
+            Math.max(0, oBL - fillInset)
+          );
+          const isFillUniform =
+            Math.abs(fRadii[0] - fRadii[1]) < 0.01 &&
+            Math.abs(fRadii[0] - fRadii[2]) < 0.01 &&
+            Math.abs(fRadii[0] - fRadii[3]) < 0.01;
+          fillRectSpec = {
+            x: ox + fillInset,
+            y: oy + fillInset,
+            w: fw,
+            h: fh,
+            radii: fRadii,
+            isUniform: isFillUniform,
+            d: roundedRectPathD(ox + fillInset, oy + fillInset, fw, fh, fRadii[0], fRadii[1], fRadii[2], fRadii[3])
+          };
+        } else {
+          fillRectSpec = null;
+        }
+      }
+
+      const notices = [];
+      if (state.innerTransparency && !hasCutout) {
+        notices.push(`Frame Thickness (${bw} px) fills the entire ${w} × ${h} px card — lower it below ${Math.floor(Math.min(w, h) / 2)} px to open the transparent inner window.`);
+      }
+      if (state.outerStrokeEnabled && rawStrokeW > Math.min(w, h)) {
+        notices.push(`Outer Stroke Width (${rawStrokeW} px) was clamped to ${strokeW} px to stay within the ${w} × ${h} px canvas.`);
+      }
+      const extraNotice = notices.join(" ");
+
+      const bodyLines = [];
+      if (state.exportMode === "compact") {
+        if (isInverted) {
+          const d = hasCutout ? `${fullCanvasD} ${outerD} ${innerD}` : `${fullCanvasD} ${outerD}`;
+          bodyLines.push(`  <path id="card-mask-shape" d="${d}" fill="${color}" fill-rule="evenodd"${opAttr} />`);
+        } else if (fillRectSpec && hasCutout) {
+          bodyLines.push(`  <path id="card-mask-shape" d="${fillRectSpec.d} ${innerD}" fill="${color}" fill-rule="evenodd"${opAttr} />`);
+        } else if (fillRectSpec) {
+          bodyLines.push(`  <path id="card-mask-shape" d="${fillRectSpec.d}" fill="${color}"${opAttr} />`);
+        }
+
+        if (outerStrokeSpec) {
+          bodyLines.push(
+            `  <path id="card-border-stroke" d="${outerStrokeSpec.d}" fill="none" stroke="${outerStrokeSpec.color}" stroke-width="${fmtNum(outerStrokeSpec.width)}" stroke-linejoin="round" />`
+          );
+        }
+      } else {
+        // Editable Shapes mode
+        const isInnerUniform =
+          Math.abs(iTL - iTR) < 0.01 &&
+          Math.abs(iTL - iBR) < 0.01 &&
+          Math.abs(iTL - iBL) < 0.01;
+
+        const outerMaskShape = (fillHex) =>
+          isUniformCorners
+            ? `      <rect x="${fmtNum(ox)}" y="${fmtNum(oy)}" width="${w}" height="${h}"${oTL > 0.01 ? ` rx="${fmtNum(oTL)}"` : ""} fill="${fillHex}" />`
+            : `      <path d="${outerD}" fill="${fillHex}" />`;
+        const innerMaskShape = (fillHex) =>
+          isInnerUniform
+            ? `      <rect x="${fmtNum(ox + bw)}" y="${fmtNum(oy + bw)}" width="${fmtNum(iw)}" height="${fmtNum(ih)}"${iTL > 0.01 ? ` rx="${fmtNum(iTL)}"` : ""} fill="${fillHex}" />`
+            : `      <path d="${innerD}" fill="${fillHex}" />`;
+
+        if (isInverted) {
+          const maskParts = [
+            `      <rect x="0" y="0" width="${totalW}" height="${totalH}" fill="#ffffff" />`,
+            outerMaskShape("#000000")
+          ];
+          if (hasCutout) maskParts.push(innerMaskShape("#ffffff"));
+          bodyLines.push(
+            `  <defs>\n    <mask id="card-cutout-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="${totalW}" height="${totalH}">\n${maskParts.join("\n")}\n    </mask>\n  </defs>`
+          );
+          bodyLines.push(
+            `  <rect id="card-mask-shape" x="0" y="0" width="${totalW}" height="${totalH}" fill="${color}"${opAttr} mask="url(#card-cutout-mask)" />`
+          );
+        } else if (fillRectSpec) {
+          if (hasCutout) {
+            bodyLines.push(
+              `  <defs>\n    <mask id="card-cutout-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="${totalW}" height="${totalH}">\n      <rect x="0" y="0" width="${totalW}" height="${totalH}" fill="#ffffff" />\n${innerMaskShape("#000000")}\n    </mask>\n  </defs>`
+            );
+          }
+          const maskAttr = hasCutout ? ` mask="url(#card-cutout-mask)"` : "";
+          if (fillRectSpec.isUniform) {
+            bodyLines.push(
+              `  <rect id="card-mask-shape" x="${fmtNum(fillRectSpec.x)}" y="${fmtNum(fillRectSpec.y)}" width="${fmtNum(fillRectSpec.w)}" height="${fmtNum(fillRectSpec.h)}"${fillRectSpec.radii[0] > 0.01 ? ` rx="${fmtNum(fillRectSpec.radii[0])}"` : ""} fill="${color}"${opAttr}${maskAttr} />`
+            );
+          } else {
+            bodyLines.push(
+              `  <path id="card-mask-shape" d="${fillRectSpec.d}" fill="${color}"${opAttr}${maskAttr} />`
+            );
+          }
+        }
+
+        if (outerStrokeSpec) {
+          if (outerStrokeSpec.isUniform) {
+            bodyLines.push(
+              `  <rect id="card-border-stroke" x="${fmtNum(outerStrokeSpec.x)}" y="${fmtNum(outerStrokeSpec.y)}" width="${fmtNum(outerStrokeSpec.w)}" height="${fmtNum(outerStrokeSpec.h)}"${outerStrokeSpec.radii[0] > 0.01 ? ` rx="${fmtNum(outerStrokeSpec.radii[0])}"` : ""} fill="none" stroke="${outerStrokeSpec.color}" stroke-width="${fmtNum(outerStrokeSpec.width)}" stroke-linejoin="round" />`
+            );
+          } else {
+            bodyLines.push(
+              `  <path id="card-border-stroke" d="${outerStrokeSpec.d}" fill="none" stroke="${outerStrokeSpec.color}" stroke-width="${fmtNum(outerStrokeSpec.width)}" stroke-linejoin="round" />`
+            );
+          }
+        }
+      }
+
+      const svgOpen = `<svg xmlns="http://www.w3.org/2000/svg" width="${totalW}" height="${totalH}" viewBox="0 0 ${totalW} ${totalH}">`;
+      const svg = [svgOpen, ...bodyLines, `</svg>`].join("\n");
+
+      const nineSlice = computeNineSliceBorders(totalW, totalH, [oTL, oTR, oBR, oBL], hasCutout, bw, strokeW, pad);
+      const guideMarkup = state.showNineSliceGuides ? buildNineSliceGuideMarkup(totalW, totalH, nineSlice) : "";
+      const previewSvg = guideMarkup
+        ? [svgOpen, ...bodyLines, guideMarkup, `</svg>`].join("\n")
+        : svg;
+
+      return {
+        svg,
+        previewSvg,
+        width: totalW,
+        height: totalH,
+        cardRect: { x: ox, y: oy, w, h },
+        padding: pad,
+        outerRadii: [oTL, oTR, oBR, oBL],
+        fillRect: fillRectSpec,
+        hasCutout,
+        invertMask: isInverted,
+        borderWidth: bw,
+        innerRect: hasCutout ? { x: ox + bw, y: oy + bw, w: iw, h: ih, radii: [iTL, iTR, iBR, iBL] } : null,
+        outerStroke: outerStrokeSpec,
+        nineSlice,
+        extraNotice
+      };
+    }
+
+    // =====================================================
+    // LIVE COLOR PATCHING (Zero-Lag 60fps Dragging)
+    // =====================================================
+    let _colorPatchRaf = 0;
+    let _colorCommitTimer = 0;
+    let _colorDirty = false;
+
+    function applyLiveSvgColorPatch() {
+      const svgEl = svgPreviewContainer.querySelector("svg");
+      if (!svgEl) return false;
+      const shapeEl = svgEl.querySelector("#card-mask-shape");
+      const strokeEl = svgEl.querySelector("#card-border-stroke");
+      if (!shapeEl && !strokeEl) return false;
+      if (shapeEl) {
+        shapeEl.setAttribute("fill", state.maskColor);
+        const opacity = Math.max(0.05, Math.min(1, state.maskOpacity / 100));
+        if (opacity < 0.999) {
+          shapeEl.setAttribute("fill-opacity", fmtNum(opacity));
+        } else {
+          shapeEl.removeAttribute("fill-opacity");
+        }
+      }
+      if (strokeEl) {
+        strokeEl.setAttribute("stroke", state.outerStrokeColor);
+      }
+      return true;
+    }
+
+    function scheduleColorOnlyUpdate() {
+      _colorDirty = true;
+      if (!_colorPatchRaf) {
+        _colorPatchRaf = requestAnimationFrame(() => {
+          _colorPatchRaf = 0;
+          if (!applyLiveSvgColorPatch()) {
+            flushPendingColorCommit();
+          }
+        });
+      }
+      clearTimeout(_colorCommitTimer);
+      _colorCommitTimer = setTimeout(() => {
+        _colorCommitTimer = 0;
+        flushPendingColorCommit();
+      }, 160);
+    }
+
+    function flushPendingColorCommit() {
+      if (_colorPatchRaf) {
+        cancelAnimationFrame(_colorPatchRaf);
+        _colorPatchRaf = 0;
+      }
+      if (_colorCommitTimer) {
+        clearTimeout(_colorCommitTimer);
+        _colorCommitTimer = 0;
+      }
+      if (!_colorDirty) return;
+      _colorDirty = false;
+      updateSvg();
+    }
+
+    function getPngExportDimensions(width, height) {
+      const baseW = Math.max(1, width);
+      const baseH = Math.max(1, height);
+      const requestedScale = Math.max(1, Number(state.pngScale) || 1);
+      const maxScale = 8192 / Math.max(baseW, baseH);
+      const scale = Math.min(requestedScale, maxScale);
+      return {
+        outW: Math.max(1, Math.round(baseW * scale)),
+        outH: Math.max(1, Math.round(baseH * scale)),
+        scale,
+        capped: requestedScale > maxScale + 1e-6
+      };
+    }
+
+    function fitSvgPreviewToStage() {
+      const result = state.lastRenderResult;
+      const svgEl = svgPreviewContainer.querySelector("svg");
+      if (!result || !svgEl) return;
+
+      const stageStyle = getComputedStyle(canvasStage);
+      const padX = (parseFloat(stageStyle.paddingLeft) || 0) + (parseFloat(stageStyle.paddingRight) || 0);
+      const padY = (parseFloat(stageStyle.paddingTop) || 0) + (parseFloat(stageStyle.paddingBottom) || 0);
+      const availW = Math.max(60, canvasStage.clientWidth - padX - 4);
+      const availH = Math.max(60, canvasStage.clientHeight - padY - 4);
+      const natW = Math.max(1, result.width);
+      const natH = Math.max(1, result.height);
+      const scale = Math.min(1, availW / natW, availH / natH);
+      const dispW = Math.max(1, Math.floor(natW * scale));
+      const dispH = Math.max(1, Math.floor(natH * scale));
+
+      svgEl.style.width = `${dispW}px`;
+      svgEl.style.height = `${dispH}px`;
+
+      const pct = Math.round(scale * 100);
+      const viewSuffix = scale < 0.995 ? ` (${pct}% view)` : "";
+      const pngDims = getPngExportDimensions(result.width, result.height);
+      dimensionsBadge.textContent = `SVG: ${result.width} × ${result.height} px${viewSuffix} • PNG: ${pngDims.outW} × ${pngDims.outH} px${pngDims.capped ? " max" : ""}`;
+      updateNineSliceReadout(result, pngDims.scale);
+    }
+
+    function updateNineSliceReadout(result, pngScale) {
+      if (!state.showNineSliceGuides || !result || !result.nineSlice) {
+        nineSliceReadout.classList.remove("visible");
+        return;
+      }
+      const { L, R, T, B } = result.nineSlice;
+      const scaleSuffix = pngScale > 1.001
+        ? ` • @${fmtNum(pngScale)}×: ${Math.round(L * pngScale)} / ${Math.round(R * pngScale)} / ${Math.round(T * pngScale)} / ${Math.round(B * pngScale)}`
+        : "";
+      nineSliceReadout.innerHTML = `<strong>Unity 9-Slice (L/R/T/B):</strong> ${L} / ${R} / ${T} / ${B} px${scaleSuffix}`;
+      nineSliceReadout.classList.add("visible");
+    }
+
+    function updateSvg() {
+      if (_colorPatchRaf) {
+        cancelAnimationFrame(_colorPatchRaf);
+        _colorPatchRaf = 0;
+      }
+      if (_colorCommitTimer) {
+        clearTimeout(_colorCommitTimer);
+        _colorCommitTimer = 0;
+      }
+      _colorDirty = false;
+
+      const result = buildCardMaskSvg();
+      state.lastRenderResult = result;
+      state.currentSvgString = result.svg;
+
+      svgPreviewContainer.innerHTML = result.previewSvg;
+      svgCodeOutput.textContent = result.svg;
+
+      const bytes = new Blob([result.svg]).size;
+      svgSizeLabel.textContent = bytes > 1024 ? `${(bytes / 1024).toFixed(1)} KB` : `${bytes} B`;
+
+      const ratioInfo = RATIO_PRESETS[state.ratioKey];
+      const ratioLabel = ratioInfo ? ratioInfo.label : "Custom";
+      const baseKind = state.innerTransparency ? `Hollow Frame (${state.borderWidth}px)` : "Solid Mask";
+      const invPrefix = state.invertMask ? "Inverted " : "";
+      const strokeSuffix = state.outerStrokeEnabled ? ` + ${state.outerStrokeWidth}px Stroke` : "";
+      cardSummaryBadge.textContent = `${invPrefix}${baseKind}${strokeSuffix} • ${ratioLabel}`;
+
+      renderModeBadge.textContent =
+        state.exportMode === "compact"
+          ? "Mode: Compact <path>"
+          : "Mode: Editable Shapes";
+      renderModeBadge.className = "badge ok";
+
+      if (result.extraNotice) {
+        svgModeNotice.style.display = "block";
+        svgModeNotice.textContent = `ℹ️ ${result.extraNotice}`;
+      } else {
+        svgModeNotice.style.display = "none";
+        svgModeNotice.textContent = "";
+      }
+
+      fitSvgPreviewToStage();
+    }
+
+    // =====================================================
+    // EXPORT PIPELINE (PNG & SVG)
+    // =====================================================
+    function renderResultToPngCanvas(result) {
+      const { outW, outH, scale } = getPngExportDimensions(result.width, result.height);
+      const canvas = document.createElement("canvas");
+      canvas.width = outW;
+      canvas.height = outH;
+      const ctx = canvas.getContext("2d");
+
+      const opacity = Math.max(0.05, Math.min(1, state.maskOpacity / 100));
+      const needsOffscreen = opacity < 0.999 && (result.hasCutout || result.invertMask);
+      const drawTarget = needsOffscreen ? document.createElement("canvas") : canvas;
+      if (drawTarget !== canvas) {
+        drawTarget.width = outW;
+        drawTarget.height = outH;
+      }
+      const dctx = drawTarget.getContext("2d");
+      dctx.save();
+      dctx.scale(scale, scale);
+
+      const [oTL, oTR, oBR, oBL] = result.outerRadii;
+
+      if (result.invertMask) {
+        dctx.globalCompositeOperation = "source-over";
+        dctx.fillStyle = state.maskColor;
+        if (drawTarget === canvas && opacity < 0.999) dctx.globalAlpha = opacity;
+        dctx.fillRect(0, 0, result.width, result.height);
+
+        dctx.globalCompositeOperation = "destination-out";
+        dctx.globalAlpha = 1;
+        dctx.fillStyle = "#ffffff";
+        const cr = result.cardRect;
+        traceRoundedRectCanvas(dctx, cr.x, cr.y, cr.w, cr.h, oTL, oTR, oBR, oBL);
+        dctx.fill();
+
+        if (result.hasCutout && result.innerRect) {
+          const ir = result.innerRect;
+          dctx.globalCompositeOperation = "source-over";
+          dctx.fillStyle = state.maskColor;
+          if (drawTarget === canvas && opacity < 0.999) dctx.globalAlpha = opacity;
+          traceRoundedRectCanvas(dctx, ir.x, ir.y, ir.w, ir.h, ir.radii[0], ir.radii[1], ir.radii[2], ir.radii[3]);
+          dctx.fill();
+        }
+      } else if (result.fillRect) {
+        const fr = result.fillRect;
+        dctx.globalCompositeOperation = "source-over";
+        dctx.fillStyle = state.maskColor;
+        if (drawTarget === canvas && opacity < 0.999) dctx.globalAlpha = opacity;
+        traceRoundedRectCanvas(dctx, fr.x, fr.y, fr.w, fr.h, fr.radii[0], fr.radii[1], fr.radii[2], fr.radii[3]);
+        dctx.fill();
+
+        if (result.hasCutout && result.innerRect) {
+          const ir = result.innerRect;
+          dctx.globalCompositeOperation = "destination-out";
+          dctx.globalAlpha = 1;
+          dctx.fillStyle = "#ffffff";
+          traceRoundedRectCanvas(dctx, ir.x, ir.y, ir.w, ir.h, ir.radii[0], ir.radii[1], ir.radii[2], ir.radii[3]);
+          dctx.fill();
+        }
+      }
+      dctx.restore();
+
+      if (drawTarget !== canvas) {
+        ctx.save();
+        ctx.globalAlpha = opacity;
+        ctx.drawImage(drawTarget, 0, 0);
+        ctx.restore();
+      }
+
+      if (result.outerStroke) {
+        const os = result.outerStroke;
+        ctx.save();
+        ctx.scale(scale, scale);
+        ctx.strokeStyle = os.color;
+        ctx.lineWidth = os.width;
+        ctx.lineJoin = "round";
+        traceRoundedRectCanvas(ctx, os.x, os.y, os.w, os.h, os.radii[0], os.radii[1], os.radii[2], os.radii[3]);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      return canvas;
+    }
+
+    function buildExportFilename(ext) {
+      const w = state.width;
+      const h = state.height;
+      const colorTag = state.maskColor.replace("#", "").toLowerCase();
+      const invTag = state.invertMask ? "inv-" : "";
+      const shapeTag = state.innerTransparency ? `frame-b${state.borderWidth}` : "mask";
+      const strokeTag = state.outerStrokeEnabled ? `_s${state.outerStrokeWidth}` : "";
+      const padTag = state.padding > 0 ? `_p${state.padding}` : "";
+      const rTag = state.cornersLinked ? `r${state.radius}` : `r${state.radiusTL}-${state.radiusTR}-${state.radiusBR}-${state.radiusBL}`;
+      const scaleTag = ext === "png" && state.pngScale > 1 ? `_${state.pngScale}x` : "";
+      return `card_${invTag}${shapeTag}_${w}x${h}_${rTag}${strokeTag}${padTag}_${colorTag}${scaleTag}.${ext}`;
+    }
+
+    downloadPngBtn.addEventListener("click", async () => {
+      flushPendingColorCommit();
+      const result = state.lastRenderResult;
+      if (!result) return;
+      downloadPngBtn.disabled = true;
+      const origText = downloadPngBtn.textContent;
+      downloadPngBtn.textContent = "Exporting PNG...";
+      try {
+        const canvas = renderResultToPngCanvas(result);
+        const pngBlob = await new Promise((resolve, reject) => {
+          canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error("PNG encoding failed."))), "image/png");
+        });
+        const url = URL.createObjectURL(pngBlob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = buildExportFilename("png");
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast(`Exported ${a.download}`);
+      } catch (err) {
+        console.error("PNG export error:", err);
+        showToast("PNG export failed — see console for details.");
+      } finally {
+        downloadPngBtn.disabled = false;
+        downloadPngBtn.textContent = origText;
+      }
+    });
+
+    downloadSvgBtn.addEventListener("click", () => {
+      flushPendingColorCommit();
+      const blob = new Blob([state.currentSvgString], { type: "image/svg+xml;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = buildExportFilename("svg");
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast(`Exported ${a.download}`);
+    });
+
+    copySvgBtn.addEventListener("click", async () => {
+      flushPendingColorCommit();
+      try {
+        await navigator.clipboard.writeText(state.currentSvgString);
+        showToast("SVG code copied to clipboard!");
+      } catch (_) {
+        showToast("Could not copy automatically — select from the SVG code box below.");
+      }
+    });
+
+    // =====================================================
+    // UI SYNC & CONTROL BINDINGS
+    // =====================================================
+    function syncSliderBounds() {
+      const maxR = Math.max(10, Math.floor(Math.min(state.width, state.height) / 2));
+      radiusSlider.max = String(maxR);
+      radiusSlider.value = String(Math.min(state.radius, maxR));
+      const maxBorder = Math.max(1, Math.floor(Math.min(state.width, state.height) / 2));
+      borderWidthSlider.max = String(maxBorder);
+      borderWidthSlider.value = String(Math.min(state.borderWidth, maxBorder));
+      const maxStroke = Math.max(1, Math.min(120, Math.floor(Math.min(state.width, state.height) / 2)));
+      outerStrokeWidthSlider.max = String(maxStroke);
+      outerStrokeWidthSlider.value = String(Math.min(state.outerStrokeWidth, maxStroke));
+    }
+
+    function detectMatchingRatioKey() {
+      for (const [key, preset] of Object.entries(RATIO_PRESETS)) {
+        if (preset.width === state.width && preset.height === state.height) return key;
+      }
+      return "";
+    }
+
+    function syncAllInputsFromState() {
+      ratioSelect.value = RATIO_PRESETS[state.ratioKey] ? state.ratioKey : "";
+      ratioVal.textContent = formatAspectRatio(state.width, state.height);
+
+      widthInput.value = String(state.width);
+      widthSlider.value = String(Math.min(1200, state.width));
+      heightInput.value = String(state.height);
+      heightSlider.value = String(Math.min(1200, state.height));
+
+      aspectLockBtn.classList.toggle("active", state.aspectLocked);
+      aspectLockBtn.setAttribute("aria-pressed", String(state.aspectLocked));
+      aspectLockBtn.textContent = state.aspectLocked ? "🔗 Locked" : "🔓 Free";
+
+      cornersLinkedBtn.classList.toggle("active", state.cornersLinked);
+      cornersLinkedBtn.setAttribute("aria-pressed", String(state.cornersLinked));
+      cornersLinkedBtn.textContent = state.cornersLinked ? "🔗 Linked" : "🔓 Per-Corner";
+      uniformRadiusGroup.style.display = state.cornersLinked ? "flex" : "none";
+      independentRadiusGroup.style.display = state.cornersLinked ? "none" : "flex";
+
+      radiusInput.value = String(state.radius);
+      radiusTLInput.value = String(state.radiusTL);
+      radiusTRInput.value = String(state.radiusTR);
+      radiusBRInput.value = String(state.radiusBR);
+      radiusBLInput.value = String(state.radiusBL);
+      radiusVal.textContent = state.cornersLinked
+        ? `${state.radius} px`
+        : `${state.radiusTL}/${state.radiusTR}/${state.radiusBR}/${state.radiusBL}`;
+
+      const maxR = Math.floor(Math.min(state.width, state.height) / 2);
+      radiusPresetChips.querySelectorAll(".preset-chip").forEach((chip) => {
+        const val = chip.dataset.radius;
+        const isMatch = val === "pill" ? state.radius >= maxR && maxR > 0 : Number(val) === state.radius;
+        chip.classList.toggle("active", state.cornersLinked && isMatch);
+      });
+
+      const upperColor = state.maskColor.toUpperCase();
+      const presetName = COLOR_PRESETS[upperColor];
+      colorLabelVal.textContent = presetName || upperColor;
+      customColorInput.value = upperColor.toLowerCase();
+      if (document.activeElement !== hexInput) {
+        hexInput.value = upperColor;
+      }
+      colorPresetChips.querySelectorAll(".preset-chip").forEach((chip) => {
+        chip.classList.toggle("active", chip.dataset.color === upperColor);
+      });
+
+      opacitySlider.value = String(state.maskOpacity);
+      opacityVal.textContent = `${state.maskOpacity}%`;
+
+      innerTransparencyCheckbox.checked = state.innerTransparency;
+      borderWidthContainer.style.display = state.innerTransparency ? "flex" : "none";
+      invertMaskCheckbox.checked = state.invertMask;
+      const cutoutLabel = state.innerTransparency
+        ? (state.invertMask ? `Inverted • ${state.borderWidth} px` : `Border ${state.borderWidth} px`)
+        : (state.invertMask ? "Inverted" : "Solid");
+      hollowStatusVal.textContent = cutoutLabel;
+      borderWidthInput.value = String(state.borderWidth);
+      borderWidthVal.textContent = `${state.borderWidth} px`;
+
+      outerStrokeCheckbox.checked = state.outerStrokeEnabled;
+      outerStrokeContainer.style.display = state.outerStrokeEnabled ? "flex" : "none";
+      outerStrokeStatusVal.textContent = state.outerStrokeEnabled ? `${state.outerStrokeWidth} px` : "Off";
+      outerStrokeWidthInput.value = String(state.outerStrokeWidth);
+      outerStrokeWidthVal.textContent = `${state.outerStrokeWidth} px`;
+      const upperStrokeColor = state.outerStrokeColor.toUpperCase();
+      outerStrokeColorVal.textContent = upperStrokeColor;
+      outerStrokeColorInput.value = upperStrokeColor.toLowerCase();
+      if (document.activeElement !== outerStrokeColorText) {
+        outerStrokeColorText.value = upperStrokeColor;
+      }
+
+      paddingInput.value = String(state.padding);
+      paddingVal.textContent = `${state.padding} px`;
+
+      nineSliceGuidesToggleBtn.classList.toggle("active", state.showNineSliceGuides);
+      nineSliceGuidesToggleBtn.setAttribute("aria-pressed", String(state.showNineSliceGuides));
+
+      exportModeSegmented.querySelectorAll("button").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.mode === state.exportMode);
+      });
+      pngScaleSelect.value = String(state.pngScale);
+
+      nineSliceModeInput.checked = state.nineSliceMode;
+      syncSliderBounds();
+    }
+
+    function applyRatioPreset(key) {
+      const preset = RATIO_PRESETS[key];
+      if (!preset) return;
+      state.ratioKey = key;
+      state.width = preset.width;
+      state.height = preset.height;
+      state.lockedRatio = state.width / state.height;
+      state.nineSliceMode = false;
+      syncAllInputsFromState();
+      updateSvg();
+    }
+
+    ratioSelect.addEventListener("change", () => {
+      if (ratioSelect.value) applyRatioPreset(ratioSelect.value);
+    });
+
+    function setWidth(val) {
+      const nextW = clampInt(val, 10, 4096, state.width);
+      state.width = nextW;
+      if (state.aspectLocked && state.lockedRatio > 0) {
+        state.height = clampInt(Math.round(nextW / state.lockedRatio), 10, 4096, state.height);
+      } else {
+        state.lockedRatio = state.width / state.height;
+      }
+      state.ratioKey = detectMatchingRatioKey();
+      state.nineSliceMode = false;
+      syncAllInputsFromState();
+      updateSvg();
+    }
+
+    function setHeight(val) {
+      const nextH = clampInt(val, 10, 4096, state.height);
+      state.height = nextH;
+      if (state.aspectLocked && state.lockedRatio > 0) {
+        state.width = clampInt(Math.round(nextH * state.lockedRatio), 10, 4096, state.width);
+      } else {
+        state.lockedRatio = state.width / state.height;
+      }
+      state.ratioKey = detectMatchingRatioKey();
+      state.nineSliceMode = false;
+      syncAllInputsFromState();
+      updateSvg();
+    }
+
+    widthInput.addEventListener("input", () => setWidth(widthInput.value));
+    widthSlider.addEventListener("input", () => setWidth(widthSlider.value));
+    heightInput.addEventListener("input", () => setHeight(heightInput.value));
+    heightSlider.addEventListener("input", () => setHeight(heightSlider.value));
+
+    swapDimsBtn.addEventListener("click", () => {
+      const tmp = state.width;
+      state.width = state.height;
+      state.height = tmp;
+      state.lockedRatio = state.width / state.height;
+      state.ratioKey = detectMatchingRatioKey();
+      state.nineSliceMode = false;
+      syncAllInputsFromState();
+      updateSvg();
+    });
+
+    aspectLockBtn.addEventListener("click", () => {
+      state.aspectLocked = !state.aspectLocked;
+      if (state.aspectLocked) {
+        state.lockedRatio = state.width / state.height;
+      }
+      syncAllInputsFromState();
+    });
+
+    cornersLinkedBtn.addEventListener("click", () => {
+      state.cornersLinked = !state.cornersLinked;
+      if (state.cornersLinked) {
+        state.radius = state.radiusTL;
+        state.radiusTR = state.radius;
+        state.radiusBR = state.radius;
+        state.radiusBL = state.radius;
+      } else {
+        state.radiusTL = state.radius;
+        state.radiusTR = state.radius;
+        state.radiusBR = state.radius;
+        state.radiusBL = state.radius;
+      }
+      syncAllInputsFromState();
+      updateSvg();
+    });
+
+    function setUniformRadius(val) {
+      const r = clampInt(val, 0, 2048, state.radius);
+      state.radius = r;
+      state.radiusTL = r;
+      state.radiusTR = r;
+      state.radiusBR = r;
+      state.radiusBL = r;
+      state.nineSliceMode = false;
+      syncAllInputsFromState();
+      updateSvg();
+    }
+
+    radiusInput.addEventListener("input", () => setUniformRadius(radiusInput.value));
+    radiusSlider.addEventListener("input", () => setUniformRadius(radiusSlider.value));
+
+    radiusPresetChips.querySelectorAll(".preset-chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        const val = chip.dataset.radius;
+        if (val === "pill") {
+          setUniformRadius(Math.floor(Math.min(state.width, state.height) / 2));
+        } else {
+          setUniformRadius(Number(val));
+        }
+      });
+    });
+
+    for (const [inputEl, key] of [
+      [radiusTLInput, "radiusTL"],
+      [radiusTRInput, "radiusTR"],
+      [radiusBRInput, "radiusBR"],
+      [radiusBLInput, "radiusBL"]
+    ]) {
+      inputEl.addEventListener("input", () => {
+        state[key] = clampInt(inputEl.value, 0, 2048, state[key]);
+        state.nineSliceMode = false;
+        syncAllInputsFromState();
+        updateSvg();
+      });
+    }
+
+    function getDefaultOuterStrokeColor(maskHex) {
+      const rgb = parseHexRgb(maskHex);
+      if (!rgb) return "#000000";
+      const luminance = (0.299 * rgb.r + 0.587 * rgb.g + 0.114 * rgb.b) / 255;
+      return luminance >= 0.5 ? "#000000" : "#FFFFFF";
+    }
+
+    function setMaskColor(rawHex, { live = false } = {}) {
+      const norm = normalizeHex(rawHex);
+      if (!norm) return;
+      state.maskColor = norm;
+      const presetName = COLOR_PRESETS[norm];
+      colorLabelVal.textContent = presetName || norm;
+      customColorInput.value = norm.toLowerCase();
+      if (document.activeElement !== hexInput) {
+        hexInput.value = norm;
+      }
+      colorPresetChips.querySelectorAll(".preset-chip").forEach((chip) => {
+        chip.classList.toggle("active", chip.dataset.color === norm);
+      });
+      if (state.outerStrokeColorIsDefault) {
+        const autoStroke = getDefaultOuterStrokeColor(norm);
+        state.outerStrokeColor = autoStroke;
+        outerStrokeColorVal.textContent = autoStroke;
+        outerStrokeColorInput.value = autoStroke.toLowerCase();
+        if (document.activeElement !== outerStrokeColorText) {
+          outerStrokeColorText.value = autoStroke;
+        }
+      }
+      if (live) {
+        scheduleColorOnlyUpdate();
+      } else {
+        updateSvg();
+      }
+    }
+
+    colorPresetChips.querySelectorAll(".preset-chip").forEach((chip) => {
+      chip.addEventListener("click", () => setMaskColor(chip.dataset.color, { live: false }));
+    });
+
+    customColorInput.addEventListener("input", () => {
+      setMaskColor(customColorInput.value, { live: true });
+    });
+
+    customColorInput.addEventListener("change", () => {
+      setMaskColor(customColorInput.value, { live: true });
+      _colorDirty = true;
+      flushPendingColorCommit();
+    });
+
+    hexInput.addEventListener("input", () => {
+      const norm = normalizeHex(hexInput.value);
+      if (norm) {
+        setMaskColor(norm, { live: true });
+      }
+    });
+
+    hexInput.addEventListener("blur", () => {
+      hexInput.value = state.maskColor;
+      flushPendingColorCommit();
+    });
+
+    opacitySlider.addEventListener("input", () => {
+      state.maskOpacity = clampInt(opacitySlider.value, 5, 100, 100);
+      opacityVal.textContent = `${state.maskOpacity}%`;
+      scheduleColorOnlyUpdate();
+    });
+
+    opacitySlider.addEventListener("change", () => {
+      _colorDirty = true;
+      flushPendingColorCommit();
+    });
+
+    innerTransparencyCheckbox.addEventListener("change", () => {
+      state.innerTransparency = innerTransparencyCheckbox.checked;
+      syncAllInputsFromState();
+      updateSvg();
+    });
+
+    function setBorderWidth(val) {
+      state.borderWidth = clampInt(val, 1, 1024, state.borderWidth);
+      syncAllInputsFromState();
+      updateSvg();
+    }
+
+    borderWidthInput.addEventListener("input", () => setBorderWidth(borderWidthInput.value));
+    borderWidthSlider.addEventListener("input", () => setBorderWidth(borderWidthSlider.value));
+
+    invertMaskCheckbox.addEventListener("change", () => {
+      state.invertMask = invertMaskCheckbox.checked;
+      syncAllInputsFromState();
+      updateSvg();
+    });
+
+    outerStrokeCheckbox.addEventListener("change", () => {
+      state.outerStrokeEnabled = outerStrokeCheckbox.checked;
+      syncAllInputsFromState();
+      updateSvg();
+    });
+
+    function setOuterStrokeWidth(val) {
+      state.outerStrokeWidth = clampInt(val, 1, 256, state.outerStrokeWidth);
+      syncAllInputsFromState();
+      updateSvg();
+    }
+
+    outerStrokeWidthInput.addEventListener("input", () => setOuterStrokeWidth(outerStrokeWidthInput.value));
+    outerStrokeWidthSlider.addEventListener("input", () => setOuterStrokeWidth(outerStrokeWidthSlider.value));
+
+    function setOuterStrokeColor(rawHex, { live = false } = {}) {
+      const norm = normalizeHex(rawHex);
+      if (!norm) return;
+      state.outerStrokeColor = norm;
+      state.outerStrokeColorIsDefault = false;
+      outerStrokeColorVal.textContent = norm;
+      outerStrokeColorInput.value = norm.toLowerCase();
+      if (document.activeElement !== outerStrokeColorText) {
+        outerStrokeColorText.value = norm;
+      }
+      if (live) {
+        scheduleColorOnlyUpdate();
+      } else {
+        updateSvg();
+      }
+    }
+
+    outerStrokeColorInput.addEventListener("input", () => setOuterStrokeColor(outerStrokeColorInput.value, { live: true }));
+    outerStrokeColorInput.addEventListener("change", () => {
+      setOuterStrokeColor(outerStrokeColorInput.value, { live: true });
+      _colorDirty = true;
+      flushPendingColorCommit();
+    });
+    outerStrokeColorText.addEventListener("input", () => {
+      const norm = normalizeHex(outerStrokeColorText.value);
+      if (norm) setOuterStrokeColor(norm, { live: true });
+    });
+    outerStrokeColorText.addEventListener("blur", () => {
+      outerStrokeColorText.value = state.outerStrokeColor;
+      flushPendingColorCommit();
+    });
+
+    paddingInput.addEventListener("input", () => {
+      state.padding = clampInt(paddingInput.value, 0, 120, 0);
+      paddingVal.textContent = `${state.padding} px`;
+      updateSvg();
+    });
+
+    nineSliceGuidesToggleBtn.addEventListener("click", () => {
+      state.showNineSliceGuides = !state.showNineSliceGuides;
+      syncAllInputsFromState();
+      updateSvg();
+    });
+
+    exportModeSegmented.querySelectorAll("button").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.exportMode = btn.dataset.mode;
+        syncAllInputsFromState();
+        updateSvg();
+      });
+    });
+
+    pngScaleSelect.addEventListener("change", () => {
+      state.pngScale = Number(pngScaleSelect.value) || 1;
+      fitSvgPreviewToStage();
+    });
+
+    lightGridToggleBtn.addEventListener("click", () => {
+      state.lightGrid = !state.lightGrid;
+      canvasStage.classList.toggle("light-grid", state.lightGrid);
+      lightGridToggleBtn.classList.toggle("active", state.lightGrid);
+      lightGridToggleBtn.setAttribute("aria-pressed", String(state.lightGrid));
+      lightGridToggleBtn.textContent = state.lightGrid ? "🌙 Dark Grid" : "☀️ Light Grid";
+    });
+
+    tipBarBtn.addEventListener("click", () => showRandomTip());
+
+    function resetCardDefaults({ includeTheme = false } = {}) {
+      state.ratioKey = "";
+      state.width = 300;
+      state.height = 450;
+      state.aspectLocked = false;
+      state.lockedRatio = 300 / 450;
+      state.cornersLinked = true;
+      state.radius = 40;
+      state.radiusTL = 40;
+      state.radiusTR = 40;
+      state.radiusBR = 40;
+      state.radiusBL = 40;
+      state.maskColor = "#FFFFFF";
+      state.maskOpacity = 100;
+      state.innerTransparency = false;
+      state.borderWidth = 20;
+      state.invertMask = false;
+      state.outerStrokeEnabled = false;
+      state.outerStrokeWidth = 8;
+      state.outerStrokeColor = "#000000";
+      state.outerStrokeColorIsDefault = true;
+      state.padding = 0;
+      state.exportMode = "compact";
+      state.pngScale = 1;
+      state.nineSliceMode = false;
+
+      if (includeTheme) {
+        state.lightGrid = false;
+        state.showNineSliceGuides = false;
+        canvasStage.classList.remove("light-grid");
+        lightGridToggleBtn.classList.remove("active");
+        lightGridToggleBtn.setAttribute("aria-pressed", "false");
+        lightGridToggleBtn.textContent = "☀️ Light Grid";
+        applyThemeColor(DEFAULT_THEME_COLOR, { persist: true });
+      }
+
+      syncAllInputsFromState();
+      updateSvg();
+    }
+
+    resetBtn.addEventListener("click", () => {
+      resetCardDefaults({ includeTheme: false });
+      showToast("Card mask reset to defaults.");
+    });
+
+    // =====================================================
+    // INTERACTIVE BRAND LOGO & COLOR RANDOMIZATION
+    // =====================================================
+    function randomizeBrandLogoCards() {
+      if (!brandLogoSvg) return;
+      const cardBg = brandLogoSvg.querySelector('g[data-logo-layer="card-bg"]');
+      if (!cardBg) return;
+
+      const randRange = (min, max) => min + Math.random() * (max - min);
+      const randBool = () => Math.random() < 0.5;
+      const cards = [
+        { cx: 88, cy: 94, w: 104, h: 148, rot: randRange(-20, -6) },
+        { cx: 278, cy: 90, w: 108, h: 152, rot: randRange(-6, 6) },
+        { cx: 466, cy: 94, w: 104, h: 148, rot: randRange(6, 20) }
+      ];
+      const svgNS = "http://www.w3.org/2000/svg";
+      cardBg.textContent = "";
+
+      for (const c of cards) {
+        const g = document.createElementNS(svgNS, "g");
+        g.setAttribute("transform", `translate(${c.cx} ${c.cy}) rotate(${c.rot.toFixed(1)})`);
+        const rx = Math.round(randRange(8, 28));
+        const outer = document.createElementNS(svgNS, "rect");
+        outer.setAttribute("x", String(-c.w / 2));
+        outer.setAttribute("y", String(-c.h / 2));
+        outer.setAttribute("width", String(c.w));
+        outer.setAttribute("height", String(c.h));
+        outer.setAttribute("rx", String(rx));
+        g.appendChild(outer);
+
+        if (randBool()) {
+          const inset = Math.round(randRange(12, 18));
+          const inner = document.createElementNS(svgNS, "rect");
+          inner.setAttribute("x", String(-c.w / 2 + inset));
+          inner.setAttribute("y", String(-c.h / 2 + inset));
+          inner.setAttribute("width", String(c.w - inset * 2));
+          inner.setAttribute("height", String(c.h - inset * 2));
+          inner.setAttribute("rx", String(Math.max(2, rx - inset)));
+          inner.setAttribute("fill", "none");
+          inner.setAttribute("stroke-opacity", "0.6");
+          g.appendChild(inner);
+        }
+        cardBg.appendChild(g);
+      }
+    }
+
+    function randomizeCardColors({ closeSecretModal = false, shuffleLogo = false } = {}) {
+      const randInt = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
+      const hex = rgbToHex(randInt(0, 255), randInt(0, 255), randInt(0, 255)).toUpperCase();
+      if (shuffleLogo) {
+        randomizeBrandLogoCards();
+      }
+      setMaskColor(hex, { live: false });
+      if (closeSecretModal) {
+        setSecretSettingsOpen(false);
+        showToast(`Mask color randomized: ${hex} (Press Esc to roll again)`);
+      } else {
+        showToast(`Mask color randomized: ${hex}`);
+      }
+    }
+
+    brandLogoBtn.addEventListener("click", () => {
+      if (!ENABLE_RANDOMIZE_FEATURES) return;
+      randomizeCardColors({ shuffleLogo: true });
+    });
+
+    // =====================================================
+    // SECRET SETTINGS (Esc) & THEME COLOR RGB PICKER
+    // =====================================================
+    let _themeColorRaf = 0;
+    let _themePersistTimer = 0;
+    let _pendingThemeHex = null;
+
+    function applyThemeColor(rawHex, { persist = true, live = false } = {}) {
+      if (!live) {
+        if (_themeColorRaf) {
+          cancelAnimationFrame(_themeColorRaf);
+          _themeColorRaf = 0;
+        }
+        if (_themePersistTimer) {
+          clearTimeout(_themePersistTimer);
+          _themePersistTimer = 0;
+        }
+        _pendingThemeHex = null;
+      }
+      const rgb = parseHexRgb(rawHex);
+      if (!rgb) return;
+      const hex = rgbToHex(rgb.r, rgb.g, rgb.b);
+      state.themeColor = hex;
+
+      const isNative = hex === DEFAULT_THEME_COLOR;
+      const luminance = (0.299 * rgb.r + 0.587 * rgb.g + 0.114 * rgb.b) / 255;
+
+      const hoverRgb = luminance < 0.18
+        ? mixRgb(rgb, { r: 255, g: 255, b: 255 }, 0.18)
+        : mixRgb(rgb, { r: 0, g: 0, b: 0 }, 0.18);
+      const hoverHex = isNative ? "#d1649e" : rgbToHex(hoverRgb.r, hoverRgb.g, hoverRgb.b);
+
+      const softRgb = mixRgb(rgb, { r: 255, g: 255, b: 255 }, 0.45);
+      const lighterRgb = mixRgb(rgb, { r: 255, g: 255, b: 255 }, 0.65);
+      const lightestRgb = mixRgb(rgb, { r: 255, g: 255, b: 255 }, 0.8);
+
+      const softHex = isNative ? "#ffb6dd" : rgbToHex(softRgb.r, softRgb.g, softRgb.b);
+      const lighterHex = isNative ? "#ffd0e9" : rgbToHex(lighterRgb.r, lighterRgb.g, lighterRgb.b);
+      const lightestHex = isNative ? "#ffe4f3" : rgbToHex(lightestRgb.r, lightestRgb.g, lightestRgb.b);
+      const contrastHex = luminance > 0.62 ? "#0f1117" : "#ffffff";
+
+      const rootStyle = document.documentElement.style;
+      rootStyle.setProperty("--accent", hex);
+      rootStyle.setProperty("--accent-hover", hoverHex);
+      rootStyle.setProperty("--accent-rgb", `${rgb.r}, ${rgb.g}, ${rgb.b}`);
+      rootStyle.setProperty("--accent-soft", softHex);
+      rootStyle.setProperty("--accent-lighter", lighterHex);
+      rootStyle.setProperty("--accent-lightest", lightestHex);
+      rootStyle.setProperty("--accent-contrast", contrastHex);
+
+      if (brandLogoSvg) {
+        const logoStroke = brandLogoSvg.querySelector('g[data-logo-layer="stroke"]');
+        const logoCards = brandLogoSvg.querySelector('g[data-logo-layer="card-bg"]');
+        if (logoStroke) logoStroke.setAttribute("stroke", hex);
+        if (logoCards) logoCards.setAttribute("stroke", hex);
+      }
+
+      themeColorInput.value = hex;
+      if (document.activeElement !== themeColorText) {
+        themeColorText.value = hex;
+      }
+
+      if (persist) {
+        safeStorageSet(STORAGE_KEYS.THEME_COLOR, hex);
+      }
+    }
+
+    function scheduleLiveThemeColor(rawHex) {
+      _pendingThemeHex = rawHex;
+      if (!_themeColorRaf) {
+        _themeColorRaf = requestAnimationFrame(() => {
+          _themeColorRaf = 0;
+          if (_pendingThemeHex !== null) {
+            const hex = _pendingThemeHex;
+            _pendingThemeHex = null;
+            applyThemeColor(hex, { persist: false, live: true });
+          }
+        });
+      }
+      clearTimeout(_themePersistTimer);
+      _themePersistTimer = setTimeout(() => {
+        _themePersistTimer = 0;
+        flushPendingThemeColor();
+      }, 160);
+    }
+
+    function flushPendingThemeColor() {
+      if (_themeColorRaf) {
+        cancelAnimationFrame(_themeColorRaf);
+        _themeColorRaf = 0;
+      }
+      if (_themePersistTimer) {
+        clearTimeout(_themePersistTimer);
+        _themePersistTimer = 0;
+      }
+      if (_pendingThemeHex !== null) {
+        const hex = _pendingThemeHex;
+        _pendingThemeHex = null;
+        applyThemeColor(hex, { persist: true, live: false });
+      } else {
+        safeStorageSet(STORAGE_KEYS.THEME_COLOR, state.themeColor);
+      }
+    }
+
+    function setSecretSettingsOpen(open) {
+      state.secretSettingsOpen = Boolean(open);
+      secretSettingsOverlay.classList.toggle("open", state.secretSettingsOpen);
+      secretSettingsOverlay.setAttribute("aria-hidden", String(!state.secretSettingsOpen));
+      if (state.secretSettingsOpen) {
+        themeColorInput.focus({ preventScroll: true });
+      }
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        setSecretSettingsOpen(!state.secretSettingsOpen);
+      }
+    });
+
+    closeSecretSettingsBtn.addEventListener("click", () => setSecretSettingsOpen(false));
+    secretSettingsOverlay.addEventListener("click", (e) => {
+      if (e.target === secretSettingsOverlay) setSecretSettingsOpen(false);
+    });
+
+    themeColorInput.addEventListener("input", () => scheduleLiveThemeColor(themeColorInput.value));
+    themeColorInput.addEventListener("change", () => {
+      _pendingThemeHex = themeColorInput.value;
+      flushPendingThemeColor();
+    });
+    themeColorText.addEventListener("input", () => {
+      const val = themeColorText.value.trim();
+      if (/^#[0-9a-fA-F]{6}$/.test(val)) scheduleLiveThemeColor(val);
+    });
+    themeColorText.addEventListener("blur", () => {
+      themeColorText.value = state.themeColor;
+      flushPendingThemeColor();
+    });
+
+    resetThemeColorBtn.addEventListener("click", () => {
+      themeColorText.value = DEFAULT_THEME_COLOR;
+      applyThemeColor(DEFAULT_THEME_COLOR);
+      showToast("Theme Color reset to native pink (#ff7ac1).");
+    });
+
+    nineSliceModeInput.addEventListener("change", () => {
+      state.nineSliceMode = nineSliceModeInput.checked;
+      if (state.nineSliceMode) {
+        state.ratioKey = "";
+        state.width = 128;
+        state.height = 128;
+        state.lockedRatio = 1;
+        state.cornersLinked = true;
+        state.radius = 24;
+        state.radiusTL = 24;
+        state.radiusTR = 24;
+        state.radiusBR = 24;
+        state.radiusBL = 24;
+        state.maskColor = "#FFFFFF";
+        state.maskOpacity = 100;
+        state.padding = 0;
+        if (state.outerStrokeColorIsDefault) {
+          state.outerStrokeColor = getDefaultOuterStrokeColor(state.maskColor);
+        }
+        state.showNineSliceGuides = true;
+        syncAllInputsFromState();
+        updateSvg();
+        showToast("Unity 9-Slice Preset applied (128 × 128, 24 px corners).");
+      }
+    });
+
+    fullRandomizeBtn.addEventListener("click", () => {
+      if (!ENABLE_RANDOMIZE_FEATURES) return;
+      randomizeCardColors({ closeSecretModal: true });
+    });
+
+    function syncRandomizeFeatureState() {
+      brandLogoBtn.classList.toggle("is-static", !ENABLE_RANDOMIZE_FEATURES);
+      brandLogoBtn.setAttribute(
+        "aria-label",
+        ENABLE_RANDOMIZE_FEATURES
+          ? "Card Vector logo — click to shuffle logo cards and randomize mask color"
+          : "Card Vector logo"
+      );
+      brandLogoBtn.title = ENABLE_RANDOMIZE_FEATURES
+        ? "Click to shuffle logo cards and randomize mask color"
+        : "Card Vector";
+      fullRandomizeBtn.disabled = !ENABLE_RANDOMIZE_FEATURES;
+      fullRandomizeBtn.title = ENABLE_RANDOMIZE_FEATURES
+        ? "Randomize the card mask color"
+        : "Color randomization is currently disabled";
+    }
+
+    resetAllBtn.addEventListener("click", () => {
+      resetCardDefaults({ includeTheme: true });
+      setSecretSettingsOpen(false);
+      showToast("All settings reset to factory defaults.");
+    });
+
+    function restoreSavedThemeColor() {
+      const saved = safeStorageGet(STORAGE_KEYS.THEME_COLOR);
+      applyThemeColor(saved || DEFAULT_THEME_COLOR, { persist: false });
+    }
+
+    // ResizeObserver so preview always fits smoothly inside stage
+    if (typeof ResizeObserver !== "undefined") {
+      new ResizeObserver(() => fitSvgPreviewToStage()).observe(canvasStage);
+    }
+    window.addEventListener("resize", fitSvgPreviewToStage);
+
+    // Initialize on load
+    syncRandomizeFeatureState();
+    restoreSavedThemeColor();
+    syncAllInputsFromState();
+    showRandomTip();
+    updateSvg();
+  </script>
+</body>
+</html>

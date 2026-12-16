@@ -1,0 +1,4495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Merge Vector — Vector Composition SVG &amp; PNG Studio</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0f1117;
+      --panel: #171a24;
+      --panel-2: #1f2433;
+      --border: #2c3347;
+      --text: #eef1f8;
+      --muted: #949db8;
+      --accent: #ff4b0f;
+      --accent-hover: #d13e0c;
+      --accent-rgb: 255, 75, 15;
+      --accent-soft: #ff9c7b;
+      --accent-lighter: #ffc0ab;
+      --accent-lightest: #ffdbcf;
+      --accent-contrast: #ffffff;
+      --success: #10b981;
+      --radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      scrollbar-width: thin;
+      scrollbar-color: #2f364d #12151f;
+    }
+
+    *::-webkit-scrollbar {
+      width: 10px;
+      height: 10px;
+    }
+
+    *::-webkit-scrollbar-track {
+      background: #12151f;
+    }
+
+    *::-webkit-scrollbar-thumb {
+      background: #2f364d;
+      border-radius: 999px;
+      border: 2px solid #12151f;
+    }
+
+    *::-webkit-scrollbar-thumb:hover {
+      background: #465070;
+    }
+
+    *::-webkit-scrollbar-corner {
+      background: #12151f;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      padding: 8px 20px;
+      min-height: 48px;
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      flex-shrink: 0;
+      position: relative;
+      z-index: 30;
+      overflow: visible;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      min-width: 345px;
+      min-height: 30px;
+    }
+
+    .brand-logo-wrap {
+      display: inline-flex;
+      align-items: center;
+      position: absolute;
+      top: -10px;
+      left: 4px;
+      z-index: 40;
+      filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.45));
+      user-select: none;
+      pointer-events: none;
+    }
+
+    .brand-logo-wrap svg {
+      display: block;
+      height: 138px;
+      width: auto;
+      overflow: visible;
+    }
+
+    .brand p {
+      font-size: 12px;
+      color: var(--muted);
+      margin-left: 356px;
+    }
+
+    @media (max-width: 1560px) {
+      .brand p {
+        display: none;
+      }
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .header-actions button {
+      padding: 6px 13px;
+      font-size: 12.5px;
+    }
+
+    .header-scale-select {
+      width: auto;
+      padding: 5px 9px;
+      font-size: 12px;
+      font-weight: 600;
+      border-radius: 8px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    button, .btn-label {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      color: var(--text);
+      padding: 9px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.15s ease;
+      user-select: none;
+    }
+
+    button:hover, .btn-label:hover {
+      border-color: #465070;
+      background: #262c3f;
+    }
+
+    button.primary, .btn-label.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-contrast);
+    }
+
+    button.primary:hover, .btn-label.primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+      color: var(--accent-contrast);
+    }
+
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    main {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 400px 1fr;
+      min-height: 0;
+    }
+
+    .sidebar {
+      background: var(--panel);
+      border-right: 1px solid var(--border);
+      padding: 90px 20px 24px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      overflow-y: auto;
+      min-height: 0;
+    }
+
+    @media (max-width: 900px) {
+      body {
+        height: auto;
+        min-height: 100vh;
+        overflow: auto;
+      }
+      main {
+        grid-template-columns: 1fr;
+      }
+      .brand {
+        min-width: 0;
+      }
+      .brand-logo-wrap {
+        position: static;
+      }
+      .brand-logo-wrap svg {
+        height: 96px;
+      }
+      .sidebar {
+        padding: 20px;
+      }
+    }
+
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .control-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      gap: 8px;
+    }
+
+    .control-label span.val {
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+      text-transform: none;
+      white-space: nowrap;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 210px;
+    }
+
+    .sub-card {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 12px;
+      background: rgba(var(--accent-rgb), 0.07);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    select {
+      width: 100%;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 13.5px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    input[type="number"] {
+      font-variant-numeric: tabular-nums;
+    }
+
+    input[type="text"]:focus,
+    input[type="number"]:focus,
+    select:focus {
+      border-color: var(--accent);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .color-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    input[type="color"] {
+      appearance: none;
+      width: 36px;
+      height: 36px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: transparent;
+      cursor: pointer;
+      padding: 2px;
+      flex-shrink: 0;
+    }
+
+    input[type="color"]::-webkit-color-swatch-wrapper {
+      padding: 0;
+    }
+
+    input[type="color"]::-webkit-color-swatch {
+      border: none;
+      border-radius: 5px;
+    }
+
+    .segmented {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      background: var(--panel-2);
+      padding: 3px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      gap: 2px;
+    }
+
+    .segmented button {
+      border: none;
+      background: transparent;
+      padding: 6px 8px;
+      font-size: 12px;
+      justify-content: center;
+      border-radius: 6px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .segmented button.active {
+      background: var(--accent);
+      color: var(--accent-contrast);
+    }
+
+    .mini-btn {
+      padding: 3px 8px;
+      font-size: 11px;
+      border-radius: 6px;
+      line-height: 1.2;
+    }
+
+    .mini-btn.active {
+      background: rgba(var(--accent-rgb), 0.25);
+      border-color: var(--accent);
+      color: var(--accent-lightest);
+    }
+
+    .preset-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .preset-chip {
+      padding: 4px 9px;
+      font-size: 11px;
+      border-radius: 999px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    .preset-chip:hover {
+      color: var(--text);
+      border-color: var(--accent);
+      background: rgba(var(--accent-rgb), 0.16);
+    }
+
+    .preset-chip.active {
+      background: rgba(var(--accent-rgb), 0.24);
+      border-color: var(--accent);
+      color: var(--accent-lightest);
+    }
+
+    .dim-num-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dim-num-row input[type="number"] {
+      padding: 7px 9px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .dim-unit {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    .helper-note {
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    /* Upload button & Vector Layer List */
+    .upload-btn {
+      width: 100%;
+      justify-content: center;
+      padding: 10px 14px;
+      font-size: 13px;
+    }
+
+    .layer-list {
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      border-radius: 8px;
+      max-height: 210px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .layer-empty {
+      padding: 16px 12px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .layer-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 9px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+      cursor: pointer;
+      transition: background 0.12s ease;
+      user-select: none;
+    }
+
+    .layer-item:last-child {
+      border-bottom: none;
+    }
+
+    .layer-item:hover {
+      background: rgba(var(--accent-rgb), 0.12);
+    }
+
+    .layer-item.active {
+      background: rgba(var(--accent-rgb), 0.22);
+      border-left: 3px solid var(--accent);
+      padding-left: 6px;
+    }
+
+    .layer-item.is-hidden .layer-name {
+      opacity: 0.45;
+      text-decoration: line-through;
+    }
+
+    .layer-name-wrap {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .layer-index-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      opacity: 0.55;
+      flex-shrink: 0;
+    }
+
+    .layer-item.active .layer-index-dot {
+      opacity: 1;
+    }
+
+    .layer-name {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .layer-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      flex-shrink: 0;
+    }
+
+    .layer-icon-btn {
+      padding: 3px 6px;
+      font-size: 11px;
+      border-radius: 5px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      line-height: 1;
+    }
+
+    .layer-icon-btn:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: var(--border);
+      color: var(--text);
+    }
+
+    .layer-icon-btn.danger:hover {
+      background: rgba(239, 68, 68, 0.18);
+      border-color: rgba(239, 68, 68, 0.45);
+      color: #fca5a5;
+    }
+
+    .layer-toolbar {
+      display: flex;
+      gap: 6px;
+    }
+
+    .layer-toolbar button {
+      flex: 1;
+      justify-content: center;
+      padding: 6px 8px;
+      font-size: 11.5px;
+    }
+
+    .transform-empty {
+      padding: 12px;
+      border: 1px dashed var(--border);
+      border-radius: 8px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .quick-row {
+      display: flex;
+      gap: 6px;
+    }
+
+    .quick-row button {
+      flex: 1;
+      justify-content: center;
+      padding: 5px 8px;
+      font-size: 11.5px;
+    }
+
+    .workspace {
+      display: flex;
+      flex-direction: column;
+      background: #0b0d12;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .workspace-toolbar {
+      padding: 12px 20px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(23, 26, 36, 0.75);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: nowrap;
+      font-size: 12px;
+      color: var(--muted);
+      min-width: 0;
+    }
+
+    .workspace-badges {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 0 10 auto;
+      flex-wrap: nowrap;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    #summaryBadge {
+      display: block;
+      flex: 0 1 auto;
+      min-width: 96px;
+      max-width: 240px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .badge.ok {
+      border-color: rgba(16, 185, 129, 0.4);
+      color: #6ee7b7;
+    }
+
+    .canvas-stage-wrap {
+      flex: 1;
+      position: relative;
+      display: flex;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .stage-overlay-controls {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      z-index: 15;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .grid-toggle-btn {
+      padding: 6px 11px;
+      font-size: 12px;
+      border-radius: 999px;
+      background: rgba(23, 26, 36, 0.85);
+      border: 1px solid var(--border);
+      color: var(--text);
+      backdrop-filter: blur(6px);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+    }
+
+    .grid-toggle-btn:hover {
+      background: rgba(38, 44, 63, 0.95);
+      border-color: #465070;
+    }
+
+    .grid-toggle-btn.active {
+      background: rgba(15, 17, 23, 0.88);
+      border-color: var(--accent);
+      color: var(--accent-lightest);
+      box-shadow: 0 4px 14px rgba(15, 17, 23, 0.32);
+    }
+
+    .canvas-stage {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 38px;
+      overflow: hidden;
+      min-width: 0;
+      min-height: 0;
+      background-color: #0b0d12;
+      background-image:
+        linear-gradient(45deg, #191f2e 25%, transparent 25%),
+        linear-gradient(-45deg, #191f2e 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #191f2e 75%),
+        linear-gradient(-45deg, transparent 75%, #191f2e 75%);
+      background-size: 24px 24px;
+      background-position: 0 0, 0 12px, 12px -12px, -12px 0;
+      position: relative;
+    }
+
+    .canvas-stage.light-grid {
+      background-color: #ffffff;
+      background-image:
+        linear-gradient(45deg, #dfe4ee 25%, transparent 25%),
+        linear-gradient(-45deg, #dfe4ee 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #dfe4ee 75%),
+        linear-gradient(-45deg, transparent 75%, #dfe4ee 75%);
+    }
+
+    .canvas-stage.is-dragover::after {
+      content: "Drop .SVG files to add them to the canvas";
+      position: absolute;
+      inset: 16px;
+      border: 2px dashed var(--accent);
+      border-radius: 14px;
+      background: rgba(15, 17, 23, 0.78);
+      color: var(--accent-lightest);
+      font-size: 16px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 30;
+      pointer-events: none;
+    }
+
+    .svg-preview-container {
+      position: relative;
+      max-width: 100%;
+      max-height: 100%;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px dashed rgba(255, 255, 255, 0.18);
+      border-radius: 0;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      overflow: visible;
+    }
+
+    .canvas-stage.light-grid .svg-preview-container {
+      border-color: rgba(15, 17, 23, 0.24);
+      box-shadow: 0 14px 36px rgba(15, 17, 23, 0.16);
+    }
+
+    .svg-preview-container > svg.merged-artwork-svg {
+      display: block;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    .svg-preview-container > svg.selection-overlay-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    .stage-empty-hint {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      pointer-events: none;
+      text-align: center;
+      padding: 20px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .stage-empty-hint strong {
+      color: var(--text);
+      font-size: 14px;
+    }
+
+    .code-drawer {
+      border-top: 1px solid var(--border);
+      background: var(--panel);
+      padding: 12px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .code-drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .code-drawer-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .code-drawer pre {
+      background: #0b0d12;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-family: "Cascadia Code", Consolas, monospace;
+      font-size: 12px;
+      color: var(--accent-soft);
+      max-height: 110px;
+      overflow: auto;
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+
+    .tip-bar-btn {
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 400;
+      line-height: 1.35;
+      text-align: left;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex: 0 1 auto;
+      min-width: 0;
+      max-width: 640px;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .tip-bar-btn #tipText {
+      display: block;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    @media (max-width: 900px) {
+      .workspace-toolbar {
+        flex-wrap: wrap;
+      }
+      .workspace-badges {
+        flex-wrap: wrap;
+      }
+    }
+
+    .tip-bar-btn:hover {
+      background: rgba(var(--accent-rgb), 0.12);
+      border-color: rgba(var(--accent-rgb), 0.3);
+      color: var(--text);
+    }
+
+    .tip-prefix {
+      font-weight: 800;
+      font-size: 14px;
+      color: var(--text);
+      flex-shrink: 0;
+      letter-spacing: 0.01em;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--panel-2);
+      border: 1px solid var(--accent);
+      color: var(--text);
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 100;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Secret Settings Modal (Esc) */
+    .secret-settings-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(10, 12, 18, 0.72);
+      backdrop-filter: blur(4px) grayscale(60%);
+      -webkit-backdrop-filter: blur(4px) grayscale(60%);
+    }
+
+    .secret-settings-overlay.open {
+      display: flex;
+    }
+
+    .secret-settings-modal {
+      width: min(410px, calc(100vw - 32px));
+      background: var(--panel);
+      border: 1px solid var(--accent);
+      border-radius: 14px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(var(--accent-rgb), 0.25);
+      padding: 18px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .secret-settings-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .secret-settings-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .secret-settings-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: 0.01em;
+    }
+
+    .secret-kbd {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .secret-close-btn {
+      padding: 4px 9px;
+      font-size: 14px;
+      line-height: 1;
+      border-radius: 7px;
+      color: var(--muted);
+    }
+
+    .secret-close-btn:hover {
+      color: var(--text);
+    }
+
+    .secret-danger-section {
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .secret-reset-btn {
+      width: 100%;
+      justify-content: center;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      border-radius: 9px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .secret-reset-btn:hover {
+      background: #262c3f;
+      border-color: #525f85;
+      color: #ffffff;
+    }
+
+    .secret-reset-btn:active {
+      transform: scale(0.985);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="brand-logo-wrap" aria-label="Merge Vector logo">
+        <svg id="brandLogoSvg" xmlns="http://www.w3.org/2000/svg" width="624" height="252" viewBox="-24 -36 624 252">
+          <!-- Overlapping merged vector shapes motif behind the wordmark -->
+          <g data-logo-layer="shape-bg" fill="rgba(15, 17, 23, 0.72)" stroke="#ff4b0f" stroke-width="5" stroke-linejoin="round">
+            <rect x="28" y="22" width="132" height="132" rx="22" transform="rotate(-10 94 88)" />
+            <circle cx="290" cy="88" r="74" />
+            <polygon points="484,12 560,152 408,152" transform="rotate(8 484 96)" />
+          </g>
+          <g data-logo-layer="stroke" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-weight="800" font-size="82" text-anchor="middle" fill="none" stroke="#ff4b0f" stroke-width="32" stroke-linejoin="round">
+            <text x="286" y="118">Merge Vector</text>
+          </g>
+          <g data-logo-layer="fill" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-weight="800" font-size="82" text-anchor="middle" fill="#ffffff">
+            <text x="286" y="118">Merge Vector</text>
+          </g>
+        </svg>
+      </div>
+      <p>Upload, arrange, scale &amp; rotate multiple SVG vectors together and export as one merged SVG or PNG</p>
+    </div>
+
+    <div class="header-actions">
+      <select id="pngScaleSelect" class="header-scale-select" title="PNG export resolution multiplier">
+        <option value="1">PNG 1×</option>
+        <option value="2" selected>PNG 2×</option>
+        <option value="4">PNG 4×</option>
+      </select>
+      <button id="downloadPngBtn" title="Export a high-resolution PNG of the merged canvas">Export .PNG</button>
+      <button id="downloadSvgBtn" class="primary" title="Export all arranged vectors as a single merged .SVG file">Export .SVG</button>
+    </div>
+  </header>
+
+  <main>
+    <aside class="sidebar">
+      <!-- 1. Upload Vectors -->
+      <div class="control-group">
+        <div class="control-label">
+          <span>Add Vectors</span>
+          <span class="val" id="layerCountVal">0 vectors</span>
+        </div>
+        <label class="btn-label primary upload-btn" for="svgFileInput" title="Upload one or more .svg vector files (or drag &amp; drop onto the canvas)">
+          + Upload .SVG File(s)
+        </label>
+        <input type="file" id="svgFileInput" accept=".svg,image/svg+xml" multiple style="display:none;" />
+      </div>
+
+      <!-- 2. Layers in Canvas -->
+      <div class="control-group">
+        <div class="control-label">
+          <span>Vectors on Canvas</span>
+          <span class="val" id="selectedNameVal">None</span>
+        </div>
+        <div class="layer-list" id="layerList">
+          <div class="layer-empty">No vectors yet — upload or drag &amp; drop .SVG files onto the canvas.</div>
+        </div>
+        <div class="layer-toolbar">
+          <button type="button" id="duplicateLayerBtn" disabled title="Duplicate selected vector(s) (Ctrl+D)">Duplicate</button>
+          <button type="button" id="shatterLayerBtn" disabled title="Break the selected vector apart into its individual component layers">Shatter Vector</button>
+        </div>
+        <div class="layer-toolbar">
+          <button type="button" id="combineLayersBtn" disabled title="Combine 2 or more selected vectors into a single vector layer">Combine Selected</button>
+        </div>
+      </div>
+
+      <!-- 3. Selected Vector Transform -->
+      <div class="control-group">
+        <div class="control-label">
+          <span>Selected Vector Transform</span>
+          <button type="button" id="resetTransformBtn" class="mini-btn" disabled title="Reset position, scale, rotation, flip, and opacity">Reset</button>
+        </div>
+
+        <div id="transformEmptyNotice" class="transform-empty">
+          Click a vector in the list or on the canvas to move, scale, or rotate it.
+        </div>
+
+        <div id="transformControls" class="sub-card" style="display:none;">
+          <!-- Position -->
+          <div class="control-label" style="font-size:11px;">
+            <span>Position (Center)</span>
+            <button type="button" id="centerLayerBtn" class="mini-btn" title="Center selected vector on canvas">Center</button>
+          </div>
+          <div class="grid-2">
+            <div class="dim-num-row">
+              <span class="dim-unit">X</span>
+              <input type="number" id="posXInput" step="1" value="500" aria-label="Position X" />
+              <span class="dim-unit">px</span>
+            </div>
+            <div class="dim-num-row">
+              <span class="dim-unit">Y</span>
+              <input type="number" id="posYInput" step="1" value="500" aria-label="Position Y" />
+              <span class="dim-unit">px</span>
+            </div>
+          </div>
+
+          <!-- Scale -->
+          <div class="control-label" style="font-size:11px;margin-top:2px;">
+            <span>Scale</span>
+            <span style="display:inline-flex;align-items:center;gap:6px;">
+              <span class="val" id="scaleVal">100%</span>
+              <button type="button" id="scaleLockBtn" class="mini-btn active" aria-pressed="true" title="Lock X and Y scale together">🔗 Linked</button>
+            </span>
+          </div>
+          <div id="uniformScaleRow">
+            <input type="range" id="scaleSlider" min="5" max="400" step="1" value="100" aria-label="Uniform scale slider" />
+          </div>
+          <div class="grid-2">
+            <div class="dim-num-row">
+              <span class="dim-unit">X</span>
+              <input type="number" id="scaleXInput" min="1" max="2000" step="1" value="100" aria-label="Scale X percent" />
+              <span class="dim-unit">%</span>
+            </div>
+            <div class="dim-num-row">
+              <span class="dim-unit">Y</span>
+              <input type="number" id="scaleYInput" min="1" max="2000" step="1" value="100" aria-label="Scale Y percent" />
+              <span class="dim-unit">%</span>
+            </div>
+          </div>
+
+          <!-- Rotation -->
+          <div class="control-label" style="font-size:11px;margin-top:2px;">
+            <span>Rotation</span>
+            <span class="val" id="rotVal">0°</span>
+          </div>
+          <div class="dim-num-row">
+            <input type="range" id="rotSlider" min="-180" max="180" step="1" value="0" aria-label="Rotation slider" />
+            <input type="number" id="rotInput" min="-360" max="360" step="1" value="0" style="width:76px;flex-shrink:0;" aria-label="Rotation degrees" />
+          </div>
+          <div class="quick-row">
+            <button type="button" id="rotMinus90Btn" title="Rotate 90° counter-clockwise">-90°</button>
+            <button type="button" id="rotZeroBtn" title="Reset rotation to 0°">0°</button>
+            <button type="button" id="rotPlus90Btn" title="Rotate 90° clockwise">+90°</button>
+          </div>
+
+          <!-- Flip & Opacity -->
+          <div class="quick-row" style="margin-top:2px;">
+            <button type="button" id="flipHBtn" title="Flip vector horizontally">⇄ Flip H</button>
+            <button type="button" id="flipVBtn" title="Flip vector vertically">⇅ Flip V</button>
+          </div>
+          <div class="control-label" style="font-size:11px;margin-top:2px;">
+            <span>Opacity</span>
+            <span class="val" id="layerOpacityVal">100%</span>
+          </div>
+          <input type="range" id="layerOpacitySlider" min="5" max="100" step="1" value="100" aria-label="Selected vector opacity" />
+
+          <!-- Per-Vector Color Adjustment -->
+          <div style="border-top:1px solid rgba(255,255,255,0.08);padding-top:10px;margin-top:2px;display:flex;flex-direction:column;gap:8px;">
+            <div class="control-label" style="font-size:11px;">
+              <span>Color Adjustment</span>
+              <span class="val" id="layerColorModeVal">Original</span>
+            </div>
+            <select id="layerColorModeSelect" aria-label="Vector color adjustment mode">
+              <option value="none" selected>Original (Unchanged)</option>
+              <option value="recolor">Solid Recolor (Monochrome / Black / White)</option>
+              <option value="modulate">Modulate / Tint (Multiply — White &amp; Shaded)</option>
+              <option value="hsb">Hue / Sat / Bright (Full-Color Art)</option>
+            </select>
+
+            <div id="layerRecolorGroup" style="display:none;flex-direction:column;gap:6px;">
+              <div class="color-row">
+                <input type="color" id="layerRecolorInput" value="#ffffff" aria-label="Solid recolor picker" />
+                <input type="text" id="layerRecolorText" value="#FFFFFF" aria-label="Solid recolor hex" />
+              </div>
+              <div class="helper-note">Replaces all visible vector ink with one flat color (ideal for icons, masks &amp; black/white shapes).</div>
+            </div>
+
+            <div id="layerModulateGroup" style="display:none;flex-direction:column;gap:6px;">
+              <div class="color-row">
+                <input type="color" id="layerModulateInput" value="#ffffff" aria-label="Modulate tint picker" />
+                <input type="text" id="layerModulateText" value="#FFFFFF" aria-label="Modulate tint hex" />
+              </div>
+              <div class="helper-note">Multiplies RGB channels like Unity Tint / Godot Modulate (white becomes the tint color; shading stays intact).</div>
+            </div>
+
+            <div id="layerHsbGroup" style="display:none;flex-direction:column;gap:7px;">
+              <div class="control-label" style="font-size:11px;">
+                <span>Hue Shift</span>
+                <span class="val" id="layerHueVal">0°</span>
+              </div>
+              <input type="range" id="layerHueSlider" min="-180" max="180" step="1" value="0" aria-label="Hue shift degrees" />
+              <div class="control-label" style="font-size:11px;">
+                <span>Saturation</span>
+                <span class="val" id="layerSatVal">100%</span>
+              </div>
+              <input type="range" id="layerSatSlider" min="0" max="200" step="1" value="100" aria-label="Saturation percent" />
+              <div class="control-label" style="font-size:11px;">
+                <span>Brightness</span>
+                <span class="val" id="layerBrightVal">100%</span>
+              </div>
+              <input type="range" id="layerBrightSlider" min="0" max="200" step="1" value="100" aria-label="Brightness percent" />
+              <div class="quick-row">
+                <button type="button" id="resetHsbBtn" title="Reset Hue, Saturation, and Brightness">Reset HSB</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. Canvas Size -->
+      <div class="control-group">
+        <div class="control-label">
+          <span>Canvas Size</span>
+          <button type="button" id="swapCanvasBtn" class="mini-btn" title="Swap canvas width and height">⇄ Swap</button>
+        </div>
+        <select id="canvasPresetSelect" aria-label="Canvas and paper size presets">
+          <option value="" disabled hidden>Select a canvas or paper size…</option>
+          <optgroup label="Paper Sizes (300 DPI)">
+            <option value="2550x3300">A4 Printer Paper 8.5 x 11&quot; (2550 × 3300)</option>
+            <option value="2480x3508">ISO A4 — 210 × 297 mm (2480 × 3508)</option>
+            <option value="2550x4200">Legal — 8.5 × 14&quot; (2550 × 4200)</option>
+            <option value="3300x5100">Tabloid / Ledger — 11 × 17&quot; (3300 × 5100)</option>
+            <option value="1748x2480">ISO A5 — 148 × 210 mm (1748 × 2480)</option>
+            <option value="3508x4961">ISO A3 — 297 × 420 mm (3508 × 4961)</option>
+            <option value="1200x1800">Postcard — 4 × 6&quot; (1200 × 1800)</option>
+            <option value="1500x2100">Photo / Flyer — 5 × 7&quot; (1500 × 2100)</option>
+          </optgroup>
+          <optgroup label="Digital &amp; Card Sizes">
+            <option value="512x512">Square 512 × 512</option>
+            <option value="1000x1000" selected>Square 1000 × 1000</option>
+            <option value="1920x1080">HD 1080p (1920 × 1080)</option>
+            <option value="1080x1920">Vertical 9:16 (1080 × 1920)</option>
+            <option value="300x450">Card Mask (300 × 450)</option>
+          </optgroup>
+        </select>
+        <div class="grid-2">
+          <div class="dim-num-row">
+            <span class="dim-unit">W</span>
+            <input type="number" id="canvasWInput" min="64" max="6000" step="1" value="1000" aria-label="Canvas width" />
+            <span class="dim-unit">px</span>
+          </div>
+          <div class="dim-num-row">
+            <span class="dim-unit">H</span>
+            <input type="number" id="canvasHInput" min="64" max="6000" step="1" value="1000" aria-label="Canvas height" />
+            <span class="dim-unit">px</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. Canvas Background -->
+      <div class="control-group">
+        <div class="control-label">
+          <span>Canvas Background</span>
+          <span class="val" id="bgModeVal">Transparent</span>
+        </div>
+        <div class="segmented" id="bgModeSegmented">
+          <button type="button" data-bg="transparent" class="active">Transparent</button>
+          <button type="button" data-bg="solid">Solid Color</button>
+        </div>
+        <div id="bgColorRow" class="color-row" style="display:none;margin-top:2px;">
+          <input type="color" id="bgColorInput" value="#1e293b" aria-label="Canvas background color picker" />
+          <input type="text" id="bgColorText" value="#1E293B" aria-label="Canvas background hex color" />
+        </div>
+      </div>
+    </aside>
+
+    <section class="workspace">
+      <div class="workspace-toolbar">
+        <div class="workspace-badges">
+          <span class="badge" id="summaryBadge">0 Vectors</span>
+          <span class="badge ok" id="renderModeBadge">Merged SVG</span>
+          <span class="badge" id="dimensionsBadge">SVG: 1000 × 1000 px • PNG: 2000 × 2000 px</span>
+        </div>
+        <button type="button" id="tipBarBtn" class="tip-bar-btn" title="Click for another random tip">
+          <strong id="tipPrefix" class="tip-prefix">Tip:</strong>
+          <span id="tipText"></span>
+        </button>
+      </div>
+
+      <div class="canvas-stage-wrap">
+        <div class="stage-overlay-controls">
+          <button type="button" id="lightGridToggleBtn" class="grid-toggle-btn" aria-pressed="false" title="Toggle light checkered backdrop for previewing dark vectors">
+            ☀️ Light Grid
+          </button>
+        </div>
+        <div class="canvas-stage" id="canvasStage">
+          <div class="svg-preview-container" id="svgPreviewContainer">
+            <div class="stage-empty-hint" id="stageEmptyHint">
+              <strong>Drop .SVG files here</strong>
+              <span>or click “+ Upload .SVG File(s)” in the inspector to start merging.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="code-drawer">
+        <div class="code-drawer-header">
+          <div class="control-label" style="gap: 10px;">
+            <span>Merged SVG Markup</span>
+            <span class="val" id="svgSizeLabel">0 B</span>
+          </div>
+          <div class="code-drawer-controls">
+            <button type="button" id="copySvgBtn" class="mini-btn" style="padding:5px 10px;font-size:12px;" title="Copy merged SVG markup to clipboard">📋 Copy SVG</button>
+          </div>
+        </div>
+        <pre id="svgCodeOutput"></pre>
+      </div>
+    </section>
+  </main>
+
+  <!-- Secret Settings Modal (toggled via Esc) -->
+  <div class="secret-settings-overlay" id="secretSettingsOverlay" aria-hidden="true">
+    <div class="secret-settings-modal" id="secretSettingsModal" role="dialog" aria-modal="true" aria-labelledby="secretSettingsTitle">
+      <div class="secret-settings-header">
+        <div class="secret-settings-title-wrap">
+          <span class="secret-settings-title" id="secretSettingsTitle">Secret Settings</span>
+          <span class="secret-kbd">Esc</span>
+        </div>
+        <button type="button" id="closeSecretSettingsBtn" class="secret-close-btn" aria-label="Close Secret Settings" title="Close (Esc)">×</button>
+      </div>
+
+      <div class="control-group">
+        <div class="control-label">
+          <span>Theme Color</span>
+          <button type="button" id="resetThemeColorBtn" class="mini-btn" title="Reset Theme Color back to native orange (#ff4b0f)">Reset</button>
+        </div>
+        <div class="color-row">
+          <input type="color" id="themeColorInput" value="#ff4b0f" aria-label="Theme Color picker" />
+          <input type="text" id="themeColorText" value="#ff4b0f" aria-label="Theme Color hex value" />
+        </div>
+      </div>
+
+      <div class="secret-danger-section">
+        <button type="button" id="resetAllBtn" class="secret-reset-btn" title="Clear canvas and reset canvas size, background, and Theme Color to factory defaults">
+          Reset All
+        </button>
+        <div class="helper-note" style="text-align: center;">
+          Press <strong>Esc</strong> anytime to toggle this panel.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const DEFAULT_THEME_COLOR = "#ff4b0f";
+    const STORAGE_KEYS = {
+      THEME_COLOR: "mergeVector_themeColor_v2"
+    };
+
+    const APP_TIPS = [
+      "Drag and drop multiple .SVG files directly onto the canvas stage to import them all at once.",
+      "Press Ctrl+D (or Cmd+D) to duplicate the selected vector with all of its current transforms intact.",
+      "Drag the corner handles on the selected vector to scale, or drag the top knob to rotate (hold Shift to snap to 15°).",
+      "Use the Arrow keys to nudge the selected vector by 1 px, or hold Shift + Arrow to nudge by 10 px.",
+      "Every uploaded SVG automatically gets unique internal IDs so masks and gradients from Word Vector, Grid Vector, or Card Vector never collide.",
+      "Click any layer in the sidebar list to select it, or use ↑ / ↓ to change which vector sits in front.",
+      "Press Delete or Backspace anytime to remove the currently selected vector from the canvas.",
+      "Toggle '☀️ Light Grid' on the canvas stage when arranging dark vectors on a transparent background.",
+      "Hold Ctrl/Cmd or Shift while clicking vectors (or drag a box on empty canvas) to multi-select, press Ctrl+A to select all, and click Combine Selected to merge pieces into one layer.",
+      "Press Esc anytime to open Secret Settings with a live Theme Color picker and Reset All."
+    ];
+
+    const state = {
+      canvasW: 1000,
+      canvasH: 1000,
+      bgMode: "transparent", // transparent, solid
+      bgColor: "#1E293B",
+      layers: [],
+      selectedLayerIds: new Set(),
+      selectionAnchorId: null,
+      scaleLinked: true,
+      nextLayerUid: 1,
+      pngScale: 2,
+      lightGrid: false,
+      themeColor: DEFAULT_THEME_COLOR,
+      secretSettingsOpen: false,
+      lastTipIndex: -1,
+      previewScale: 1,
+      currentSvgString: ""
+    };
+
+    // DOM References
+    const brandLogoSvg = document.getElementById("brandLogoSvg");
+    const pngScaleSelect = document.getElementById("pngScaleSelect");
+    const downloadPngBtn = document.getElementById("downloadPngBtn");
+    const downloadSvgBtn = document.getElementById("downloadSvgBtn");
+
+    const svgFileInput = document.getElementById("svgFileInput");
+    const layerCountVal = document.getElementById("layerCountVal");
+    const selectedNameVal = document.getElementById("selectedNameVal");
+    const layerList = document.getElementById("layerList");
+    const duplicateLayerBtn = document.getElementById("duplicateLayerBtn");
+    const shatterLayerBtn = document.getElementById("shatterLayerBtn");
+    const combineLayersBtn = document.getElementById("combineLayersBtn");
+
+    const resetTransformBtn = document.getElementById("resetTransformBtn");
+    const transformEmptyNotice = document.getElementById("transformEmptyNotice");
+    const transformControls = document.getElementById("transformControls");
+    const centerLayerBtn = document.getElementById("centerLayerBtn");
+    const posXInput = document.getElementById("posXInput");
+    const posYInput = document.getElementById("posYInput");
+    const scaleVal = document.getElementById("scaleVal");
+    const scaleLockBtn = document.getElementById("scaleLockBtn");
+    const uniformScaleRow = document.getElementById("uniformScaleRow");
+    const scaleSlider = document.getElementById("scaleSlider");
+    const scaleXInput = document.getElementById("scaleXInput");
+    const scaleYInput = document.getElementById("scaleYInput");
+    const rotVal = document.getElementById("rotVal");
+    const rotSlider = document.getElementById("rotSlider");
+    const rotInput = document.getElementById("rotInput");
+    const rotMinus90Btn = document.getElementById("rotMinus90Btn");
+    const rotZeroBtn = document.getElementById("rotZeroBtn");
+    const rotPlus90Btn = document.getElementById("rotPlus90Btn");
+    const flipHBtn = document.getElementById("flipHBtn");
+    const flipVBtn = document.getElementById("flipVBtn");
+    const layerOpacityVal = document.getElementById("layerOpacityVal");
+    const layerOpacitySlider = document.getElementById("layerOpacitySlider");
+    const layerColorModeVal = document.getElementById("layerColorModeVal");
+    const layerColorModeSelect = document.getElementById("layerColorModeSelect");
+    const layerRecolorGroup = document.getElementById("layerRecolorGroup");
+    const layerRecolorInput = document.getElementById("layerRecolorInput");
+    const layerRecolorText = document.getElementById("layerRecolorText");
+    const layerModulateGroup = document.getElementById("layerModulateGroup");
+    const layerModulateInput = document.getElementById("layerModulateInput");
+    const layerModulateText = document.getElementById("layerModulateText");
+    const layerHsbGroup = document.getElementById("layerHsbGroup");
+    const layerHueVal = document.getElementById("layerHueVal");
+    const layerHueSlider = document.getElementById("layerHueSlider");
+    const layerSatVal = document.getElementById("layerSatVal");
+    const layerSatSlider = document.getElementById("layerSatSlider");
+    const layerBrightVal = document.getElementById("layerBrightVal");
+    const layerBrightSlider = document.getElementById("layerBrightSlider");
+    const resetHsbBtn = document.getElementById("resetHsbBtn");
+
+    const swapCanvasBtn = document.getElementById("swapCanvasBtn");
+    const canvasPresetSelect = document.getElementById("canvasPresetSelect");
+    const canvasWInput = document.getElementById("canvasWInput");
+    const canvasHInput = document.getElementById("canvasHInput");
+    const bgModeVal = document.getElementById("bgModeVal");
+    const bgModeSegmented = document.getElementById("bgModeSegmented");
+    const bgColorRow = document.getElementById("bgColorRow");
+    const bgColorInput = document.getElementById("bgColorInput");
+    const bgColorText = document.getElementById("bgColorText");
+
+    const summaryBadge = document.getElementById("summaryBadge");
+    const dimensionsBadge = document.getElementById("dimensionsBadge");
+    const tipBarBtn = document.getElementById("tipBarBtn");
+    const tipText = document.getElementById("tipText");
+    const lightGridToggleBtn = document.getElementById("lightGridToggleBtn");
+    const canvasStage = document.getElementById("canvasStage");
+    const svgPreviewContainer = document.getElementById("svgPreviewContainer");
+    const stageEmptyHint = document.getElementById("stageEmptyHint");
+
+    const svgSizeLabel = document.getElementById("svgSizeLabel");
+    const copySvgBtn = document.getElementById("copySvgBtn");
+    const svgCodeOutput = document.getElementById("svgCodeOutput");
+
+    const secretSettingsOverlay = document.getElementById("secretSettingsOverlay");
+    const closeSecretSettingsBtn = document.getElementById("closeSecretSettingsBtn");
+    const resetThemeColorBtn = document.getElementById("resetThemeColorBtn");
+    const themeColorInput = document.getElementById("themeColorInput");
+    const themeColorText = document.getElementById("themeColorText");
+    const resetAllBtn = document.getElementById("resetAllBtn");
+
+    // Utilities
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => toast.classList.remove("show"), 3200);
+    }
+
+    function fmtNum(n) {
+      if (!Number.isFinite(n)) return "0";
+      return String(Number(n.toFixed(2)));
+    }
+
+    function clampNum(val, min, max, fallback) {
+      const n = Number(val);
+      if (!Number.isFinite(n)) return fallback;
+      return Math.max(min, Math.min(max, n));
+    }
+
+    function escapeXml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function normalizeHex(raw) {
+      const s = String(raw || "").trim();
+      const m6 = s.match(/^#?([0-9a-fA-F]{6})$/);
+      if (m6) return `#${m6[1].toUpperCase()}`;
+      const m3 = s.match(/^#?([0-9a-fA-F]{3})$/);
+      if (m3) {
+        const [r, g, b] = m3[1].split("");
+        return `#${r}${r}${g}${g}${b}${b}`.toUpperCase();
+      }
+      return null;
+    }
+
+    function parseHexRgb(hex) {
+      const norm = normalizeHex(hex);
+      if (!norm) return null;
+      const n = parseInt(norm.slice(1), 16);
+      return { r: (n >> 16) & 255, g: (n >> 8) & 255, b: n & 255 };
+    }
+
+    function rgbToHex(r, g, b) {
+      const clamp = (v) => Math.max(0, Math.min(255, Math.round(Number(v) || 0)));
+      return (
+        "#" +
+        [clamp(r), clamp(g), clamp(b)]
+          .map((v) => v.toString(16).padStart(2, "0"))
+          .join("")
+      );
+    }
+
+    function mixRgb(rgb, target, amount) {
+      return {
+        r: rgb.r + (target.r - rgb.r) * amount,
+        g: rgb.g + (target.g - rgb.g) * amount,
+        b: rgb.b + (target.b - rgb.b) * amount
+      };
+    }
+
+    function safeStorageGet(key) {
+      try { return window.localStorage.getItem(key); } catch (_) { return null; }
+    }
+
+    function safeStorageSet(key, val) {
+      try { window.localStorage.setItem(key, val); } catch (_) {}
+    }
+
+    function normalizeAngle(deg) {
+      let a = ((Number(deg) || 0) + 180) % 360;
+      if (a < 0) a += 360;
+      a -= 180;
+      if (Math.abs(a + 180) < 0.001) a = 180;
+      return Number(a.toFixed(1));
+    }
+
+    function showRandomTip() {
+      if (!APP_TIPS.length) return;
+      let idx = Math.floor(Math.random() * APP_TIPS.length);
+      if (APP_TIPS.length > 1 && idx === state.lastTipIndex) {
+        idx = (idx + 1) % APP_TIPS.length;
+      }
+      state.lastTipIndex = idx;
+      tipText.textContent = APP_TIPS[idx];
+      tipBarBtn.title = `${APP_TIPS[idx]} (Click for another tip)`;
+    }
+
+    function getSelectedLayers() {
+      if (!state.selectedLayerIds.size) return [];
+      return state.layers.filter((l) => state.selectedLayerIds.has(l.id));
+    }
+
+    function getSelectedLayer() {
+      const sel = getSelectedLayers();
+      return sel.length ? sel[sel.length - 1] : null;
+    }
+
+    function getLayerCanvasCorners(layer) {
+      const hw = (layer.viewBox.w * layer.scaleX) / 2;
+      const hh = (layer.viewBox.h * layer.scaleY) / 2;
+      const rad = (layer.rotation * Math.PI) / 180;
+      const c = Math.cos(rad);
+      const s = Math.sin(rad);
+      return [
+        [-hw, -hh],
+        [hw, -hh],
+        [hw, hh],
+        [-hw, hh]
+      ].map(([lx, ly]) => ({
+        x: layer.x + lx * c - ly * s,
+        y: layer.y + lx * s + ly * c
+      }));
+    }
+
+    function getLayerCanvasAABB(layer) {
+      const pts = getLayerCanvasCorners(layer);
+      let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+      for (const p of pts) {
+        if (p.x < minX) minX = p.x;
+        if (p.y < minY) minY = p.y;
+        if (p.x > maxX) maxX = p.x;
+        if (p.y > maxY) maxY = p.y;
+      }
+      return { minX, minY, maxX, maxY };
+    }
+
+    function getSelectionBounds(layers = getSelectedLayers()) {
+      const visible = layers.filter((l) => l.visible);
+      if (!visible.length) return null;
+      if (visible.length === 1) {
+        const l = visible[0];
+        return {
+          isGroup: false,
+          cx: l.x,
+          cy: l.y,
+          halfW: (l.viewBox.w * l.scaleX) / 2,
+          halfH: (l.viewBox.h * l.scaleY) / 2,
+          rotation: l.rotation
+        };
+      }
+      let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+      for (const l of visible) {
+        const b = getLayerCanvasAABB(l);
+        if (b.minX < minX) minX = b.minX;
+        if (b.minY < minY) minY = b.minY;
+        if (b.maxX > maxX) maxX = b.maxX;
+        if (b.maxY > maxY) maxY = b.maxY;
+      }
+      return {
+        isGroup: true,
+        cx: (minX + maxX) / 2,
+        cy: (minY + maxY) / 2,
+        halfW: Math.max(1, (maxX - minX) / 2),
+        halfH: Math.max(1, (maxY - minY) / 2),
+        rotation: 0
+      };
+    }
+
+    // =====================================================
+    // SVG INGESTION & ID NAMESPACING
+    // =====================================================
+    const INHERITABLE_SVG_ATTRS = [
+      "fill", "fill-opacity", "fill-rule", "stroke", "stroke-width",
+      "stroke-opacity", "stroke-linecap", "stroke-linejoin", "stroke-miterlimit",
+      "stroke-dasharray", "stroke-dashoffset", "color", "font-family", "font-size",
+      "font-weight", "font-style", "text-anchor", "clip-rule"
+    ];
+
+    function parseLengthPx(raw) {
+      if (!raw) return NaN;
+      const m = String(raw).trim().match(/^([+-]?[\d.]+)(px|pt|pc|mm|cm|in)?$/i);
+      if (!m) return NaN;
+      const val = parseFloat(m[1]);
+      if (!Number.isFinite(val) || val <= 0) return NaN;
+      const unit = (m[2] || "px").toLowerCase();
+      const mult = { px: 1, pt: 96 / 72, pc: 16, in: 96, cm: 96 / 2.54, mm: 96 / 25.4 }[unit] || 1;
+      return val * mult;
+    }
+
+    // =====================================================
+    // PURE VECTOR COLOR BAKING (Approach A — Zero <filter>)
+    // =====================================================
+    const COLOR_ATTR_NAMES = ["fill", "stroke", "stop-color", "flood-color", "lighting-color", "color"];
+    const CSS_COLOR_PROP_RE = /\b(fill|stroke|stop-color|flood-color|lighting-color|color)\s*:\s*([^;!}]+)/gi;
+    const _namedColorCache = new Map();
+    let _colorProbeCtx = null;
+
+    function parseCssColorToRgba(raw) {
+      if (!raw) return null;
+      const s = String(raw).trim();
+      if (!s) return null;
+      const low = s.toLowerCase();
+      if (
+        low === "none" ||
+        low === "transparent" ||
+        low === "inherit" ||
+        low === "initial" ||
+        low === "unset" ||
+        low === "currentcolor" ||
+        low.startsWith("url(") ||
+        low.startsWith("var(")
+      ) {
+        return null;
+      }
+
+      // #RGB, #RGBA, #RRGGBB, #RRGGBBAA
+      const hexMatch = s.match(/^#([0-9a-fA-F]{3,8})$/);
+      if (hexMatch) {
+        const h = hexMatch[1];
+        if (h.length === 3 || h.length === 4) {
+          const r = parseInt(h[0] + h[0], 16);
+          const g = parseInt(h[1] + h[1], 16);
+          const b = parseInt(h[2] + h[2], 16);
+          const a = h.length === 4 ? parseInt(h[3] + h[3], 16) / 255 : 1;
+          return { r, g, b, a };
+        }
+        if (h.length === 6 || h.length === 8) {
+          const r = parseInt(h.slice(0, 2), 16);
+          const g = parseInt(h.slice(2, 4), 16);
+          const b = parseInt(h.slice(4, 6), 16);
+          const a = h.length === 8 ? parseInt(h.slice(6, 8), 16) / 255 : 1;
+          return { r, g, b, a };
+        }
+      }
+
+      // rgb(...) / rgba(...)
+      const rgbMatch = low.match(/^rgba?\(\s*([\d.]+%?)\s*[,\s]\s*([\d.]+%?)\s*[,\s]\s*([\d.]+%?)(?:\s*[,/]\s*([\d.]+%?))?\s*\)$/);
+      if (rgbMatch) {
+        const parseCh = (v) => v.endsWith("%") ? Math.round((parseFloat(v) / 100) * 255) : Math.round(parseFloat(v));
+        const r = Math.max(0, Math.min(255, parseCh(rgbMatch[1])));
+        const g = Math.max(0, Math.min(255, parseCh(rgbMatch[2])));
+        const b = Math.max(0, Math.min(255, parseCh(rgbMatch[3])));
+        let a = 1;
+        if (rgbMatch[4] !== undefined) {
+          a = rgbMatch[4].endsWith("%") ? parseFloat(rgbMatch[4]) / 100 : parseFloat(rgbMatch[4]);
+          a = Math.max(0, Math.min(1, Number.isFinite(a) ? a : 1));
+        }
+        return { r, g, b, a };
+      }
+
+      // Named CSS colors / hsl() via cached canvas 2D probe
+      if (_namedColorCache.has(low)) return _namedColorCache.get(low);
+      if (!_colorProbeCtx) {
+        const c = document.createElement("canvas");
+        c.width = 1;
+        c.height = 1;
+        _colorProbeCtx = c.getContext("2d");
+      }
+      _colorProbeCtx.fillStyle = "#010203";
+      _colorProbeCtx.fillStyle = s;
+      const resolved = _colorProbeCtx.fillStyle;
+      if (resolved === "#010203" && low !== "#010203") {
+        _namedColorCache.set(low, null);
+        return null;
+      }
+      const parsed = parseCssColorToRgba(resolved);
+      _namedColorCache.set(low, parsed);
+      return parsed;
+    }
+
+    function rgbToHsl(r, g, b) {
+      r /= 255; g /= 255; b /= 255;
+      const max = Math.max(r, g, b);
+      const min = Math.min(r, g, b);
+      let h = 0, s = 0;
+      const l = (max + min) / 2;
+      if (max !== min) {
+        const d = max - min;
+        s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+        if (max === r) h = ((g - b) / d + (g < b ? 6 : 0)) * 60;
+        else if (max === g) h = ((b - r) / d + 2) * 60;
+        else h = ((r - g) / d + 4) * 60;
+      }
+      return { h, s, l };
+    }
+
+    function hslToRgb(h, s, l) {
+      h = ((h % 360) + 360) % 360;
+      const c = (1 - Math.abs(2 * l - 1)) * s;
+      const x = c * (1 - Math.abs(((h / 60) % 2) - 1));
+      const m = l - c / 2;
+      let r1 = 0, g1 = 0, b1 = 0;
+      if (h < 60) [r1, g1, b1] = [c, x, 0];
+      else if (h < 120) [r1, g1, b1] = [x, c, 0];
+      else if (h < 180) [r1, g1, b1] = [0, c, x];
+      else if (h < 240) [r1, g1, b1] = [0, x, c];
+      else if (h < 300) [r1, g1, b1] = [x, 0, c];
+      else [r1, g1, b1] = [c, 0, x];
+      return {
+        r: Math.max(0, Math.min(255, Math.round((r1 + m) * 255))),
+        g: Math.max(0, Math.min(255, Math.round((g1 + m) * 255))),
+        b: Math.max(0, Math.min(255, Math.round((b1 + m) * 255)))
+      };
+    }
+
+    function formatRgbaForSvg(rgba) {
+      if (rgba.a >= 0.999) return rgbToHex(rgba.r, rgba.g, rgba.b);
+      return `rgba(${Math.round(rgba.r)}, ${Math.round(rgba.g)}, ${Math.round(rgba.b)}, ${Number(rgba.a.toFixed(3))})`;
+    }
+
+    function transformRgbaForLayer(rgba, layer) {
+      if (!rgba || !layer || layer.colorMode === "none") return rgba;
+      if (layer.colorMode === "recolor") {
+        const t = parseHexRgb(layer.recolorColor) || { r: 255, g: 255, b: 255 };
+        return { r: t.r, g: t.g, b: t.b, a: rgba.a };
+      }
+      if (layer.colorMode === "modulate") {
+        const t = parseHexRgb(layer.modulateColor) || { r: 255, g: 255, b: 255 };
+        return {
+          r: Math.round((rgba.r * t.r) / 255),
+          g: Math.round((rgba.g * t.g) / 255),
+          b: Math.round((rgba.b * t.b) / 255),
+          a: rgba.a
+        };
+      }
+      if (layer.colorMode === "hsb") {
+        const hsl = rgbToHsl(rgba.r, rgba.g, rgba.b);
+        const nextH = (hsl.h + (Number(layer.hueShift) || 0) + 360) % 360;
+        const nextS = Math.max(0, Math.min(1, hsl.s * ((Number(layer.saturation) ?? 100) / 100)));
+        const rgb1 = hslToRgb(nextH, nextS, hsl.l);
+        const bright = Math.max(0, (Number(layer.brightness) ?? 100) / 100);
+        return {
+          r: Math.max(0, Math.min(255, Math.round(rgb1.r * bright))),
+          g: Math.max(0, Math.min(255, Math.round(rgb1.g * bright))),
+          b: Math.max(0, Math.min(255, Math.round(rgb1.b * bright))),
+          a: rgba.a
+        };
+      }
+      return rgba;
+    }
+
+    function transformCssTextForLayer(cssText, layer) {
+      if (!cssText || layer.colorMode === "none") return cssText;
+      return cssText.replace(CSS_COLOR_PROP_RE, (match, prop, val) => {
+        const rgba = parseCssColorToRgba(val);
+        if (!rgba) return match;
+        const next = transformRgbaForLayer(rgba, layer);
+        return `${prop}: ${formatRgbaForSvg(next)}`;
+      });
+    }
+
+    function serializeLayerFromRoot(rootSvg, layer) {
+      const workRoot = rootSvg.cloneNode(true);
+      const isColorActive = layer && layer.colorMode && layer.colorMode !== "none";
+
+      if (isColorActive) {
+        const walkAndBake = (el) => {
+          const tag = el.localName ? el.localName.toLowerCase() : "";
+          // Never touch colors inside <mask> or <clipPath> so alpha cutouts stay intact
+          if (tag === "mask" || tag === "clippath") return;
+
+          for (const attrName of COLOR_ATTR_NAMES) {
+            if (el.hasAttribute(attrName)) {
+              const rgba = parseCssColorToRgba(el.getAttribute(attrName));
+              if (rgba) {
+                el.setAttribute(attrName, formatRgbaForSvg(transformRgbaForLayer(rgba, layer)));
+              }
+            }
+          }
+          if (el.hasAttribute("style")) {
+            el.setAttribute("style", transformCssTextForLayer(el.getAttribute("style"), layer));
+          }
+          if (tag === "style" && el.textContent) {
+            el.textContent = transformCssTextForLayer(el.textContent, layer);
+          }
+
+          for (const child of Array.from(el.children)) {
+            walkAndBake(child);
+          }
+        };
+        walkAndBake(workRoot);
+      }
+
+      // Preserve inheritable presentation attributes from source root <svg>
+      const rootPresAttrs = [];
+      let rootHadFill = false;
+      for (const attrName of INHERITABLE_SVG_ATTRS) {
+        if (workRoot.hasAttribute(attrName)) {
+          if (attrName === "fill") rootHadFill = true;
+          rootPresAttrs.push(`${attrName}="${escapeXml(workRoot.getAttribute(attrName))}"`);
+        }
+      }
+      // In Solid Recolor mode, if source root had no explicit fill, set fill on wrapper <g>
+      // so shapes relying on SVG's implicit default black fill inherit the recolor cleanly.
+      if (isColorActive && layer.colorMode === "recolor" && !rootHadFill) {
+        rootPresAttrs.push(`fill="${escapeXml(layer.recolorColor)}"`);
+      }
+
+      const serializer = new XMLSerializer();
+      const defsMarkupParts = [];
+      const contentMarkupParts = [];
+
+      for (const child of Array.from(workRoot.childNodes)) {
+        if (child.nodeType === 1 && child.localName.toLowerCase() === "defs") {
+          for (const defChild of Array.from(child.childNodes)) {
+            if (defChild.nodeType === 1) {
+              defsMarkupParts.push(serializer.serializeToString(defChild));
+            }
+          }
+        } else if (child.nodeType === 1) {
+          contentMarkupParts.push(serializer.serializeToString(child));
+        }
+      }
+
+      const cleanXmlns = (s) => s.replace(/\s+xmlns="http:\/\/www\.w3\.org\/2000\/svg"/g, "");
+      const defsMarkup = defsMarkupParts.map(cleanXmlns).join("\n    ");
+      let innerMarkup = contentMarkupParts.map(cleanXmlns).join("\n    ");
+      if (rootPresAttrs.length) {
+        innerMarkup = `<g ${rootPresAttrs.join(" ")}>\n    ${innerMarkup}\n    </g>`;
+      }
+
+      return { defsMarkup, innerMarkup };
+    }
+
+    function rebakeLayerColors(layer) {
+      if (!layer || !layer.baseRootSvg) return;
+      const baked = serializeLayerFromRoot(layer.baseRootSvg, layer);
+      layer.defsMarkup = baked.defsMarkup;
+      layer.innerMarkup = baked.innerMarkup;
+    }
+
+    function parseAndNamespaceSvg(rawText, idPrefix) {
+      const parser = new DOMParser();
+      const doc = parser.parseFromString(rawText, "image/svg+xml");
+      const parseErr = doc.querySelector("parsererror");
+      const rootSvg = doc.documentElement;
+      if (parseErr || !rootSvg || rootSvg.localName.toLowerCase() !== "svg") {
+        throw new Error("File is not a valid SVG document.");
+      }
+
+      // Determine source viewBox
+      let vx = 0, vy = 0, vw = NaN, vh = NaN;
+      const vbRaw = rootSvg.getAttribute("viewBox");
+      if (vbRaw) {
+        const parts = vbRaw.trim().split(/[\s,]+/).map(Number);
+        if (parts.length === 4 && parts.every(Number.isFinite) && parts[2] > 0 && parts[3] > 0) {
+          [vx, vy, vw, vh] = parts;
+        }
+      }
+      if (!Number.isFinite(vw) || !Number.isFinite(vh)) {
+        vw = parseLengthPx(rootSvg.getAttribute("width")) || 300;
+        vh = parseLengthPx(rootSvg.getAttribute("height")) || 300;
+      }
+
+      // Remove scripts for safety
+      rootSvg.querySelectorAll("script").forEach((s) => s.remove());
+
+      // Collect and rename all internal IDs so merged vectors never collide
+      const idMap = new Map();
+      const allEls = [rootSvg, ...rootSvg.querySelectorAll("*")];
+      for (const el of allEls) {
+        const oldId = el.getAttribute("id");
+        if (oldId) {
+          const newId = `${idPrefix}${oldId}`;
+          idMap.set(oldId, newId);
+          el.setAttribute("id", newId);
+        }
+      }
+
+      const replaceUrlRefs = (str) =>
+        str.replace(/url\(\s*(['"]?)#([^)'"]+)\1\s*\)/g, (match, q, refId) =>
+          idMap.has(refId) ? `url(#${idMap.get(refId)})` : match
+        );
+
+      let usesXlink = false;
+      for (const el of allEls) {
+        for (const attr of Array.from(el.attributes)) {
+          if (attr.name === "id") continue;
+          let val = attr.value;
+          let changed = false;
+          if (val.includes("url(")) {
+            const next = replaceUrlRefs(val);
+            if (next !== val) { val = next; changed = true; }
+          }
+          if ((attr.name === "href" || attr.name === "xlink:href") && val.startsWith("#")) {
+            if (attr.name === "xlink:href") usesXlink = true;
+            const refId = val.slice(1);
+            if (idMap.has(refId)) {
+              val = `#${idMap.get(refId)}`;
+              changed = true;
+            }
+          }
+          if (changed) {
+            if (attr.namespaceURI) el.setAttributeNS(attr.namespaceURI, attr.name, val);
+            else el.setAttribute(attr.name, val);
+          }
+        }
+        if (el.localName && el.localName.toLowerCase() === "style" && el.textContent) {
+          el.textContent = replaceUrlRefs(el.textContent);
+        }
+      }
+
+      return {
+        viewBox: { x: vx, y: vy, w: vw, h: vh },
+        baseRootSvg: rootSvg,
+        usesXlink
+      };
+    }
+
+    function createLayerFromSvgText(rawText, baseName, overrides = null) {
+      const uid = state.nextLayerUid++;
+      const idPrefix = `mv${uid}_`;
+      const parsed = parseAndNamespaceSvg(rawText, idPrefix);
+
+      // Default placement: centered on canvas, auto-fit if bigger than 75% of canvas
+      let initScale = 1;
+      const maxFitW = state.canvasW * 0.75;
+      const maxFitH = state.canvasH * 0.75;
+      if (parsed.viewBox.w > maxFitW || parsed.viewBox.h > maxFitH) {
+        initScale = Math.min(maxFitW / parsed.viewBox.w, maxFitH / parsed.viewBox.h);
+        initScale = Math.max(0.05, Number(initScale.toFixed(3)));
+      }
+
+      const layer = {
+        id: `layer-${uid}`,
+        uid,
+        name: baseName,
+        rawSvgText: rawText,
+        baseRootSvg: parsed.baseRootSvg,
+        viewBox: parsed.viewBox,
+        defsMarkup: "",
+        innerMarkup: "",
+        usesXlink: parsed.usesXlink,
+        x: overrides ? overrides.x : Math.round(state.canvasW / 2),
+        y: overrides ? overrides.y : Math.round(state.canvasH / 2),
+        scaleX: overrides ? overrides.scaleX : initScale,
+        scaleY: overrides ? overrides.scaleY : initScale,
+        rotation: overrides ? overrides.rotation : 0,
+        flipH: overrides ? overrides.flipH : false,
+        flipV: overrides ? overrides.flipV : false,
+        opacity: overrides ? overrides.opacity : 100,
+        visible: overrides ? overrides.visible : true,
+        colorMode: overrides && overrides.colorMode ? overrides.colorMode : "none",
+        recolorColor: overrides && overrides.recolorColor ? overrides.recolorColor : "#FFFFFF",
+        modulateColor: overrides && overrides.modulateColor ? overrides.modulateColor : "#FFFFFF",
+        hueShift: overrides && overrides.hueShift !== undefined ? overrides.hueShift : 0,
+        saturation: overrides && overrides.saturation !== undefined ? overrides.saturation : 100,
+        brightness: overrides && overrides.brightness !== undefined ? overrides.brightness : 100
+      };
+      rebakeLayerColors(layer);
+      return layer;
+    }
+
+    function getLayerTransformString(layer) {
+      const sx = layer.scaleX * (layer.flipH ? -1 : 1);
+      const sy = layer.scaleY * (layer.flipV ? -1 : 1);
+      const localCx = layer.viewBox.x + layer.viewBox.w / 2;
+      const localCy = layer.viewBox.y + layer.viewBox.h / 2;
+      const parts = [`translate(${fmtNum(layer.x)} ${fmtNum(layer.y)})`];
+      if (Math.abs(layer.rotation) > 0.001) {
+        parts.push(`rotate(${fmtNum(layer.rotation)})`);
+      }
+      if (Math.abs(sx - 1) > 0.0005 || Math.abs(sy - 1) > 0.0005) {
+        parts.push(`scale(${fmtNum(sx)} ${fmtNum(sy)})`);
+      }
+      if (Math.abs(localCx) > 0.001 || Math.abs(localCy) > 0.001) {
+        parts.push(`translate(${fmtNum(-localCx)} ${fmtNum(-localCy)})`);
+      }
+      return parts.join(" ");
+    }
+
+    // =====================================================
+    // MERGED SVG BUILDER
+    // =====================================================
+    function buildMergedSvg({ forPreview = false } = {}) {
+      const w = state.canvasW;
+      const h = state.canvasH;
+      const visibleLayers = state.layers.filter((l) => l.visible);
+      const usesXlink = visibleLayers.some((l) => l.usesXlink);
+      const xlinkAttr = usesXlink ? ` xmlns:xlink="http://www.w3.org/1999/xlink"` : "";
+
+      const defsParts = [];
+      for (const layer of visibleLayers) {
+        if (layer.defsMarkup) defsParts.push(`    ${layer.defsMarkup}`);
+      }
+
+      const bodyLines = [];
+      if (defsParts.length) {
+        bodyLines.push(`  <defs>\n${defsParts.join("\n")}\n  </defs>`);
+      }
+
+      if (state.bgMode === "solid") {
+        bodyLines.push(`  <rect id="canvas-background" x="0" y="0" width="${w}" height="${h}" fill="${state.bgColor}" />`);
+      }
+
+      for (const layer of visibleLayers) {
+        const tr = getLayerTransformString(layer);
+        const op = Math.max(0.05, Math.min(1, layer.opacity / 100));
+        const opAttr = op < 0.999 ? ` opacity="${fmtNum(op)}"` : "";
+        const previewAttrs = forPreview ? ` data-layer-id="${escapeXml(layer.id)}" style="cursor:move;"` : "";
+        // In preview, include a transparent hit-rect matching the vector's viewBox so hollow/thin vectors are easy to click & drag
+        const hitRect = forPreview
+          ? `\n    <rect data-hit-proxy="1" x="${fmtNum(layer.viewBox.x)}" y="${fmtNum(layer.viewBox.y)}" width="${fmtNum(layer.viewBox.w)}" height="${fmtNum(layer.viewBox.h)}" fill="transparent" />`
+          : "";
+        bodyLines.push(
+          `  <g id="${escapeXml(layer.id)}"${previewAttrs} transform="${tr}"${opAttr}>${hitRect}\n    ${layer.innerMarkup}\n  </g>`
+        );
+      }
+
+      const classAttr = forPreview ? ` class="merged-artwork-svg"` : "";
+      return [
+        `<svg xmlns="http://www.w3.org/2000/svg"${xlinkAttr}${classAttr} width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">`,
+        ...bodyLines,
+        `</svg>`
+      ].join("\n");
+    }
+
+    // =====================================================
+    // INTERACTIVE SELECTION OVERLAY (Preview-Only)
+    // =====================================================
+    let selectionOverlaySvg = null;
+
+    function ensureSelectionOverlay() {
+      if (!selectionOverlaySvg || !svgPreviewContainer.contains(selectionOverlaySvg)) {
+        selectionOverlaySvg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+        selectionOverlaySvg.setAttribute("class", "selection-overlay-svg");
+        svgPreviewContainer.appendChild(selectionOverlaySvg);
+      }
+      selectionOverlaySvg.setAttribute("viewBox", `0 0 ${state.canvasW} ${state.canvasH}`);
+      return selectionOverlaySvg;
+    }
+
+    let activeMarqueeRect = null;
+
+    function renderSelectionOverlay() {
+      const overlay = ensureSelectionOverlay();
+      overlay.textContent = "";
+      const svgNS = "http://www.w3.org/2000/svg";
+      const invScale = 1 / Math.max(0.05, state.previewScale || 1);
+      const sw = 1.6 * invScale;
+
+      const selected = getSelectedLayers().filter((l) => l.visible);
+      if (selected.length) {
+        const bounds = getSelectionBounds(selected);
+        if (bounds) {
+          // Draw subtle individual outlines when 2+ vectors are selected
+          if (selected.length > 1) {
+            for (const layer of selected) {
+              const hw = (layer.viewBox.w * layer.scaleX) / 2;
+              const hh = (layer.viewBox.h * layer.scaleY) / 2;
+              const subG = document.createElementNS(svgNS, "g");
+              subG.setAttribute("transform", `translate(${fmtNum(layer.x)} ${fmtNum(layer.y)}) rotate(${fmtNum(layer.rotation)})`);
+              const subBox = document.createElementNS(svgNS, "rect");
+              subBox.setAttribute("x", fmtNum(-hw));
+              subBox.setAttribute("y", fmtNum(-hh));
+              subBox.setAttribute("width", fmtNum(hw * 2));
+              subBox.setAttribute("height", fmtNum(hh * 2));
+              subBox.setAttribute("fill", "none");
+              subBox.setAttribute("stroke", "var(--accent)");
+              subBox.setAttribute("stroke-opacity", "0.45");
+              subBox.setAttribute("stroke-width", fmtNum(sw * 0.75));
+              subG.appendChild(subBox);
+              overlay.appendChild(subG);
+            }
+          }
+
+          const { cx, cy, halfW, halfH, rotation } = bounds;
+          const handleR = 5.5 * invScale;
+          const rotStemLen = 26 * invScale;
+
+          const g = document.createElementNS(svgNS, "g");
+          g.setAttribute("transform", `translate(${fmtNum(cx)} ${fmtNum(cy)}) rotate(${fmtNum(rotation)})`);
+
+          // Bounding box outline
+          const box = document.createElementNS(svgNS, "rect");
+          box.setAttribute("x", fmtNum(-halfW));
+          box.setAttribute("y", fmtNum(-halfH));
+          box.setAttribute("width", fmtNum(halfW * 2));
+          box.setAttribute("height", fmtNum(halfH * 2));
+          box.setAttribute("fill", "none");
+          box.setAttribute("stroke", "var(--accent)");
+          box.setAttribute("stroke-width", fmtNum(sw));
+          box.setAttribute("stroke-dasharray", `${fmtNum(5 * invScale)} ${fmtNum(3 * invScale)}`);
+          g.appendChild(box);
+
+          // Rotation stem + top handle
+          const stem = document.createElementNS(svgNS, "line");
+          stem.setAttribute("x1", "0");
+          stem.setAttribute("y1", fmtNum(-halfH));
+          stem.setAttribute("x2", "0");
+          stem.setAttribute("y2", fmtNum(-halfH - rotStemLen));
+          stem.setAttribute("stroke", "var(--accent)");
+          stem.setAttribute("stroke-width", fmtNum(sw));
+          g.appendChild(stem);
+
+          const rotKnob = document.createElementNS(svgNS, "circle");
+          rotKnob.setAttribute("cx", "0");
+          rotKnob.setAttribute("cy", fmtNum(-halfH - rotStemLen));
+          rotKnob.setAttribute("r", fmtNum(handleR * 1.15));
+          rotKnob.setAttribute("fill", "var(--accent)");
+          rotKnob.setAttribute("stroke", "#0f1117");
+          rotKnob.setAttribute("stroke-width", fmtNum(sw));
+          rotKnob.setAttribute("data-handle", "rotate");
+          rotKnob.style.pointerEvents = "all";
+          rotKnob.style.cursor = "grab";
+          g.appendChild(rotKnob);
+
+          // 4 Corner scale handles
+          const corners = [
+            { key: "nw", x: -halfW, y: -halfH, cursor: "nwse-resize" },
+            { key: "ne", x: halfW, y: -halfH, cursor: "nesw-resize" },
+            { key: "se", x: halfW, y: halfH, cursor: "nwse-resize" },
+            { key: "sw", x: -halfW, y: halfH, cursor: "nesw-resize" }
+          ];
+          const hSize = handleR * 1.8;
+          for (const c of corners) {
+            const rect = document.createElementNS(svgNS, "rect");
+            rect.setAttribute("x", fmtNum(c.x - hSize / 2));
+            rect.setAttribute("y", fmtNum(c.y - hSize / 2));
+            rect.setAttribute("width", fmtNum(hSize));
+            rect.setAttribute("height", fmtNum(hSize));
+            rect.setAttribute("rx", fmtNum(2 * invScale));
+            rect.setAttribute("fill", "#ffffff");
+            rect.setAttribute("stroke", "var(--accent)");
+            rect.setAttribute("stroke-width", fmtNum(sw));
+            rect.setAttribute("data-handle", `scale-${c.key}`);
+            rect.style.pointerEvents = "all";
+            rect.style.cursor = c.cursor;
+            g.appendChild(rect);
+          }
+
+          overlay.appendChild(g);
+        }
+      }
+
+      // Marquee selection box (if dragging on empty canvas)
+      if (activeMarqueeRect && (activeMarqueeRect.w > 1 || activeMarqueeRect.h > 1)) {
+        const mq = document.createElementNS(svgNS, "rect");
+        mq.setAttribute("x", fmtNum(activeMarqueeRect.x));
+        mq.setAttribute("y", fmtNum(activeMarqueeRect.y));
+        mq.setAttribute("width", fmtNum(activeMarqueeRect.w));
+        mq.setAttribute("height", fmtNum(activeMarqueeRect.h));
+        mq.setAttribute("fill", "rgba(var(--accent-rgb), 0.14)");
+        mq.setAttribute("stroke", "var(--accent)");
+        mq.setAttribute("stroke-width", fmtNum(sw));
+        mq.setAttribute("stroke-dasharray", `${fmtNum(4 * invScale)} ${fmtNum(3 * invScale)}`);
+        overlay.appendChild(mq);
+      }
+    }
+
+    // =====================================================
+    // ZERO-LAG LIVE PATCHING & FULL SVG SYNC
+    // =====================================================
+    let _livePatchRaf = 0;
+    let _commitTimer = 0;
+    let _dirtyCommit = false;
+
+    function applyLiveLayerPatch(layersOrLayer) {
+      const artSvg = svgPreviewContainer.querySelector("svg.merged-artwork-svg");
+      if (!artSvg) return false;
+      const list = Array.isArray(layersOrLayer)
+        ? layersOrLayer
+        : layersOrLayer
+        ? [layersOrLayer]
+        : getSelectedLayers();
+      if (!list.length) return false;
+      for (const layer of list) {
+        const g = artSvg.querySelector(`g[data-layer-id="${CSS.escape(layer.id)}"]`);
+        if (!g) continue;
+        g.setAttribute("transform", getLayerTransformString(layer));
+        const op = Math.max(0.05, Math.min(1, layer.opacity / 100));
+        if (op < 0.999) g.setAttribute("opacity", fmtNum(op));
+        else g.removeAttribute("opacity");
+      }
+      renderSelectionOverlay();
+      return true;
+    }
+
+    function applyLiveBgColorPatch() {
+      const artSvg = svgPreviewContainer.querySelector("svg.merged-artwork-svg");
+      if (!artSvg) return false;
+      const bgRect = artSvg.querySelector("#canvas-background");
+      if (!bgRect) return false;
+      bgRect.setAttribute("fill", state.bgColor);
+      return true;
+    }
+
+    function applyLiveLayerColorBake(layersOrLayer) {
+      const list = Array.isArray(layersOrLayer)
+        ? layersOrLayer
+        : layersOrLayer
+        ? [layersOrLayer]
+        : getSelectedLayers();
+      if (!list.length) return false;
+      const artSvg = svgPreviewContainer.querySelector("svg.merged-artwork-svg");
+      if (!artSvg) return false;
+
+      for (const layer of list) {
+        rebakeLayerColors(layer);
+        const g = artSvg.querySelector(`g[data-layer-id="${CSS.escape(layer.id)}"]`);
+        if (!g) continue;
+        const hitRect = `<rect data-hit-proxy="1" x="${fmtNum(layer.viewBox.x)}" y="${fmtNum(layer.viewBox.y)}" width="${fmtNum(layer.viewBox.w)}" height="${fmtNum(layer.viewBox.h)}" fill="transparent" />`;
+        g.innerHTML = `${hitRect}\n${layer.innerMarkup}`;
+      }
+
+      // Update <defs> if any visible layer has defs (e.g. recolored gradients)
+      const visibleDefs = state.layers.filter((l) => l.visible && l.defsMarkup).map((l) => l.defsMarkup);
+      let defsEl = artSvg.querySelector("defs");
+      if (visibleDefs.length) {
+        if (!defsEl) {
+          defsEl = document.createElementNS("http://www.w3.org/2000/svg", "defs");
+          artSvg.insertBefore(defsEl, artSvg.firstChild);
+        }
+        defsEl.innerHTML = visibleDefs.join("\n");
+      } else if (defsEl) {
+        defsEl.remove();
+      }
+      return true;
+    }
+
+    let _pendingPatchMode = "transform";
+
+    function scheduleLivePatch({ bgOnly = false, colorBake = false } = {}) {
+      _dirtyCommit = true;
+      if (colorBake) _pendingPatchMode = "colorBake";
+      else if (bgOnly && _pendingPatchMode !== "colorBake") _pendingPatchMode = "bgOnly";
+      else if (!bgOnly && _pendingPatchMode !== "colorBake") _pendingPatchMode = "transform";
+
+      if (!_livePatchRaf) {
+        _livePatchRaf = requestAnimationFrame(() => {
+          _livePatchRaf = 0;
+          const mode = _pendingPatchMode;
+          _pendingPatchMode = "transform";
+          const ok =
+            mode === "colorBake"
+              ? applyLiveLayerColorBake(getSelectedLayers())
+              : mode === "bgOnly"
+              ? applyLiveBgColorPatch()
+              : applyLiveLayerPatch(getSelectedLayers());
+          if (!ok) flushPendingCommit();
+        });
+      }
+      clearTimeout(_commitTimer);
+      _commitTimer = setTimeout(() => {
+        _commitTimer = 0;
+        flushPendingCommit();
+      }, 150);
+    }
+
+    function flushPendingCommit() {
+      const hadColorBake = _livePatchRaf && _pendingPatchMode === "colorBake";
+      if (_livePatchRaf) {
+        cancelAnimationFrame(_livePatchRaf);
+        _livePatchRaf = 0;
+      }
+      _pendingPatchMode = "transform";
+      if (_commitTimer) {
+        clearTimeout(_commitTimer);
+        _commitTimer = 0;
+      }
+      if (!_dirtyCommit) return;
+      _dirtyCommit = false;
+      if (hadColorBake) {
+        applyLiveLayerColorBake(getSelectedLayers());
+      }
+      commitMergedSvgOnly();
+    }
+
+    function commitMergedSvgOnly() {
+      const exportSvg = buildMergedSvg({ forPreview: false });
+      state.currentSvgString = exportSvg;
+      svgCodeOutput.textContent = exportSvg;
+      const bytes = new Blob([exportSvg]).size;
+      svgSizeLabel.textContent = bytes > 1024 ? `${(bytes / 1024).toFixed(1)} KB` : `${bytes} B`;
+    }
+
+    function getPngExportDimensions(width, height) {
+      const baseW = Math.max(1, width);
+      const baseH = Math.max(1, height);
+      const requestedScale = Math.max(1, Number(state.pngScale) || 2);
+      const maxScale = 8192 / Math.max(baseW, baseH);
+      const scale = Math.min(requestedScale, maxScale);
+      return {
+        outW: Math.max(1, Math.round(baseW * scale)),
+        outH: Math.max(1, Math.round(baseH * scale)),
+        scale,
+        capped: requestedScale > maxScale + 1e-6
+      };
+    }
+
+    function fitSvgPreviewToStage() {
+      const artSvg = svgPreviewContainer.querySelector("svg.merged-artwork-svg");
+      if (!artSvg) return;
+
+      const stageStyle = getComputedStyle(canvasStage);
+      const padX = (parseFloat(stageStyle.paddingLeft) || 0) + (parseFloat(stageStyle.paddingRight) || 0);
+      const padY = (parseFloat(stageStyle.paddingTop) || 0) + (parseFloat(stageStyle.paddingBottom) || 0);
+      const availW = Math.max(80, canvasStage.clientWidth - padX - 4);
+      const availH = Math.max(80, canvasStage.clientHeight - padY - 4);
+      const natW = Math.max(1, state.canvasW);
+      const natH = Math.max(1, state.canvasH);
+      const scale = Math.min(1, availW / natW, availH / natH);
+      const dispW = Math.max(1, Math.floor(natW * scale));
+      const dispH = Math.max(1, Math.floor(natH * scale));
+
+      state.previewScale = dispW / natW;
+      artSvg.style.width = `${dispW}px`;
+      artSvg.style.height = `${dispH}px`;
+
+      const pct = Math.round(scale * 100);
+      const viewSuffix = scale < 0.995 ? ` (${pct}% view)` : "";
+      const pngDims = getPngExportDimensions(natW, natH);
+      dimensionsBadge.textContent = `SVG: ${natW} × ${natH} px${viewSuffix} • PNG: ${pngDims.outW} × ${pngDims.outH} px${pngDims.capped ? " max" : ""}`;
+
+      renderSelectionOverlay();
+    }
+
+    function updateSvg() {
+      if (_livePatchRaf) {
+        cancelAnimationFrame(_livePatchRaf);
+        _livePatchRaf = 0;
+      }
+      if (_commitTimer) {
+        clearTimeout(_commitTimer);
+        _commitTimer = 0;
+      }
+      _dirtyCommit = false;
+
+      const previewSvg = buildMergedSvg({ forPreview: true });
+      const exportSvg = buildMergedSvg({ forPreview: false });
+      state.currentSvgString = exportSvg;
+
+      // Preserve empty hint node and replace artwork SVG cleanly
+      const oldArt = svgPreviewContainer.querySelector("svg.merged-artwork-svg");
+      if (oldArt) oldArt.remove();
+      svgPreviewContainer.insertAdjacentHTML("afterbegin", previewSvg);
+      stageEmptyHint.style.display = state.layers.length === 0 ? "flex" : "none";
+
+      svgCodeOutput.textContent = exportSvg;
+      const bytes = new Blob([exportSvg]).size;
+      svgSizeLabel.textContent = bytes > 1024 ? `${(bytes / 1024).toFixed(1)} KB` : `${bytes} B`;
+
+      updateSummaryBadge();
+
+      fitSvgPreviewToStage();
+    }
+
+    // =====================================================
+    // SIDEBAR LAYER LIST & TRANSFORM UI SYNC
+    // =====================================================
+    function renderLayerList() {
+      const count = state.layers.length;
+      layerCountVal.textContent = `${count} ${count === 1 ? "vector" : "vectors"}`;
+
+      const selList = getSelectedLayers();
+      const selectedLabel =
+        selList.length > 1
+          ? `${selList.length} selected`
+          : selList.length === 1
+          ? selList[0].name
+          : "None";
+      selectedNameVal.textContent = selectedLabel;
+      selectedNameVal.title = selectedLabel;
+      duplicateLayerBtn.disabled = selList.length === 0;
+      shatterLayerBtn.disabled = selList.length !== 1;
+      shatterLayerBtn.title =
+        selList.length > 1
+          ? "Select a single vector to shatter it into parts"
+          : "Break this vector apart into its individual component layers";
+      combineLayersBtn.disabled = selList.length < 2;
+      combineLayersBtn.textContent = selList.length >= 2 ? `Combine Selected (${selList.length})` : "Combine Selected";
+      resetTransformBtn.disabled = selList.length === 0;
+
+      if (count === 0) {
+        layerList.innerHTML = `<div class="layer-empty">No vectors yet — upload or drag &amp; drop .SVG files onto the canvas.</div>`;
+        return;
+      }
+
+      // Render topmost layer first (reverse of SVG paint order)
+      layerList.innerHTML = "";
+      for (let i = state.layers.length - 1; i >= 0; i--) {
+        const layer = state.layers[i];
+        const isSelected = state.selectedLayerIds.has(layer.id);
+        const row = document.createElement("div");
+        row.className = "layer-item" + (isSelected ? " active" : "") + (!layer.visible ? " is-hidden" : "");
+        row.dataset.layerId = layer.id;
+
+        const nameWrap = document.createElement("div");
+        nameWrap.className = "layer-name-wrap";
+        const dot = document.createElement("span");
+        dot.className = "layer-index-dot";
+        const nameSpan = document.createElement("span");
+        nameSpan.className = "layer-name";
+        nameSpan.textContent = layer.name;
+        nameSpan.title = layer.name;
+        nameWrap.appendChild(dot);
+        nameWrap.appendChild(nameSpan);
+
+        const actions = document.createElement("div");
+        actions.className = "layer-actions";
+
+        const upBtn = document.createElement("button");
+        upBtn.type = "button";
+        upBtn.className = "layer-icon-btn";
+        upBtn.textContent = "↑";
+        upBtn.title = "Bring forward";
+        upBtn.disabled = i === state.layers.length - 1;
+        upBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          moveLayerOrder(layer.id, 1);
+        });
+
+        const downBtn = document.createElement("button");
+        downBtn.type = "button";
+        downBtn.className = "layer-icon-btn";
+        downBtn.textContent = "↓";
+        downBtn.title = "Send backward";
+        downBtn.disabled = i === 0;
+        downBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          moveLayerOrder(layer.id, -1);
+        });
+
+        const visBtn = document.createElement("button");
+        visBtn.type = "button";
+        visBtn.className = "layer-icon-btn";
+        visBtn.textContent = layer.visible ? "👁" : "⊘";
+        visBtn.title = layer.visible ? "Hide vector" : "Show vector";
+        visBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          layer.visible = !layer.visible;
+          renderLayerList();
+          updateSvg();
+        });
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "layer-icon-btn danger";
+        delBtn.textContent = "×";
+        delBtn.title = "Delete vector";
+        delBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          deleteLayer(layer.id);
+        });
+
+        actions.append(upBtn, downBtn, visBtn, delBtn);
+        row.append(nameWrap, actions);
+        row.addEventListener("click", (e) => {
+          blurFocusedControl();
+          if (e.shiftKey) {
+            selectRangeInList(layer.id);
+          } else if (e.ctrlKey || e.metaKey) {
+            toggleLayerSelection(layer.id);
+          } else {
+            selectLayer(layer.id);
+          }
+        });
+        layerList.appendChild(row);
+      }
+    }
+
+    function syncTransformInputs() {
+      const selList = getSelectedLayers();
+      if (!selList.length) {
+        transformEmptyNotice.style.display = "block";
+        transformControls.style.display = "none";
+        resetTransformBtn.disabled = true;
+        return;
+      }
+
+      const isMulti = selList.length > 1;
+      const layer = selList[selList.length - 1];
+      const bounds = getSelectionBounds(selList);
+
+      transformEmptyNotice.style.display = "none";
+      transformControls.style.display = "flex";
+      resetTransformBtn.disabled = false;
+
+      const cx = bounds ? bounds.cx : layer.x;
+      const cy = bounds ? bounds.cy : layer.y;
+      if (document.activeElement !== posXInput) posXInput.value = String(Math.round(cx));
+      if (document.activeElement !== posYInput) posYInput.value = String(Math.round(cy));
+
+      const sxPct = Math.round(layer.scaleX * 100);
+      const syPct = Math.round(layer.scaleY * 100);
+      scaleVal.textContent = isMulti
+        ? `${selList.length} selected`
+        : state.scaleLinked
+        ? `${sxPct}%`
+        : `${sxPct}% × ${syPct}%`;
+      scaleLockBtn.classList.toggle("active", state.scaleLinked);
+      scaleLockBtn.setAttribute("aria-pressed", String(state.scaleLinked));
+      scaleLockBtn.textContent = state.scaleLinked ? "🔗 Linked" : "🔓 Free";
+      uniformScaleRow.style.display = state.scaleLinked ? "block" : "none";
+      scaleSlider.value = String(Math.max(5, Math.min(400, sxPct)));
+      if (document.activeElement !== scaleXInput) scaleXInput.value = String(sxPct);
+      if (document.activeElement !== scaleYInput) scaleYInput.value = String(syPct);
+
+      const rotDeg = Math.round(layer.rotation);
+      rotVal.textContent = isMulti ? "Group" : `${rotDeg}°`;
+      rotSlider.value = String(Math.max(-180, Math.min(180, rotDeg)));
+      if (document.activeElement !== rotInput) rotInput.value = String(rotDeg);
+
+      flipHBtn.classList.toggle("active", !isMulti && layer.flipH);
+      flipVBtn.classList.toggle("active", !isMulti && layer.flipV);
+
+      layerOpacitySlider.value = String(layer.opacity);
+      layerOpacityVal.textContent = `${layer.opacity}%`;
+
+      const modeLabels = {
+        none: "Original",
+        recolor: `Recolor ${layer.recolorColor}`,
+        modulate: `Tint ${layer.modulateColor}`,
+        hsb: `H ${layer.hueShift}° • S ${layer.saturation}% • B ${layer.brightness}%`
+      };
+      layerColorModeSelect.value = layer.colorMode || "none";
+      layerColorModeVal.textContent = modeLabels[layer.colorMode] || "Original";
+      layerRecolorGroup.style.display = layer.colorMode === "recolor" ? "flex" : "none";
+      layerModulateGroup.style.display = layer.colorMode === "modulate" ? "flex" : "none";
+      layerHsbGroup.style.display = layer.colorMode === "hsb" ? "flex" : "none";
+
+      layerRecolorInput.value = layer.recolorColor.toLowerCase();
+      if (document.activeElement !== layerRecolorText) layerRecolorText.value = layer.recolorColor.toUpperCase();
+      layerModulateInput.value = layer.modulateColor.toLowerCase();
+      if (document.activeElement !== layerModulateText) layerModulateText.value = layer.modulateColor.toUpperCase();
+
+      layerHueSlider.value = String(layer.hueShift);
+      layerHueVal.textContent = `${layer.hueShift}°`;
+      layerSatSlider.value = String(layer.saturation);
+      layerSatVal.textContent = `${layer.saturation}%`;
+      layerBrightSlider.value = String(layer.brightness);
+      layerBrightVal.textContent = `${layer.brightness}%`;
+    }
+
+    function syncCanvasInputs() {
+      canvasWInput.value = String(state.canvasW);
+      canvasHInput.value = String(state.canvasH);
+      const dimKey = `${state.canvasW}x${state.canvasH}`;
+      const hasMatch = Array.from(canvasPresetSelect.options).some((opt) => opt.value === dimKey);
+      canvasPresetSelect.value = hasMatch ? dimKey : "";
+
+      bgModeVal.textContent = state.bgMode === "solid" ? state.bgColor : "Transparent";
+      bgModeSegmented.querySelectorAll("button").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.bg === state.bgMode);
+      });
+      bgColorRow.style.display = state.bgMode === "solid" ? "flex" : "none";
+      bgColorInput.value = state.bgColor.toLowerCase();
+      if (document.activeElement !== bgColorText) {
+        bgColorText.value = state.bgColor;
+      }
+      pngScaleSelect.value = String(state.pngScale);
+    }
+
+    function updateSummaryBadge() {
+      const count = state.layers.length;
+      const selList = getSelectedLayers();
+      const label =
+        selList.length > 1
+          ? `${count} ${count === 1 ? "Vector" : "Vectors"} • ${selList.length} selected`
+          : selList.length === 1
+          ? `${count} ${count === 1 ? "Vector" : "Vectors"} • ${selList[0].name}`
+          : `${count} ${count === 1 ? "Vector" : "Vectors"}`;
+      summaryBadge.textContent = label;
+      summaryBadge.title = label;
+    }
+
+    function setSelection(ids, { anchorId = undefined } = {}) {
+      const validIds = new Set(state.layers.map((l) => l.id));
+      state.selectedLayerIds = new Set(Array.from(ids || []).filter((id) => validIds.has(id)));
+      if (anchorId !== undefined) {
+        state.selectionAnchorId = anchorId && validIds.has(anchorId) ? anchorId : null;
+      } else if (!state.selectedLayerIds.has(state.selectionAnchorId)) {
+        const sel = getSelectedLayers();
+        state.selectionAnchorId = sel.length ? sel[sel.length - 1].id : null;
+      }
+      renderLayerList();
+      syncTransformInputs();
+      renderSelectionOverlay();
+      updateSummaryBadge();
+    }
+
+    function selectLayer(id) {
+      if (!id) {
+        setSelection([], { anchorId: null });
+      } else {
+        setSelection([id], { anchorId: id });
+      }
+    }
+
+    function toggleLayerSelection(id) {
+      if (!id) return;
+      const next = new Set(state.selectedLayerIds);
+      if (next.has(id)) {
+        next.delete(id);
+      } else {
+        next.add(id);
+      }
+      setSelection(next, { anchorId: next.has(id) ? id : undefined });
+    }
+
+    function selectRangeInList(targetId) {
+      if (!targetId) return;
+      // Display order in sidebar is reversed (topmost first)
+      const displayIds = [...state.layers].reverse().map((l) => l.id);
+      const anchor = state.selectionAnchorId && displayIds.includes(state.selectionAnchorId)
+        ? state.selectionAnchorId
+        : targetId;
+      const aIdx = displayIds.indexOf(anchor);
+      const tIdx = displayIds.indexOf(targetId);
+      if (aIdx < 0 || tIdx < 0) {
+        selectLayer(targetId);
+        return;
+      }
+      const lo = Math.min(aIdx, tIdx);
+      const hi = Math.max(aIdx, tIdx);
+      setSelection(displayIds.slice(lo, hi + 1), { anchorId: anchor });
+    }
+
+    function selectAllLayers() {
+      if (!state.layers.length) return;
+      const allIds = state.layers.map((l) => l.id);
+      setSelection(allIds, { anchorId: allIds[allIds.length - 1] });
+    }
+
+    function moveLayerOrder(id, delta) {
+      const idx = state.layers.findIndex((l) => l.id === id);
+      if (idx < 0) return;
+      const nextIdx = idx + delta;
+      if (nextIdx < 0 || nextIdx >= state.layers.length) return;
+      const [item] = state.layers.splice(idx, 1);
+      state.layers.splice(nextIdx, 0, item);
+      renderLayerList();
+      updateSvg();
+    }
+
+    function deleteLayer(id) {
+      const idx = state.layers.findIndex((l) => l.id === id);
+      if (idx < 0) return;
+      const removed = state.layers[idx];
+      state.layers.splice(idx, 1);
+      state.selectedLayerIds.delete(id);
+      if (state.selectionAnchorId === id) {
+        const fallback = state.layers[Math.min(idx, state.layers.length - 1)] || null;
+        state.selectionAnchorId = fallback && state.selectedLayerIds.has(fallback.id) ? fallback.id : null;
+      }
+      renderLayerList();
+      syncTransformInputs();
+      updateSvg();
+      showToast(`Removed "${removed.name}"`);
+    }
+
+    function deleteSelectedLayers() {
+      const selList = getSelectedLayers();
+      if (!selList.length) return;
+      if (selList.length === 1) {
+        deleteLayer(selList[0].id);
+        return;
+      }
+      const toRemove = new Set(selList.map((l) => l.id));
+      state.layers = state.layers.filter((l) => !toRemove.has(l.id));
+      state.selectedLayerIds.clear();
+      state.selectionAnchorId = null;
+      renderLayerList();
+      syncTransformInputs();
+      updateSvg();
+      showToast(`Removed ${selList.length} vectors`);
+    }
+
+    function duplicateSelectedLayer() {
+      const selList = getSelectedLayers();
+      if (!selList.length) return;
+      flushPendingCommit();
+
+      const offset = 24;
+      const existingNames = new Set(state.layers.map((l) => l.name));
+      const newClones = [];
+
+      for (const src of selList) {
+        const baseCleanName = src.name.replace(/\s+copy(?:\s+\d+)?$/i, "");
+        let copyName = `${baseCleanName} copy`;
+        let n = 2;
+        while (existingNames.has(copyName)) {
+          copyName = `${baseCleanName} copy ${n++}`;
+        }
+        existingNames.add(copyName);
+
+        const clone = createLayerFromSvgText(src.rawSvgText, copyName, {
+          x: src.x + offset,
+          y: src.y + offset,
+          scaleX: src.scaleX,
+          scaleY: src.scaleY,
+          rotation: src.rotation,
+          flipH: src.flipH,
+          flipV: src.flipV,
+          opacity: src.opacity,
+          visible: src.visible,
+          colorMode: src.colorMode,
+          recolorColor: src.recolorColor,
+          modulateColor: src.modulateColor,
+          hueShift: src.hueShift,
+          saturation: src.saturation,
+          brightness: src.brightness
+        });
+        newClones.push(clone);
+      }
+
+      const lastSrcIdx = state.layers.findIndex((l) => l.id === selList[selList.length - 1].id);
+      state.layers.splice(lastSrcIdx + 1, 0, ...newClones);
+      state.selectedLayerIds = new Set(newClones.map((c) => c.id));
+      state.selectionAnchorId = newClones[newClones.length - 1].id;
+
+      renderLayerList();
+      syncTransformInputs();
+      updateSvg();
+      showToast(
+        newClones.length === 1
+          ? `Duplicated "${selList[0].name}"`
+          : `Duplicated ${newClones.length} vectors`
+      );
+    }
+
+    // =====================================================
+    // COMBINE SELECTED VECTORS (Inverse of Shatter Vector)
+    // =====================================================
+    function combineSelectedLayers() {
+      const selList = getSelectedLayers();
+      if (selList.length < 2) {
+        showToast("Select 2 or more vectors to combine.");
+        return;
+      }
+      flushPendingCommit();
+
+      const svgNS = "http://www.w3.org/2000/svg";
+      const serializer = new XMLSerializer();
+      const cleanXmlns = (s) => s.replace(/\s+xmlns="http:\/\/www\.w3\.org\/2000\/svg"/g, "");
+      const usesXlink = selList.some((l) => l.usesXlink);
+      const xlinkAttr = usesXlink ? ` xmlns:xlink="http://www.w3.org/1999/xlink"` : "";
+
+      const defsParts = [];
+      const groupParts = [];
+      let maxStrokePad = 0;
+
+      for (const layer of selList) {
+        rebakeLayerColors(layer);
+        if (layer.defsMarkup) defsParts.push(layer.defsMarkup);
+        const tr = getLayerTransformString(layer);
+        const op = Math.max(0.05, Math.min(1, layer.opacity / 100));
+        const opAttr = op < 0.999 ? ` opacity="${fmtNum(op)}"` : "";
+        const safeGroupId = layer.name.replace(/[^a-zA-Z0-9_-]+/g, "-").replace(/^-+|-+$/g, "") || layer.id;
+        groupParts.push(`  <g id="${escapeXml(safeGroupId)}" transform="${tr}"${opAttr}>\n    ${layer.innerMarkup}\n  </g>`);
+
+        const swMatches = [...layer.innerMarkup.matchAll(/stroke-width\s*(?:=|:)\s*["']?([\d.]+)/gi)];
+        const maxScale = Math.max(layer.scaleX, layer.scaleY);
+        for (const m of swMatches) {
+          const v = parseFloat(m[1]);
+          if (Number.isFinite(v)) maxStrokePad = Math.max(maxStrokePad, (v * maxScale) / 2 + 1);
+        }
+      }
+
+      // Measure exact canvas-space bounding box of all combined layers via hidden offscreen SVG
+      const measureSvg = document.createElementNS(svgNS, "svg");
+      measureSvg.setAttribute("xmlns", svgNS);
+      measureSvg.setAttribute("width", String(state.canvasW));
+      measureSvg.setAttribute("height", String(state.canvasH));
+      measureSvg.setAttribute("viewBox", `0 0 ${state.canvasW} ${state.canvasH}`);
+      measureSvg.style.cssText = "position:fixed;left:-99999px;top:-99999px;visibility:hidden;pointer-events:none;";
+
+      const defsBlock = defsParts.length ? `  <defs>\n    ${defsParts.join("\n    ")}\n  </defs>` : "";
+      measureSvg.innerHTML = `${defsBlock}\n<g id="combine-measure-root">\n${groupParts.join("\n")}\n</g>`;
+      document.body.appendChild(measureSvg);
+
+      let bbox = null;
+      try {
+        const rootG = measureSvg.querySelector("#combine-measure-root");
+        bbox = rootG ? rootG.getBBox() : null;
+      } catch (_) {
+        bbox = null;
+      } finally {
+        measureSvg.remove();
+      }
+
+      let minX, minY, cw, ch;
+      if (bbox && Number.isFinite(bbox.x) && Number.isFinite(bbox.y) && (bbox.width > 0.001 || bbox.height > 0.001)) {
+        const pad = maxStrokePad;
+        minX = bbox.x - pad;
+        minY = bbox.y - pad;
+        cw = Math.max(1, bbox.width + pad * 2);
+        ch = Math.max(1, bbox.height + pad * 2);
+      } else {
+        const b = getSelectionBounds(selList) || { cx: state.canvasW / 2, cy: state.canvasH / 2, halfW: 150, halfH: 150 };
+        minX = b.cx - b.halfW;
+        minY = b.cy - b.halfH;
+        cw = Math.max(1, b.halfW * 2);
+        ch = Math.max(1, b.halfH * 2);
+      }
+
+      const combinedSvgText = [
+        `<svg xmlns="http://www.w3.org/2000/svg"${xlinkAttr} width="${fmtNum(cw)}" height="${fmtNum(ch)}" viewBox="${fmtNum(minX)} ${fmtNum(minY)} ${fmtNum(cw)} ${fmtNum(ch)}">`,
+        defsBlock,
+        ...groupParts,
+        `</svg>`
+      ].filter(Boolean).join("\n");
+
+      // Smart combined name: reuse shared shatter prefix if all pieces came from the same parent
+      const prefixes = selList.map((l) => l.name.split(/\s+[—#]\s*/)[0].trim());
+      const sharedPrefix = prefixes.every((p) => p && p === prefixes[0]) ? prefixes[0] : "";
+      const combinedName = sharedPrefix ? `${sharedPrefix} (combined)` : `Combined (${selList.length} vectors)`;
+
+      const combinedLayer = createLayerFromSvgText(combinedSvgText, combinedName, {
+        x: Number((minX + cw / 2).toFixed(2)),
+        y: Number((minY + ch / 2).toFixed(2)),
+        scaleX: 1,
+        scaleY: 1,
+        rotation: 0,
+        flipH: false,
+        flipV: false,
+        opacity: 100,
+        visible: true,
+        colorMode: "none"
+      });
+
+      const selectedSet = new Set(selList.map((l) => l.id));
+      let insertAt = 0;
+      for (let i = state.layers.length - 1; i >= 0; i--) {
+        if (selectedSet.has(state.layers[i].id)) {
+          insertAt = i;
+          break;
+        }
+      }
+      // Count how many selected layers precede insertAt so the combined layer lands at the topmost selected position
+      const removedBefore = state.layers.slice(0, insertAt).filter((l) => selectedSet.has(l.id)).length;
+      state.layers = state.layers.filter((l) => !selectedSet.has(l.id));
+      state.layers.splice(insertAt - removedBefore, 0, combinedLayer);
+
+      state.selectedLayerIds = new Set([combinedLayer.id]);
+      state.selectionAnchorId = combinedLayer.id;
+
+      renderLayerList();
+      syncTransformInputs();
+      updateSvg();
+      showToast(`Combined ${selList.length} vectors into "${combinedName}"`);
+    }
+
+    // =====================================================
+    // SHATTER VECTOR (Break Apart Into Component Layers)
+    // =====================================================
+    const SHATTER_NON_GRAPHICAL_TAGS = new Set([
+      "defs", "style", "title", "desc", "metadata", "script", "mask", "clippath",
+      "lineargradient", "radialgradient", "pattern", "filter", "symbol", "marker", "view"
+    ]);
+    const MAX_SHATTER_PARTS = 250;
+
+    function splitCompoundPathD(d) {
+      const tokens = String(d || "").match(/[a-zA-Z]|[-+]?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?/g);
+      if (!tokens || !tokens.length) return [];
+
+      const paramCounts = {
+        M: 2, L: 2, T: 2, H: 1, V: 1, S: 4, Q: 4, C: 6, A: 7, Z: 0
+      };
+
+      const subpaths = [];
+      let currentTokens = [];
+      let i = 0;
+      let cmd = "";
+      let cx = 0, cy = 0;
+      let sx = 0, sy = 0;
+
+      const isCmd = (tok) => /^[a-zA-Z]$/.test(tok);
+
+      while (i < tokens.length) {
+        if (isCmd(tokens[i])) {
+          cmd = tokens[i++];
+        } else if (!cmd) {
+          i++;
+          continue;
+        }
+
+        const upper = cmd.toUpperCase();
+        const isRel = cmd !== upper;
+        const count = paramCounts[upper];
+        if (count === undefined) continue;
+
+        if (upper === "Z") {
+          currentTokens.push("Z");
+          cx = sx;
+          cy = sy;
+          cmd = "";
+          continue;
+        }
+
+        if (i + count > tokens.length) break;
+        const args = [];
+        for (let k = 0; k < count; k++) args.push(parseFloat(tokens[i++]));
+
+        if (upper === "M") {
+          if (currentTokens.length) {
+            subpaths.push(currentTokens.join(" "));
+            currentTokens = [];
+          }
+          const nx = isRel ? cx + args[0] : args[0];
+          const ny = isRel ? cy + args[1] : args[1];
+          cx = nx;
+          cy = ny;
+          sx = nx;
+          sy = ny;
+          currentTokens.push("M", fmtNum(nx), fmtNum(ny));
+          // Subsequent coordinate pairs after M/m are implicit L/l
+          cmd = isRel ? "l" : "L";
+        } else {
+          currentTokens.push(cmd, ...args.map((v) => String(v)));
+          if (upper === "L" || upper === "T") {
+            cx = isRel ? cx + args[0] : args[0];
+            cy = isRel ? cy + args[1] : args[1];
+          } else if (upper === "H") {
+            cx = isRel ? cx + args[0] : args[0];
+          } else if (upper === "V") {
+            cy = isRel ? cy + args[0] : args[0];
+          } else if (upper === "C") {
+            cx = isRel ? cx + args[4] : args[4];
+            cy = isRel ? cy + args[5] : args[5];
+          } else if (upper === "S" || upper === "Q") {
+            cx = isRel ? cx + args[2] : args[2];
+            cy = isRel ? cy + args[3] : args[3];
+          } else if (upper === "A") {
+            cx = isRel ? cx + args[5] : args[5];
+            cy = isRel ? cy + args[6] : args[6];
+          }
+        }
+      }
+
+      if (currentTokens.length) {
+        subpaths.push(currentTokens.join(" "));
+      }
+      return subpaths;
+    }
+
+    function groupSubpathsWithHoles(subpaths, measureSvg, svgNS) {
+      if (subpaths.length < 2) return subpaths.map((d) => [d]);
+
+      const boxes = subpaths.map((d, idx) => {
+        const p = document.createElementNS(svgNS, "path");
+        p.setAttribute("d", d);
+        measureSvg.appendChild(p);
+        let b = { x: 0, y: 0, width: 0, height: 0 };
+        try { b = p.getBBox(); } catch (_) {}
+        p.remove();
+        return { idx, d, x: b.x, y: b.y, w: b.width, h: b.height, area: b.width * b.height };
+      });
+
+      const contains = (outer, inner) => {
+        const eps = 0.5;
+        return (
+          outer.area > inner.area + 0.1 &&
+          inner.x >= outer.x - eps &&
+          inner.y >= outer.y - eps &&
+          inner.x + inner.w <= outer.x + outer.w + eps &&
+          inner.y + inner.h <= outer.y + outer.h + eps
+        );
+      };
+
+      // Find immediate parent container for each subpath and compute nesting depth
+      const parentOf = new Array(boxes.length).fill(-1);
+      for (let i = 0; i < boxes.length; i++) {
+        let bestParent = -1;
+        let bestArea = Infinity;
+        for (let j = 0; j < boxes.length; j++) {
+          if (i === j) continue;
+          if (contains(boxes[j], boxes[i]) && boxes[j].area < bestArea) {
+            bestArea = boxes[j].area;
+            bestParent = j;
+          }
+        }
+        parentOf[i] = bestParent;
+      }
+
+      const depthOf = (idx) => {
+        let d = 0, cur = parentOf[idx], guard = 0;
+        while (cur !== -1 && guard++ < 32) {
+          d++;
+          cur = parentOf[cur];
+        }
+        return d;
+      };
+
+      // Even-depth subpaths are outer shapes; odd-depth subpaths are holes attached to their parent outer shape
+      const groups = new Map();
+      for (let i = 0; i < boxes.length; i++) {
+        const depth = depthOf(i);
+        if (depth % 2 === 0) {
+          if (!groups.has(i)) groups.set(i, []);
+          groups.get(i).push(boxes[i].d);
+        } else {
+          const p = parentOf[i];
+          if (!groups.has(p)) groups.set(p, []);
+          groups.get(p).push(boxes[i].d);
+        }
+      }
+
+      // Preserve original document order
+      return Array.from(groups.entries())
+        .sort((a, b) => a[0] - b[0])
+        .map(([, ds]) => ds);
+    }
+
+    function collectRelevantDefs(pieceMarkup, defsEl, serializer, cleanXmlns) {
+      if (!defsEl) return "";
+      const kept = [];
+      const referencedIds = new Set();
+      for (const m of pieceMarkup.matchAll(/url\(\s*['"]?#([^)'"]+)['"]?\s*\)/g)) {
+        referencedIds.add(m[1]);
+      }
+      for (const m of pieceMarkup.matchAll(/(?:xlink:)?href\s*=\s*['"]#([^'"]+)['"]/g)) {
+        referencedIds.add(m[1]);
+      }
+
+      // Transitively pull defs that reference other defs
+      const defChildren = Array.from(defsEl.children);
+      let expanded = true;
+      let guard = 0;
+      while (expanded && guard++ < 8) {
+        expanded = false;
+        for (const el of defChildren) {
+          const id = el.getAttribute("id");
+          if (id && referencedIds.has(id)) {
+            const s = serializer.serializeToString(el);
+            for (const m of s.matchAll(/url\(\s*['"]?#([^)'"]+)['"]?\s*\)|(?:xlink:)?href\s*=\s*['"]#([^'"]+)['"]/g)) {
+              const ref = m[1] || m[2];
+              if (ref && !referencedIds.has(ref)) {
+                referencedIds.add(ref);
+                expanded = true;
+              }
+            }
+          }
+        }
+      }
+
+      for (const el of defChildren) {
+        const tag = el.localName ? el.localName.toLowerCase() : "";
+        const id = el.getAttribute("id");
+        if (tag === "style" || (id && referencedIds.has(id))) {
+          kept.push(cleanXmlns(serializer.serializeToString(el)));
+        }
+      }
+      return kept.length ? `  <defs>\n    ${kept.join("\n    ")}\n  </defs>\n` : "";
+    }
+
+    function extractStrokeAllowance(el, wrapperChain) {
+      let maxSw = 0;
+      const checkEl = (node) => {
+        if (!node || !node.getAttribute) return;
+        const stroke = node.getAttribute("stroke");
+        if (stroke && stroke.toLowerCase() === "none") return;
+        const sw = parseFloat(node.getAttribute("stroke-width"));
+        if (Number.isFinite(sw) && sw > maxSw) maxSw = sw;
+        const st = node.getAttribute("style");
+        if (st) {
+          const m = st.match(/stroke-width\s*:\s*([\d.]+)/i);
+          if (m) {
+            const v = parseFloat(m[1]);
+            if (Number.isFinite(v) && v > maxSw) maxSw = v;
+          }
+        }
+      };
+      for (const w of wrapperChain) checkEl(w);
+      checkEl(el);
+      if (el.querySelectorAll) {
+        el.querySelectorAll("[stroke-width], [style]").forEach(checkEl);
+      }
+      return maxSw > 0 ? maxSw / 2 + 1 : 0;
+    }
+
+    function shatterSelectedLayer() {
+      const src = getSelectedLayer();
+      if (!src) return;
+      flushPendingCommit();
+
+      // Build a baked standalone SVG of src so any current color edits are preserved in the shattered pieces
+      const baked = serializeLayerFromRoot(src.baseRootSvg, src);
+      const vb = src.viewBox;
+      const xlinkAttr = src.usesXlink ? ` xmlns:xlink="http://www.w3.org/1999/xlink"` : "";
+      const bakedSvgText = [
+        `<svg xmlns="http://www.w3.org/2000/svg"${xlinkAttr} width="${fmtNum(vb.w)}" height="${fmtNum(vb.h)}" viewBox="${fmtNum(vb.x)} ${fmtNum(vb.y)} ${fmtNum(vb.w)} ${fmtNum(vb.h)}">`,
+        baked.defsMarkup ? `  <defs>\n    ${baked.defsMarkup}\n  </defs>` : "",
+        `  ${baked.innerMarkup}`,
+        `</svg>`
+      ].filter(Boolean).join("\n");
+
+      const parser = new DOMParser();
+      const doc = parser.parseFromString(bakedSvgText, "image/svg+xml");
+      const rootSvg = doc.documentElement;
+      if (!rootSvg || rootSvg.localName.toLowerCase() !== "svg") {
+        showToast("Unable to shatter this vector.");
+        return;
+      }
+
+      const defsEl = rootSvg.querySelector("defs");
+      const getGraphicalChildren = (container) =>
+        Array.from(container.children).filter((ch) => {
+          const tag = ch.localName ? ch.localName.toLowerCase() : "";
+          return !SHATTER_NON_GRAPHICAL_TAGS.has(tag);
+        });
+
+      // Unwrap single-child <g> wrapper chains so we reach the first meaningful split level
+      const wrapperChain = [];
+      let container = rootSvg;
+      let parts = getGraphicalChildren(container);
+      while (parts.length === 1 && parts[0].localName.toLowerCase() === "g") {
+        wrapperChain.push(parts[0]);
+        container = parts[0];
+        parts = getGraphicalChildren(container);
+      }
+
+      // Create hidden offscreen SVG in src's local viewBox space for exact bounding box measurement
+      const svgNS = "http://www.w3.org/2000/svg";
+      const measureSvg = document.createElementNS(svgNS, "svg");
+      measureSvg.setAttribute("xmlns", svgNS);
+      measureSvg.setAttribute("width", String(Math.max(1, vb.w)));
+      measureSvg.setAttribute("height", String(Math.max(1, vb.h)));
+      measureSvg.setAttribute("viewBox", `${vb.x} ${vb.y} ${vb.w} ${vb.h}`);
+      measureSvg.style.cssText = "position:fixed;left:-99999px;top:-99999px;visibility:hidden;pointer-events:none;";
+      if (defsEl) {
+        measureSvg.appendChild(document.importNode(defsEl, true));
+      }
+      document.body.appendChild(measureSvg);
+
+      const serializer = new XMLSerializer();
+      const cleanXmlns = (s) => s.replace(/\s+xmlns="http:\/\/www\.w3\.org\/2000\/svg"/g, "");
+
+      try {
+        // Special case: if only 1 <path> exists, attempt to split disconnected compound subpaths (e.g. Word Vector letters)
+        let candidateNodes = parts;
+        let isCompoundPathSplit = false;
+
+        if (parts.length === 1 && parts[0].localName.toLowerCase() === "path") {
+          const d = parts[0].getAttribute("d") || "";
+          const rawSubpaths = splitCompoundPathD(d);
+          if (rawSubpaths.length >= 2) {
+            const groupedSubpaths = groupSubpathsWithHoles(rawSubpaths, measureSvg, svgNS);
+            if (groupedSubpaths.length >= 2) {
+              isCompoundPathSplit = true;
+              candidateNodes = groupedSubpaths.map((ds) => {
+                const clonePath = parts[0].cloneNode(false);
+                clonePath.removeAttribute("id");
+                clonePath.setAttribute("d", ds.join(" "));
+                return clonePath;
+              });
+            }
+          }
+        }
+
+        if (candidateNodes.length < 2) {
+          showToast(`"${src.name}" is already a single vector shape and cannot be shattered further.`);
+          return;
+        }
+
+        if (candidateNodes.length > MAX_SHATTER_PARTS) {
+          showToast(`Too many elements (${candidateNodes.length}) to shatter safely (max ${MAX_SHATTER_PARTS}).`);
+          return;
+        }
+
+        // Helper to wrap a node with the unwrapped ancestor <g> chain (preserving transforms & inherited styles)
+        const buildWrappedNode = (node) => {
+          let wrapped = document.importNode(node, true);
+          for (let i = wrapperChain.length - 1; i >= 0; i--) {
+            const wOrig = wrapperChain[i];
+            const gWrap = document.createElementNS(svgNS, "g");
+            for (const attr of Array.from(wOrig.attributes)) {
+              if (attr.name === "id") continue;
+              if (attr.namespaceURI) gWrap.setAttributeNS(attr.namespaceURI, attr.name, attr.value);
+              else gWrap.setAttribute(attr.name, attr.value);
+            }
+            gWrap.appendChild(wrapped);
+            wrapped = gWrap;
+          }
+          return wrapped;
+        };
+
+        const srcLocalCx = vb.x + vb.w / 2;
+        const srcLocalCy = vb.y + vb.h / 2;
+        const rad = (src.rotation * Math.PI) / 180;
+        const cosR = Math.cos(rad);
+        const sinR = Math.sin(rad);
+        const effScaleX = src.scaleX * (src.flipH ? -1 : 1);
+        const effScaleY = src.scaleY * (src.flipV ? -1 : 1);
+
+        const createdLayers = [];
+        for (let idx = 0; idx < candidateNodes.length; idx++) {
+          const node = candidateNodes[idx];
+          const wrappedForMeasure = buildWrappedNode(node);
+
+          const measureRoot = document.createElementNS(svgNS, "g");
+          measureRoot.appendChild(wrappedForMeasure);
+          measureSvg.appendChild(measureRoot);
+
+          let bbox = null;
+          try {
+            bbox = measureRoot.getBBox();
+          } catch (_) {
+            bbox = null;
+          }
+          measureRoot.remove();
+
+          if (!bbox || (!Number.isFinite(bbox.x) || !Number.isFinite(bbox.y))) continue;
+          if (bbox.width <= 0.001 && bbox.height <= 0.001) continue;
+
+          const strokePad = extractStrokeAllowance(node, wrapperChain);
+          const padX = bbox.width < 1 ? Math.max(strokePad, 2) : strokePad;
+          const padY = bbox.height < 1 ? Math.max(strokePad, 2) : strokePad;
+          const minX = bbox.x - padX;
+          const minY = bbox.y - padY;
+          const pw = Math.max(1, bbox.width + padX * 2);
+          const ph = Math.max(1, bbox.height + padY * 2);
+
+          const pcx = minX + pw / 2;
+          const pcy = minY + ph / 2;
+
+          // Map piece local center through src's exact canvas transform so zero pixels move on shatter!
+          const dx = (pcx - srcLocalCx) * effScaleX;
+          const dy = (pcy - srcLocalCy) * effScaleY;
+          const canvasX = src.x + dx * cosR - dy * sinR;
+          const canvasY = src.y + dx * sinR + dy * cosR;
+
+          const pieceMarkup = cleanXmlns(serializer.serializeToString(wrappedForMeasure));
+          const defsBlock = collectRelevantDefs(pieceMarkup, defsEl, serializer, cleanXmlns);
+          const pieceSvg = [
+            `<svg xmlns="http://www.w3.org/2000/svg"${xlinkAttr} width="${fmtNum(pw)}" height="${fmtNum(ph)}" viewBox="${fmtNum(minX)} ${fmtNum(minY)} ${fmtNum(pw)} ${fmtNum(ph)}">`,
+            defsBlock.trimEnd(),
+            `  ${pieceMarkup}`,
+            `</svg>`
+          ].filter(Boolean).join("\n");
+
+          // Clean readable part name
+          const rawId = !isCompoundPathSplit ? (node.getAttribute("id") || "") : "";
+          const cleanId = rawId.replace(/^(?:mv\d+_)+/, "").trim();
+          const partName = cleanId ? `${src.name} — ${cleanId}` : `${src.name} #${idx + 1}`;
+
+          const pieceLayer = createLayerFromSvgText(pieceSvg, partName, {
+            x: Number(canvasX.toFixed(2)),
+            y: Number(canvasY.toFixed(2)),
+            scaleX: src.scaleX,
+            scaleY: src.scaleY,
+            rotation: src.rotation,
+            flipH: src.flipH,
+            flipV: src.flipV,
+            opacity: src.opacity,
+            visible: src.visible,
+            colorMode: "none"
+          });
+          createdLayers.push(pieceLayer);
+        }
+
+        if (createdLayers.length < 2) {
+          showToast(`"${src.name}" could not be split into multiple visible parts.`);
+          return;
+        }
+
+        const srcIdx = state.layers.findIndex((l) => l.id === src.id);
+        state.layers.splice(srcIdx, 1, ...createdLayers);
+        const lastCreatedId = createdLayers[createdLayers.length - 1].id;
+        state.selectedLayerIds = new Set([lastCreatedId]);
+        state.selectionAnchorId = lastCreatedId;
+
+        renderLayerList();
+        syncTransformInputs();
+        updateSvg();
+        showToast(`Shattered "${src.name}" into ${createdLayers.length} vectors!`);
+      } finally {
+        measureSvg.remove();
+      }
+    }
+    // =====================================================
+    async function importSvgFiles(fileList) {
+      const files = Array.from(fileList || []).filter(
+        (f) => f.type === "image/svg+xml" || /\.svg$/i.test(f.name)
+      );
+      if (!files.length) {
+        showToast("Please choose one or more .SVG vector files.");
+        return;
+      }
+
+      const addedLayers = [];
+      for (const file of files) {
+        try {
+          const text = await file.text();
+          const cleanName = file.name.replace(/\.svg$/i, "").trim() || `Vector ${state.nextLayerUid}`;
+          const layer = createLayerFromSvgText(text, cleanName);
+          if (addedLayers.length > 0) {
+            layer.x += addedLayers.length * 20;
+            layer.y += addedLayers.length * 20;
+          }
+          state.layers.push(layer);
+          addedLayers.push(layer);
+        } catch (err) {
+          console.error("Failed to parse SVG:", file.name, err);
+          showToast(`Could not parse "${file.name}" as SVG.`);
+        }
+      }
+
+      if (addedLayers.length) {
+        const lastAdded = addedLayers[addedLayers.length - 1];
+        state.selectedLayerIds = new Set(addedLayers.map((l) => l.id));
+        state.selectionAnchorId = lastAdded.id;
+        renderLayerList();
+        syncTransformInputs();
+        updateSvg();
+        showToast(addedLayers.length === 1 ? `Added "${lastAdded.name}"` : `Added ${addedLayers.length} SVG vectors`);
+      }
+    }
+
+    svgFileInput.addEventListener("change", async () => {
+      if (svgFileInput.files && svgFileInput.files.length) {
+        await importSvgFiles(svgFileInput.files);
+        svgFileInput.value = "";
+        svgFileInput.blur();
+      }
+    });
+
+    canvasStage.addEventListener("dragover", (e) => {
+      e.preventDefault();
+      canvasStage.classList.add("is-dragover");
+    });
+    canvasStage.addEventListener("dragleave", (e) => {
+      if (!canvasStage.contains(e.relatedTarget)) {
+        canvasStage.classList.remove("is-dragover");
+      }
+    });
+    canvasStage.addEventListener("drop", async (e) => {
+      e.preventDefault();
+      canvasStage.classList.remove("is-dragover");
+      if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length) {
+        await importSvgFiles(e.dataTransfer.files);
+      }
+    });
+
+    // =====================================================
+    // DIRECT CANVAS POINTER INTERACTION (Drag / Scale / Rotate / Marquee)
+    // =====================================================
+    let activeDrag = null;
+
+    function clientToCanvasPoint(clientX, clientY) {
+      const artSvg = svgPreviewContainer.querySelector("svg.merged-artwork-svg");
+      if (!artSvg) return { x: 0, y: 0 };
+      const rect = artSvg.getBoundingClientRect();
+      return {
+        x: ((clientX - rect.left) / Math.max(1, rect.width)) * state.canvasW,
+        y: ((clientY - rect.top) / Math.max(1, rect.height)) * state.canvasH
+      };
+    }
+
+    function attachPointerListeners() {
+      window.addEventListener("pointermove", handleCanvasPointerMove);
+      window.addEventListener("pointerup", handleCanvasPointerUp);
+      window.addEventListener("pointercancel", handleCanvasPointerUp);
+    }
+
+    function startMarqueeDrag(e) {
+      e.preventDefault();
+      const pt = clientToCanvasPoint(e.clientX, e.clientY);
+      activeDrag = {
+        mode: "marquee",
+        startPt: pt,
+        startClientX: e.clientX,
+        startClientY: e.clientY,
+        hasMoved: false,
+        additive: Boolean(e.shiftKey || e.ctrlKey || e.metaKey),
+        initialIds: new Set(state.selectedLayerIds),
+        pointerId: e.pointerId
+      };
+      attachPointerListeners();
+    }
+
+    function isPointInSelectionBounds(pt, bounds) {
+      if (!bounds) return false;
+      const dx = pt.x - bounds.cx;
+      const dy = pt.y - bounds.cy;
+      const rad = (-bounds.rotation * Math.PI) / 180;
+      const lx = dx * Math.cos(rad) - dy * Math.sin(rad);
+      const ly = dx * Math.sin(rad) + dy * Math.cos(rad);
+      return Math.abs(lx) <= bounds.halfW && Math.abs(ly) <= bounds.halfH;
+    }
+
+    svgPreviewContainer.addEventListener("pointerdown", (e) => {
+      if (e.button !== 0) return;
+      blurFocusedControl();
+
+      // 1. Check selection handles first
+      const handleEl = e.target.closest("[data-handle]");
+      if (handleEl) {
+        const selList = getSelectedLayers().filter((l) => l.visible);
+        const bounds = getSelectionBounds(selList);
+        if (!selList.length || !bounds) return;
+        e.preventDefault();
+        e.stopPropagation();
+        const handleType = handleEl.getAttribute("data-handle");
+        const pt = clientToCanvasPoint(e.clientX, e.clientY);
+        const snapshots = selList.map((l) => ({
+          layer: l,
+          x: l.x,
+          y: l.y,
+          scaleX: l.scaleX,
+          scaleY: l.scaleY,
+          rotation: l.rotation
+        }));
+
+        if (handleType === "rotate") {
+          const startAngle = (Math.atan2(pt.y - bounds.cy, pt.x - bounds.cx) * 180) / Math.PI;
+          activeDrag = {
+            mode: "rotate",
+            snapshots,
+            groupCenter: { x: bounds.cx, y: bounds.cy },
+            startAngle,
+            isGroup: selList.length > 1,
+            pointerId: e.pointerId
+          };
+        } else if (handleType.startsWith("scale-")) {
+          const startDist = Math.max(4, Math.hypot(pt.x - bounds.cx, pt.y - bounds.cy));
+          activeDrag = {
+            mode: "scale",
+            snapshots,
+            groupCenter: { x: bounds.cx, y: bounds.cy },
+            startDist,
+            isGroup: selList.length > 1,
+            pointerId: e.pointerId
+          };
+        }
+        attachPointerListeners();
+        return;
+      }
+
+      const isMod = Boolean(e.ctrlKey || e.metaKey || e.shiftKey);
+      const pt = clientToCanvasPoint(e.clientX, e.clientY);
+
+      // 2. Prioritize current selection when plain-clicking inside its bounding box
+      if (!isMod && state.selectedLayerIds.size > 0) {
+        const selectedVisible = getSelectedLayers().filter((l) => l.visible);
+        const selBounds = getSelectionBounds(selectedVisible);
+        if (selectedVisible.length > 0 && isPointInSelectionBounds(pt, selBounds)) {
+          e.preventDefault();
+          e.stopPropagation();
+          let collapseToId = null;
+          if (selectedVisible.length > 1) {
+            const clickedGroup = e.target.closest("g[data-layer-id]");
+            const clickedId = clickedGroup ? clickedGroup.getAttribute("data-layer-id") : null;
+            if (clickedId && state.selectedLayerIds.has(clickedId)) {
+              collapseToId = clickedId;
+            }
+          }
+          const selList = getSelectedLayers();
+          activeDrag = {
+            mode: "move",
+            snapshots: selList.map((l) => ({ layer: l, x: l.x, y: l.y })),
+            startPt: pt,
+            startClientX: e.clientX,
+            startClientY: e.clientY,
+            hasMoved: false,
+            collapseToId,
+            pointerId: e.pointerId
+          };
+          attachPointerListeners();
+          return;
+        }
+      }
+
+      // 3. Check clicking a vector layer on canvas
+      const layerGroup = e.target.closest("g[data-layer-id]");
+      if (layerGroup) {
+        const layerId = layerGroup.getAttribute("data-layer-id");
+        const layer = state.layers.find((l) => l.id === layerId);
+        if (!layer) return;
+        e.preventDefault();
+        e.stopPropagation();
+
+        let collapseToId = null;
+
+        if (isMod) {
+          toggleLayerSelection(layer.id);
+          if (!state.selectedLayerIds.has(layer.id)) return;
+        } else if (!state.selectedLayerIds.has(layer.id)) {
+          selectLayer(layer.id);
+        } else if (state.selectedLayerIds.size > 1) {
+          // Wait until pointerup to collapse selection if user just clicks without dragging
+          collapseToId = layer.id;
+        }
+
+        const selList = getSelectedLayers();
+        if (!selList.length) return;
+        activeDrag = {
+          mode: "move",
+          snapshots: selList.map((l) => ({ layer: l, x: l.x, y: l.y })),
+          startPt: pt,
+          startClientX: e.clientX,
+          startClientY: e.clientY,
+          hasMoved: false,
+          collapseToId,
+          pointerId: e.pointerId
+        };
+        attachPointerListeners();
+        return;
+      }
+
+      // 4. Clicked empty canvas space -> start marquee box selection (or deselect on plain click)
+      e.stopPropagation();
+      startMarqueeDrag(e);
+    });
+
+    canvasStage.addEventListener("pointerdown", (e) => {
+      if (e.button !== 0) return;
+      if (e.target === canvasStage || e.target === stageEmptyHint) {
+        blurFocusedControl();
+        startMarqueeDrag(e);
+      }
+    });
+
+    function handleCanvasPointerMove(e) {
+      if (!activeDrag) return;
+      const pt = clientToCanvasPoint(e.clientX, e.clientY);
+
+      if (activeDrag.mode === "marquee") {
+        if (!activeDrag.hasMoved && Math.hypot(e.clientX - activeDrag.startClientX, e.clientY - activeDrag.startClientY) > 3) {
+          activeDrag.hasMoved = true;
+        }
+        if (!activeDrag.hasMoved) return;
+        const rx = Math.min(activeDrag.startPt.x, pt.x);
+        const ry = Math.min(activeDrag.startPt.y, pt.y);
+        const rw = Math.abs(pt.x - activeDrag.startPt.x);
+        const rh = Math.abs(pt.y - activeDrag.startPt.y);
+        activeMarqueeRect = { x: rx, y: ry, w: rw, h: rh };
+
+        const hits = new Set(activeDrag.additive ? activeDrag.initialIds : []);
+        for (const layer of state.layers) {
+          if (!layer.visible) continue;
+          const b = getLayerCanvasAABB(layer);
+          if (b.maxX >= rx && b.minX <= rx + rw && b.maxY >= ry && b.minY <= ry + rh) {
+            hits.add(layer.id);
+          }
+        }
+        setSelection(hits);
+        return;
+      }
+
+      if (activeDrag.mode === "move") {
+        if (!activeDrag.hasMoved && Math.hypot(e.clientX - activeDrag.startClientX, e.clientY - activeDrag.startClientY) > 3) {
+          activeDrag.hasMoved = true;
+        }
+        let dx = pt.x - activeDrag.startPt.x;
+        let dy = pt.y - activeDrag.startPt.y;
+        if (e.shiftKey) {
+          if (Math.abs(dx) >= Math.abs(dy)) dy = 0;
+          else dx = 0;
+        }
+        for (const snap of activeDrag.snapshots) {
+          snap.layer.x = Number((snap.x + dx).toFixed(1));
+          snap.layer.y = Number((snap.y + dy).toFixed(1));
+        }
+      } else if (activeDrag.mode === "scale") {
+        const { x: gcx, y: gcy } = activeDrag.groupCenter;
+        const curDist = Math.max(4, Math.hypot(pt.x - gcx, pt.y - gcy));
+        const ratio = curDist / activeDrag.startDist;
+        for (const snap of activeDrag.snapshots) {
+          snap.layer.scaleX = clampNum(snap.scaleX * ratio, 0.02, 20, snap.layer.scaleX);
+          snap.layer.scaleY = clampNum(snap.scaleY * ratio, 0.02, 20, snap.layer.scaleY);
+          if (activeDrag.isGroup) {
+            snap.layer.x = Number((gcx + (snap.x - gcx) * ratio).toFixed(2));
+            snap.layer.y = Number((gcy + (snap.y - gcy) * ratio).toFixed(2));
+          }
+        }
+      } else if (activeDrag.mode === "rotate") {
+        const { x: gcx, y: gcy } = activeDrag.groupCenter;
+        if (!activeDrag.isGroup) {
+          let deg = (Math.atan2(pt.y - gcy, pt.x - gcx) * 180) / Math.PI + 90;
+          if (e.shiftKey) {
+            deg = Math.round(deg / 15) * 15;
+          }
+          activeDrag.snapshots[0].layer.rotation = normalizeAngle(deg);
+        } else {
+          const curAngle = (Math.atan2(pt.y - gcy, pt.x - gcx) * 180) / Math.PI;
+          let deltaDeg = curAngle - activeDrag.startAngle;
+          if (e.shiftKey) {
+            deltaDeg = Math.round(deltaDeg / 15) * 15;
+          }
+          const rad = (deltaDeg * Math.PI) / 180;
+          const cosR = Math.cos(rad);
+          const sinR = Math.sin(rad);
+          for (const snap of activeDrag.snapshots) {
+            const dx = snap.x - gcx;
+            const dy = snap.y - gcy;
+            snap.layer.x = Number((gcx + dx * cosR - dy * sinR).toFixed(2));
+            snap.layer.y = Number((gcy + dx * sinR + dy * cosR).toFixed(2));
+            snap.layer.rotation = normalizeAngle(snap.rotation + deltaDeg);
+          }
+        }
+      }
+
+      syncTransformInputs();
+      scheduleLivePatch();
+    }
+
+    function handleCanvasPointerUp() {
+      if (!activeDrag) return;
+      const finished = activeDrag;
+      activeDrag = null;
+      window.removeEventListener("pointermove", handleCanvasPointerMove);
+      window.removeEventListener("pointerup", handleCanvasPointerUp);
+      window.removeEventListener("pointercancel", handleCanvasPointerUp);
+
+      if (finished.mode === "marquee") {
+        activeMarqueeRect = null;
+        if (!finished.hasMoved && !finished.additive && state.selectedLayerIds.size > 0) {
+          selectLayer(null);
+        } else {
+          renderSelectionOverlay();
+        }
+        return;
+      }
+
+      if (finished.mode === "move" && !finished.hasMoved && finished.collapseToId) {
+        selectLayer(finished.collapseToId);
+        return;
+      }
+
+      _dirtyCommit = true;
+      flushPendingCommit();
+    }
+
+    // =====================================================
+    // SIDEBAR CONTROL BINDINGS
+    // =====================================================
+    function getGroupPivot(selList) {
+      const bounds = getSelectionBounds(selList);
+      if (bounds) return { x: bounds.cx, y: bounds.cy };
+      let sx = 0, sy = 0;
+      for (const l of selList) {
+        sx += l.x;
+        sy += l.y;
+      }
+      return { x: sx / selList.length, y: sy / selList.length };
+    }
+
+    function rotateLayersAroundPivot(selList, deltaDeg, pivot) {
+      if (selList.length === 1) {
+        selList[0].rotation = normalizeAngle(selList[0].rotation + deltaDeg);
+        return;
+      }
+      const rad = (deltaDeg * Math.PI) / 180;
+      const cosR = Math.cos(rad);
+      const sinR = Math.sin(rad);
+      for (const l of selList) {
+        const dx = l.x - pivot.x;
+        const dy = l.y - pivot.y;
+        l.x = Number((pivot.x + dx * cosR - dy * sinR).toFixed(2));
+        l.y = Number((pivot.y + dx * sinR + dy * cosR).toFixed(2));
+        l.rotation = normalizeAngle(l.rotation + deltaDeg);
+      }
+    }
+
+    duplicateLayerBtn.addEventListener("click", () => duplicateSelectedLayer());
+    shatterLayerBtn.addEventListener("click", () => shatterSelectedLayer());
+    combineLayersBtn.addEventListener("click", () => combineSelectedLayers());
+
+    centerLayerBtn.addEventListener("click", () => {
+      const selList = getSelectedLayers();
+      if (!selList.length) return;
+      const pivot = getGroupPivot(selList);
+      const dx = Math.round(state.canvasW / 2) - pivot.x;
+      const dy = Math.round(state.canvasH / 2) - pivot.y;
+      for (const layer of selList) {
+        layer.x = Number((layer.x + dx).toFixed(2));
+        layer.y = Number((layer.y + dy).toFixed(2));
+      }
+      syncTransformInputs();
+      applyLiveLayerPatch(selList);
+      commitMergedSvgOnly();
+    });
+
+    resetTransformBtn.addEventListener("click", () => {
+      const selList = getSelectedLayers();
+      if (!selList.length) return;
+      for (const layer of selList) {
+        layer.x = Math.round(state.canvasW / 2);
+        layer.y = Math.round(state.canvasH / 2);
+        layer.scaleX = 1;
+        layer.scaleY = 1;
+        layer.rotation = 0;
+        layer.flipH = false;
+        layer.flipV = false;
+        layer.opacity = 100;
+        layer.colorMode = "none";
+        layer.recolorColor = "#FFFFFF";
+        layer.modulateColor = "#FFFFFF";
+        layer.hueShift = 0;
+        layer.saturation = 100;
+        layer.brightness = 100;
+        rebakeLayerColors(layer);
+      }
+      syncTransformInputs();
+      updateSvg();
+    });
+
+    posXInput.addEventListener("input", () => {
+      const selList = getSelectedLayers();
+      if (!selList.length) return;
+      const pivot = getGroupPivot(selList);
+      const targetX = clampNum(posXInput.value, -8192, 8192, pivot.x);
+      const dx = targetX - pivot.x;
+      for (const layer of selList) {
+        layer.x = Number((layer.x + dx).toFixed(2));
+      }
+      scheduleLivePatch();
+    });
+
+    posYInput.addEventListener("input", () => {
+      const selList = getSelectedLayers();
+      if (!selList.length) return;
+      const pivot = getGroupPivot(selList);
+      const targetY = clampNum(posYInput.value, -8192, 8192, pivot.y);
+      const dy = targetY - pivot.y;
+      for (const layer of selList) {
+        layer.y = Number((layer.y + dy).toFixed(2));
+      }
+      scheduleLivePatch();
+    });
+
+    scaleLockBtn.addEventListener("click", () => {
+      state.scaleLinked = !state.scaleLinked;
+      const selList = getSelectedLayers();
+      if (state.scaleLinked && selList.length) {
+        for (const layer of selList) {
+          layer.scaleY = layer.scaleX;
+        }
+        applyLiveLayerPatch(selList);
+        commitMergedSvgOnly();
+      }
+      syncTransformInputs();
+    });
+
+    function applySidebarScale(selList, targetScaleX, targetScaleY) {
+      if (selList.length === 1) {
+        if (targetScaleX !== null) selList[0].scaleX = targetScaleX;
+        if (targetScaleY !== null) selList[0].scaleY = targetScaleY;
+        return;
+      }
+      const primary = selList[selList.length - 1];
+      const pivot = getGroupPivot(selList);
+      const rx = targetScaleX !== null ? targetScaleX / Math.max(0.02, primary.scaleX) : 1;
+      const ry = targetScaleY !== null ? targetScaleY / Math.max(0.02, primary.scaleY) : 1;
+      for (const layer of selList) {
+        if (targetScaleX !== null) {
+          layer.scaleX = clampNum(layer.scaleX * rx, 0.02, 20, layer.scaleX);
+          layer.x = Number((pivot.x + (layer.x - pivot.x) * rx).toFixed(2));
+        }
+        if (targetScaleY !== null) {
+          layer.scaleY = clampNum(layer.scaleY * ry, 0.02, 20, layer.scaleY);
+          layer.y = Number((pivot.y + (layer.y - pivot.y) * ry).toFixed(2));
+        }
+      }
+    }
+
+    scaleSlider.addEventListener("input", () => {
+      const selList = getSelectedLayers();
+      if (!selList.length) return;
+      const s = clampNum(scaleSlider.value, 1, 2000, 100) / 100;
+      applySidebarScale(selList, s, s);
+      syncTransformInputs();
+      scheduleLivePatch();
+    });
+    scaleSlider.addEventListener("change", () => {
+      _dirtyCommit = true;
+      flushPendingCommit();
+    });
+
+    scaleXInput.addEventListener("input", () => {
+      const selList = getSelectedLayers();
+      if (!selList.length) return;
+      const s = clampNum(scaleXInput.value, 1, 2000, 100) / 100;
+      applySidebarScale(selList, s, state.scaleLinked ? s : null);
+      syncTransformInputs();
+      scheduleLivePatch();
+    });
+
+    scaleYInput.addEventListener("input", () => {
+      const selList = getSelectedLayers();
+      if (!selList.length) return;
+      const s = clampNum(scaleYInput.value, 1, 2000, 100) / 100;
+      applySidebarScale(selList, state.scaleLinked ? s : null, s);
+      syncTransformInputs();
+      scheduleLivePatch();
+    });
+
+    let groupRotSession = null;
+    function startGroupRotSession() {
+      const selList = getSelectedLayers();
+      if (selList.length < 2) {
+        groupRotSession = null;
+        return;
+      }
+      const primary = selList[selList.length - 1];
+      groupRotSession = {
+        pivot: getGroupPivot(selList),
+        basePrimaryRot: primary.rotation,
+        snapshots: selList.map((l) => ({ layer: l, x: l.x, y: l.y, rotation: l.rotation }))
+      };
+    }
+
+    function applySidebarRotation(targetDeg) {
+      const selList = getSelectedLayers();
+      if (!selList.length) return;
+      if (selList.length === 1) {
+        selList[0].rotation = normalizeAngle(targetDeg);
+        return;
+      }
+      if (groupRotSession && groupRotSession.snapshots.length === selList.length) {
+        const deltaDeg = targetDeg - groupRotSession.basePrimaryRot;
+        const { x: gcx, y: gcy } = groupRotSession.pivot;
+        const rad = (deltaDeg * Math.PI) / 180;
+        const cosR = Math.cos(rad);
+        const sinR = Math.sin(rad);
+        for (const snap of groupRotSession.snapshots) {
+          const dx = snap.x - gcx;
+          const dy = snap.y - gcy;
+          snap.layer.x = Number((gcx + dx * cosR - dy * sinR).toFixed(2));
+          snap.layer.y = Number((gcy + dx * sinR + dy * cosR).toFixed(2));
+          snap.layer.rotation = normalizeAngle(snap.rotation + deltaDeg);
+        }
+      } else {
+        const primary = selList[selList.length - 1];
+        const deltaDeg = targetDeg - primary.rotation;
+        rotateLayersAroundPivot(selList, deltaDeg, getGroupPivot(selList));
+      }
+    }
+
+    rotSlider.addEventListener("pointerdown", startGroupRotSession);
+    rotSlider.addEventListener("input", () => {
+      const selList = getSelectedLayers();
+      if (!selList.length) return;
+      applySidebarRotation(normalizeAngle(rotSlider.value));
+      syncTransformInputs();
+      scheduleLivePatch();
+    });
+    rotSlider.addEventListener("change", () => {
+      groupRotSession = null;
+      _dirtyCommit = true;
+      flushPendingCommit();
+    });
+
+    rotInput.addEventListener("input", () => {
+      const selList = getSelectedLayers();
+      if (!selList.length) return;
+      applySidebarRotation(normalizeAngle(rotInput.value));
+      syncTransformInputs();
+      scheduleLivePatch();
+    });
+
+    rotMinus90Btn.addEventListener("click", () => {
+      const selList = getSelectedLayers();
+      if (!selList.length) return;
+      rotateLayersAroundPivot(selList, -90, getGroupPivot(selList));
+      syncTransformInputs();
+      applyLiveLayerPatch(selList);
+      commitMergedSvgOnly();
+    });
+
+    rotZeroBtn.addEventListener("click", () => {
+      const selList = getSelectedLayers();
+      if (!selList.length) return;
+      for (const layer of selList) {
+        layer.rotation = 0;
+      }
+      syncTransformInputs();
+      applyLiveLayerPatch(selList);
+      commitMergedSvgOnly();
+    });
+
+    rotPlus90Btn.addEventListener("click", () => {
+      const selList = getSelectedLayers();
+      if (!selList.length) return;
+      rotateLayersAroundPivot(selList, 90, getGroupPivot(selList));
+      syncTransformInputs();
+      applyLiveLayerPatch(selList);
+      commitMergedSvgOnly();
+    });
+
+    flipHBtn.addEventListener("click", () => {
+      const selList = getSelectedLayers();
+      if (!selList.length) return;
+      if (selList.length === 1) {
+        selList[0].flipH = !selList[0].flipH;
+      } else {
+        const pivot = getGroupPivot(selList);
+        for (const layer of selList) {
+          layer.x = Number((2 * pivot.x - layer.x).toFixed(2));
+          layer.rotation = normalizeAngle(-layer.rotation);
+          layer.flipH = !layer.flipH;
+        }
+      }
+      syncTransformInputs();
+      applyLiveLayerPatch(selList);
+      commitMergedSvgOnly();
+    });
+
+    flipVBtn.addEventListener("click", () => {
+      const selList = getSelectedLayers();
+      if (!selList.length) return;
+      if (selList.length === 1) {
+        selList[0].flipV = !selList[0].flipV;
+      } else {
+        const pivot = getGroupPivot(selList);
+        for (const layer of selList) {
+          layer.y = Number((2 * pivot.y - layer.y).toFixed(2));
+          layer.rotation = normalizeAngle(-layer.rotation);
+          layer.flipV = !layer.flipV;
+        }
+      }
+      syncTransformInputs();
+      applyLiveLayerPatch(selList);
+      commitMergedSvgOnly();
+    });
+
+    layerOpacitySlider.addEventListener("input", () => {
+      const selList = getSelectedLayers();
+      if (!selList.length) return;
+      const op = Math.round(clampNum(layerOpacitySlider.value, 5, 100, 100));
+      for (const layer of selList) {
+        layer.opacity = op;
+      }
+      layerOpacityVal.textContent = `${op}%`;
+      scheduleLivePatch();
+    });
+    layerOpacitySlider.addEventListener("change", () => {
+      _dirtyCommit = true;
+      flushPendingCommit();
+    });
+
+    // Per-Vector Color Adjustment bindings
+    layerColorModeSelect.addEventListener("change", () => {
+      const selList = getSelectedLayers();
+      if (!selList.length) return;
+      const mode = layerColorModeSelect.value;
+      for (const layer of selList) {
+        layer.colorMode = mode;
+        rebakeLayerColors(layer);
+      }
+      syncTransformInputs();
+      updateSvg();
+    });
+
+    function setLayerColorProp(prop, rawHex, { live = true } = {}) {
+      const selList = getSelectedLayers();
+      const norm = normalizeHex(rawHex);
+      if (!selList.length || !norm) return;
+      for (const layer of selList) {
+        layer[prop] = norm;
+      }
+      syncTransformInputs();
+      if (live) {
+        scheduleLivePatch({ colorBake: true });
+      } else {
+        applyLiveLayerColorBake(selList);
+        commitMergedSvgOnly();
+      }
+    }
+
+    layerRecolorInput.addEventListener("input", () => setLayerColorProp("recolorColor", layerRecolorInput.value, { live: true }));
+    layerRecolorInput.addEventListener("change", () => setLayerColorProp("recolorColor", layerRecolorInput.value, { live: false }));
+    layerRecolorText.addEventListener("input", () => {
+      const norm = normalizeHex(layerRecolorText.value);
+      if (norm) setLayerColorProp("recolorColor", norm, { live: true });
+    });
+    layerRecolorText.addEventListener("blur", () => {
+      const layer = getSelectedLayer();
+      if (layer) layerRecolorText.value = layer.recolorColor;
+      flushPendingCommit();
+    });
+
+    layerModulateInput.addEventListener("input", () => setLayerColorProp("modulateColor", layerModulateInput.value, { live: true }));
+    layerModulateInput.addEventListener("change", () => setLayerColorProp("modulateColor", layerModulateInput.value, { live: false }));
+    layerModulateText.addEventListener("input", () => {
+      const norm = normalizeHex(layerModulateText.value);
+      if (norm) setLayerColorProp("modulateColor", norm, { live: true });
+    });
+    layerModulateText.addEventListener("blur", () => {
+      const layer = getSelectedLayer();
+      if (layer) layerModulateText.value = layer.modulateColor;
+      flushPendingCommit();
+    });
+
+    function handleHsbInput() {
+      const selList = getSelectedLayers();
+      if (!selList.length) return;
+      const h = Math.round(clampNum(layerHueSlider.value, -180, 180, 0));
+      const s = Math.round(clampNum(layerSatSlider.value, 0, 200, 100));
+      const b = Math.round(clampNum(layerBrightSlider.value, 0, 200, 100));
+      for (const layer of selList) {
+        layer.hueShift = h;
+        layer.saturation = s;
+        layer.brightness = b;
+      }
+      syncTransformInputs();
+      scheduleLivePatch({ colorBake: true });
+    }
+    function handleHsbChange() {
+      const selList = getSelectedLayers();
+      if (!selList.length) return;
+      applyLiveLayerColorBake(selList);
+      commitMergedSvgOnly();
+    }
+    layerHueSlider.addEventListener("input", handleHsbInput);
+    layerSatSlider.addEventListener("input", handleHsbInput);
+    layerBrightSlider.addEventListener("input", handleHsbInput);
+    layerHueSlider.addEventListener("change", handleHsbChange);
+    layerSatSlider.addEventListener("change", handleHsbChange);
+    layerBrightSlider.addEventListener("change", handleHsbChange);
+
+    resetHsbBtn.addEventListener("click", () => {
+      const selList = getSelectedLayers();
+      if (!selList.length) return;
+      for (const layer of selList) {
+        layer.hueShift = 0;
+        layer.saturation = 100;
+        layer.brightness = 100;
+      }
+      syncTransformInputs();
+      applyLiveLayerColorBake(selList);
+      commitMergedSvgOnly();
+    });
+
+    // Canvas Size & Background bindings
+    function setCanvasSize(w, h) {
+      state.canvasW = Math.round(clampNum(w, 64, 6000, state.canvasW));
+      state.canvasH = Math.round(clampNum(h, 64, 6000, state.canvasH));
+      syncCanvasInputs();
+      updateSvg();
+    }
+
+    canvasPresetSelect.addEventListener("change", () => {
+      const m = String(canvasPresetSelect.value || "").match(/^(\d+)x(\d+)$/);
+      if (m) setCanvasSize(Number(m[1]), Number(m[2]));
+    });
+    canvasWInput.addEventListener("input", () => setCanvasSize(canvasWInput.value, state.canvasH));
+    canvasHInput.addEventListener("input", () => setCanvasSize(state.canvasW, canvasHInput.value));
+    swapCanvasBtn.addEventListener("click", () => setCanvasSize(state.canvasH, state.canvasW));
+
+    bgModeSegmented.querySelectorAll("button").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.bgMode = btn.dataset.bg;
+        syncCanvasInputs();
+        updateSvg();
+      });
+    });
+
+    bgColorInput.addEventListener("input", () => {
+      const norm = normalizeHex(bgColorInput.value);
+      if (!norm) return;
+      state.bgColor = norm;
+      bgModeVal.textContent = norm;
+      bgColorText.value = norm;
+      scheduleLivePatch({ bgOnly: true });
+    });
+
+    bgColorInput.addEventListener("change", () => {
+      const norm = normalizeHex(bgColorInput.value);
+      if (norm) state.bgColor = norm;
+      _dirtyCommit = true;
+      flushPendingCommit();
+    });
+
+    bgColorText.addEventListener("input", () => {
+      const norm = normalizeHex(bgColorText.value);
+      if (!norm) return;
+      state.bgColor = norm;
+      bgModeVal.textContent = norm;
+      bgColorInput.value = norm.toLowerCase();
+      scheduleLivePatch({ bgOnly: true });
+    });
+
+    bgColorText.addEventListener("blur", () => {
+      bgColorText.value = state.bgColor;
+      flushPendingCommit();
+    });
+
+    pngScaleSelect.addEventListener("change", () => {
+      state.pngScale = Number(pngScaleSelect.value) || 2;
+      fitSvgPreviewToStage();
+    });
+
+    lightGridToggleBtn.addEventListener("click", () => {
+      state.lightGrid = !state.lightGrid;
+      canvasStage.classList.toggle("light-grid", state.lightGrid);
+      lightGridToggleBtn.classList.toggle("active", state.lightGrid);
+      lightGridToggleBtn.setAttribute("aria-pressed", String(state.lightGrid));
+      lightGridToggleBtn.textContent = state.lightGrid ? "🌙 Dark Grid" : "☀️ Light Grid";
+    });
+
+    tipBarBtn.addEventListener("click", () => showRandomTip());
+
+    // =====================================================
+    // KEYBOARD SHORTCUTS (Ctrl+A, Ctrl+D, Delete, Arrows, Esc)
+    // =====================================================
+    const TEXT_INPUT_TYPES = new Set(["text", "number", "search", "email", "url", "tel", "password"]);
+
+    function isTypingTarget(el) {
+      if (!el) return false;
+      if (el.isContentEditable) return true;
+      const tag = el.tagName;
+      if (tag === "TEXTAREA") return true;
+      if (tag === "INPUT") {
+        const type = (el.type || "text").toLowerCase();
+        return TEXT_INPUT_TYPES.has(type);
+      }
+      return false;
+    }
+
+    function isArrowControlTarget(el) {
+      if (!el) return false;
+      if (isTypingTarget(el)) return true;
+      const tag = el.tagName;
+      if (tag === "SELECT") return true;
+      if (tag === "INPUT" && (el.type || "").toLowerCase() === "range") return true;
+      return false;
+    }
+
+    function blurFocusedControl() {
+      const active = document.activeElement;
+      if (!active || active === document.body) return;
+      const tag = active.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") {
+        active.blur();
+      }
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        setSecretSettingsOpen(!state.secretSettingsOpen);
+        return;
+      }
+
+      if (state.secretSettingsOpen) return;
+
+      // Ctrl+D / Cmd+D duplicates all selected vectors (even if a non-text button is focused)
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "d") {
+        if (state.selectedLayerIds.size > 0) {
+          e.preventDefault();
+          duplicateSelectedLayer();
+        }
+        return;
+      }
+
+      if (isTypingTarget(e.target)) return;
+
+      // Ctrl+A / Cmd+A selects all vectors on the canvas
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "a") {
+        if (state.layers.length > 0) {
+          e.preventDefault();
+          selectAllLayers();
+        }
+        return;
+      }
+
+      if ((e.key === "Delete" || e.key === "Backspace" || e.key === "Del") && state.selectedLayerIds.size > 0) {
+        e.preventDefault();
+        deleteSelectedLayers();
+        return;
+      }
+
+      if (isArrowControlTarget(e.target)) return;
+
+      if (state.selectedLayerIds.size > 0 && ["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].includes(e.key)) {
+        const selList = getSelectedLayers();
+        if (!selList.length) return;
+        e.preventDefault();
+        const step = e.shiftKey ? 10 : 1;
+        for (const layer of selList) {
+          if (e.key === "ArrowLeft") layer.x -= step;
+          else if (e.key === "ArrowRight") layer.x += step;
+          else if (e.key === "ArrowUp") layer.y -= step;
+          else if (e.key === "ArrowDown") layer.y += step;
+        }
+        syncTransformInputs();
+        applyLiveLayerPatch(selList);
+        scheduleLivePatch();
+      }
+    });
+
+    // =====================================================
+    // EXPORT PIPELINE (SVG & PNG)
+    // =====================================================
+    function buildExportFilename(ext) {
+      const count = state.layers.filter((l) => l.visible).length;
+      const scaleTag = ext === "png" && state.pngScale > 1 ? `_${state.pngScale}x` : "";
+      return `merged_vector_${state.canvasW}x${state.canvasH}_${count}layers${scaleTag}.${ext}`;
+    }
+
+    async function renderMergedSvgToPngCanvas() {
+      flushPendingCommit();
+      const { outW, outH } = getPngExportDimensions(state.canvasW, state.canvasH);
+      const svgBlob = new Blob([state.currentSvgString], { type: "image/svg+xml;charset=utf-8" });
+      const url = URL.createObjectURL(svgBlob);
+      try {
+        const img = await new Promise((resolve, reject) => {
+          const image = new Image();
+          image.onload = () => resolve(image);
+          image.onerror = () => reject(new Error("Failed to rasterize merged SVG."));
+          image.src = url;
+        });
+        const canvas = document.createElement("canvas");
+        canvas.width = outW;
+        canvas.height = outH;
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(img, 0, 0, outW, outH);
+        return canvas;
+      } finally {
+        URL.revokeObjectURL(url);
+      }
+    }
+
+    downloadPngBtn.addEventListener("click", async () => {
+      flushPendingCommit();
+      downloadPngBtn.disabled = true;
+      const origText = downloadPngBtn.textContent;
+      downloadPngBtn.textContent = "Exporting PNG...";
+      try {
+        const canvas = await renderMergedSvgToPngCanvas();
+        const pngBlob = await new Promise((resolve, reject) => {
+          canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error("PNG encoding failed."))), "image/png");
+        });
+        const url = URL.createObjectURL(pngBlob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = buildExportFilename("png");
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast(`Exported ${a.download}`);
+      } catch (err) {
+        console.error("PNG export error:", err);
+        showToast("PNG export failed — see console for details.");
+      } finally {
+        downloadPngBtn.disabled = false;
+        downloadPngBtn.textContent = origText;
+      }
+    });
+
+    downloadSvgBtn.addEventListener("click", () => {
+      flushPendingCommit();
+      const blob = new Blob([state.currentSvgString], { type: "image/svg+xml;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = buildExportFilename("svg");
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast(`Exported ${a.download}`);
+    });
+
+    copySvgBtn.addEventListener("click", async () => {
+      flushPendingCommit();
+      try {
+        await navigator.clipboard.writeText(state.currentSvgString);
+        showToast("Merged SVG code copied to clipboard!");
+      } catch (_) {
+        showToast("Could not copy automatically — select from the SVG code box below.");
+      }
+    });
+
+    // =====================================================
+    // SECRET SETTINGS (Esc) & THEME COLOR PICKER
+    // =====================================================
+    let _themeColorRaf = 0;
+    let _themePersistTimer = 0;
+    let _pendingThemeHex = null;
+
+    function applyThemeColor(rawHex, { persist = true, live = false } = {}) {
+      if (!live) {
+        if (_themeColorRaf) {
+          cancelAnimationFrame(_themeColorRaf);
+          _themeColorRaf = 0;
+        }
+        if (_themePersistTimer) {
+          clearTimeout(_themePersistTimer);
+          _themePersistTimer = 0;
+        }
+        _pendingThemeHex = null;
+      }
+      const rgb = parseHexRgb(rawHex);
+      if (!rgb) return;
+      const hex = rgbToHex(rgb.r, rgb.g, rgb.b);
+      state.themeColor = hex;
+
+      const isNative = hex === DEFAULT_THEME_COLOR;
+      const luminance = (0.299 * rgb.r + 0.587 * rgb.g + 0.114 * rgb.b) / 255;
+
+      const hoverRgb = luminance < 0.18
+        ? mixRgb(rgb, { r: 255, g: 255, b: 255 }, 0.18)
+        : mixRgb(rgb, { r: 0, g: 0, b: 0 }, 0.18);
+      const hoverHex = isNative ? "#d13e0c" : rgbToHex(hoverRgb.r, hoverRgb.g, hoverRgb.b);
+
+      const softRgb = mixRgb(rgb, { r: 255, g: 255, b: 255 }, 0.45);
+      const lighterRgb = mixRgb(rgb, { r: 255, g: 255, b: 255 }, 0.65);
+      const lightestRgb = mixRgb(rgb, { r: 255, g: 255, b: 255 }, 0.8);
+
+      const softHex = isNative ? "#ff9c7b" : rgbToHex(softRgb.r, softRgb.g, softRgb.b);
+      const lighterHex = isNative ? "#ffc0ab" : rgbToHex(lighterRgb.r, lighterRgb.g, lighterRgb.b);
+      const lightestHex = isNative ? "#ffdbcf" : rgbToHex(lightestRgb.r, lightestRgb.g, lightestRgb.b);
+      const contrastHex = luminance > 0.62 ? "#0f1117" : "#ffffff";
+
+      const rootStyle = document.documentElement.style;
+      rootStyle.setProperty("--accent", hex);
+      rootStyle.setProperty("--accent-hover", hoverHex);
+      rootStyle.setProperty("--accent-rgb", `${rgb.r}, ${rgb.g}, ${rgb.b}`);
+      rootStyle.setProperty("--accent-soft", softHex);
+      rootStyle.setProperty("--accent-lighter", lighterHex);
+      rootStyle.setProperty("--accent-lightest", lightestHex);
+      rootStyle.setProperty("--accent-contrast", contrastHex);
+
+      if (brandLogoSvg) {
+        const logoStroke = brandLogoSvg.querySelector('g[data-logo-layer="stroke"]');
+        const logoShapes = brandLogoSvg.querySelector('g[data-logo-layer="shape-bg"]');
+        if (logoStroke) logoStroke.setAttribute("stroke", hex);
+        if (logoShapes) logoShapes.setAttribute("stroke", hex);
+      }
+
+      themeColorInput.value = hex;
+      if (document.activeElement !== themeColorText) {
+        themeColorText.value = hex;
+      }
+
+      if (persist) {
+        safeStorageSet(STORAGE_KEYS.THEME_COLOR, hex);
+      }
+    }
+
+    function scheduleLiveThemeColor(rawHex) {
+      _pendingThemeHex = rawHex;
+      if (!_themeColorRaf) {
+        _themeColorRaf = requestAnimationFrame(() => {
+          _themeColorRaf = 0;
+          if (_pendingThemeHex !== null) {
+            const hex = _pendingThemeHex;
+            _pendingThemeHex = null;
+            applyThemeColor(hex, { persist: false, live: true });
+          }
+        });
+      }
+      clearTimeout(_themePersistTimer);
+      _themePersistTimer = setTimeout(() => {
+        _themePersistTimer = 0;
+        flushPendingThemeColor();
+      }, 160);
+    }
+
+    function flushPendingThemeColor() {
+      if (_themeColorRaf) {
+        cancelAnimationFrame(_themeColorRaf);
+        _themeColorRaf = 0;
+      }
+      if (_themePersistTimer) {
+        clearTimeout(_themePersistTimer);
+        _themePersistTimer = 0;
+      }
+      if (_pendingThemeHex !== null) {
+        const hex = _pendingThemeHex;
+        _pendingThemeHex = null;
+        applyThemeColor(hex, { persist: true, live: false });
+      } else {
+        safeStorageSet(STORAGE_KEYS.THEME_COLOR, state.themeColor);
+      }
+    }
+
+    function setSecretSettingsOpen(open) {
+      state.secretSettingsOpen = Boolean(open);
+      secretSettingsOverlay.classList.toggle("open", state.secretSettingsOpen);
+      secretSettingsOverlay.setAttribute("aria-hidden", String(!state.secretSettingsOpen));
+      if (state.secretSettingsOpen) {
+        themeColorInput.focus({ preventScroll: true });
+      }
+    }
+
+    closeSecretSettingsBtn.addEventListener("click", () => setSecretSettingsOpen(false));
+    secretSettingsOverlay.addEventListener("click", (e) => {
+      if (e.target === secretSettingsOverlay) setSecretSettingsOpen(false);
+    });
+
+    themeColorInput.addEventListener("input", () => scheduleLiveThemeColor(themeColorInput.value));
+    themeColorInput.addEventListener("change", () => {
+      _pendingThemeHex = themeColorInput.value;
+      flushPendingThemeColor();
+    });
+    themeColorText.addEventListener("input", () => {
+      const val = themeColorText.value.trim();
+      if (/^#[0-9a-fA-F]{6}$/.test(val)) scheduleLiveThemeColor(val);
+    });
+    themeColorText.addEventListener("blur", () => {
+      themeColorText.value = state.themeColor;
+      flushPendingThemeColor();
+    });
+
+    resetThemeColorBtn.addEventListener("click", () => {
+      themeColorText.value = DEFAULT_THEME_COLOR;
+      applyThemeColor(DEFAULT_THEME_COLOR);
+      showToast("Theme Color reset to native orange (#ff4b0f).");
+    });
+
+    resetAllBtn.addEventListener("click", () => {
+      state.canvasW = 1000;
+      state.canvasH = 1000;
+      state.bgMode = "transparent";
+      state.bgColor = "#1E293B";
+      state.layers = [];
+      state.selectedLayerIds.clear();
+      state.selectionAnchorId = null;
+      state.scaleLinked = true;
+      state.pngScale = 2;
+      state.lightGrid = false;
+      canvasStage.classList.remove("light-grid");
+      lightGridToggleBtn.classList.remove("active");
+      lightGridToggleBtn.setAttribute("aria-pressed", "false");
+      lightGridToggleBtn.textContent = "☀️ Light Grid";
+      applyThemeColor(DEFAULT_THEME_COLOR, { persist: true });
+      renderLayerList();
+      syncTransformInputs();
+      syncCanvasInputs();
+      updateSvg();
+      setSecretSettingsOpen(false);
+      showToast("All settings and canvas reset to defaults.");
+    });
+
+    function restoreSavedThemeColor() {
+      const saved = safeStorageGet(STORAGE_KEYS.THEME_COLOR);
+      applyThemeColor(saved || DEFAULT_THEME_COLOR, { persist: false });
+    }
+
+    // ResizeObserver keeps preview fitted cleanly
+    if (typeof ResizeObserver !== "undefined") {
+      new ResizeObserver(() => fitSvgPreviewToStage()).observe(canvasStage);
+    }
+    window.addEventListener("resize", fitSvgPreviewToStage);
+
+    // Initialize on load
+    restoreSavedThemeColor();
+    renderLayerList();
+    syncTransformInputs();
+    syncCanvasInputs();
+    showRandomTip();
+    updateSvg();
+  </script>
+</body>
+</html>
