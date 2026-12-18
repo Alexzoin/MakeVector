@@ -219,16 +219,16 @@
     </a>
 
     <a class="app-link app-merge" href="./merge/" aria-label="Open Merge Vector" title="Merge Vector">
-      <svg xmlns="http://www.w3.org/2000/svg" width="624" height="252" viewBox="-24 -36 624 252" aria-hidden="true">
+      <svg id="mergeLogoSvg" xmlns="http://www.w3.org/2000/svg" width="624" height="252" viewBox="-24 -36 624 252" aria-hidden="true">
         <g data-logo-layer="shape-fill" fill="#ff4b0f" fill-opacity="0.12" stroke="none">
           <rect x="110" y="14" width="156" height="156" rx="24" transform="rotate(-12 188 92)" />
-          <circle cx="294" cy="86" r="88" />
-          <polygon points="402,-8 500,168 304,168" transform="rotate(10 402 98)" />
+          <circle cx="294" cy="86" r="86" />
+          <polygon points="402,-6 500,166 304,166" transform="rotate(10 402 92)" />
         </g>
         <g data-logo-layer="shape-bg" fill="none" stroke="#ff4b0f" stroke-width="6" stroke-linejoin="round">
           <rect x="110" y="14" width="156" height="156" rx="24" transform="rotate(-12 188 92)" />
-          <circle cx="294" cy="86" r="88" />
-          <polygon points="402,-8 500,168 304,168" transform="rotate(10 402 98)" />
+          <circle cx="294" cy="86" r="86" />
+          <polygon points="402,-6 500,166 304,166" transform="rotate(10 402 92)" />
         </g>
         <g data-logo-layer="stroke" font-family="'Chakra Petch', 'Bahnschrift', 'Trebuchet MS', sans-serif" font-weight="700" font-size="76" letter-spacing="1" text-anchor="middle" fill="none" stroke="#ff4b0f" stroke-width="28" stroke-linejoin="round">
           <text x="288" y="116">Merge Vector</text>
@@ -323,6 +323,73 @@
           g.setAttribute("font-family", `'${chosen.family}', ${chosen.fallback}`);
           g.setAttribute("font-weight", chosen.weight);
         });
+      }
+
+      // 3. Merge Vector: randomly pick circle, square, or triangle for each of the 3 intersecting shape slots
+      const mergeSvg = document.getElementById("mergeLogoSvg");
+      if (mergeSvg) {
+        const shapeFillLayer = mergeSvg.querySelector('g[data-logo-layer="shape-fill"]');
+        const shapeStrokeLayer = mergeSvg.querySelector('g[data-logo-layer="shape-bg"]');
+        if (shapeFillLayer && shapeStrokeLayer) {
+          const SHAPE_KINDS = ["circle", "square", "triangle"];
+          const SLOTS = [
+            { cx: 188, cy: 92, rot: -12 },
+            { cx: 294, cy: 86, rot: 0 },
+            { cx: 402, cy: 92, rot: 10 }
+          ];
+
+          let prevKey = "";
+          try {
+            prevKey = window.sessionStorage.getItem("makeVector_lastMergeShapes") || "";
+          } catch (_) {}
+
+          let picks = [];
+          let nextKey = "";
+          for (let attempt = 0; attempt < 10; attempt++) {
+            picks = SLOTS.map(() => SHAPE_KINDS[Math.floor(Math.random() * SHAPE_KINDS.length)]);
+            nextKey = picks.join(",");
+            if (nextKey !== prevKey) break;
+          }
+
+          try {
+            window.sessionStorage.setItem("makeVector_lastMergeShapes", nextKey);
+          } catch (_) {}
+
+          const svgNS = "http://www.w3.org/2000/svg";
+          const createShapeEl = (kind, slot) => {
+            if (kind === "circle") {
+              const el = document.createElementNS(svgNS, "circle");
+              el.setAttribute("cx", String(slot.cx));
+              el.setAttribute("cy", String(slot.cy));
+              el.setAttribute("r", "86");
+              return el;
+            }
+            if (kind === "square") {
+              const el = document.createElementNS(svgNS, "rect");
+              el.setAttribute("x", String(slot.cx - 78));
+              el.setAttribute("y", String(slot.cy - 78));
+              el.setAttribute("width", "156");
+              el.setAttribute("height", "156");
+              el.setAttribute("rx", "24");
+              if (slot.rot) el.setAttribute("transform", `rotate(${slot.rot} ${slot.cx} ${slot.cy})`);
+              return el;
+            }
+            const el = document.createElementNS(svgNS, "polygon");
+            el.setAttribute(
+              "points",
+              `${slot.cx},${slot.cy - 98} ${slot.cx + 98},${slot.cy + 74} ${slot.cx - 98},${slot.cy + 74}`
+            );
+            if (slot.rot) el.setAttribute("transform", `rotate(${slot.rot} ${slot.cx} ${slot.cy})`);
+            return el;
+          };
+
+          for (const layer of [shapeFillLayer, shapeStrokeLayer]) {
+            layer.textContent = "";
+            SLOTS.forEach((slot, idx) => {
+              layer.appendChild(createShapeEl(picks[idx], slot));
+            });
+          }
+        }
       }
     })();
   </script>

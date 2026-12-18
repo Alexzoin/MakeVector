@@ -91,7 +91,13 @@
       min-height: 30px;
     }
 
-    .brand-logo-wrap {
+    .brand-logo-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      padding: 0;
+      border-radius: 10px;
+      cursor: pointer;
       display: inline-flex;
       align-items: center;
       position: absolute;
@@ -99,11 +105,22 @@
       left: 4px;
       z-index: 40;
       filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.45));
+      transition: transform 0.15s ease, filter 0.15s ease;
       user-select: none;
-      pointer-events: none;
     }
 
-    .brand-logo-wrap svg {
+    .brand-logo-btn:hover {
+      background: transparent;
+      border-color: transparent;
+      transform: scale(1.03);
+      filter: drop-shadow(0 8px 22px rgba(var(--accent-rgb), 0.55));
+    }
+
+    .brand-logo-btn:active {
+      transform: scale(0.98);
+    }
+
+    .brand-logo-btn svg {
       display: block;
       height: 138px;
       width: auto;
@@ -215,10 +232,10 @@
       .brand {
         min-width: 0;
       }
-      .brand-logo-wrap {
+      .brand-logo-btn {
         position: static;
       }
-      .brand-logo-wrap svg {
+      .brand-logo-btn svg {
         height: 96px;
       }
       .sidebar {
@@ -1026,18 +1043,18 @@
 <body>
   <header>
     <div class="brand">
-      <div class="brand-logo-wrap" aria-label="Merge Vector logo">
+      <button type="button" id="brandLogoBtn" class="brand-logo-btn" aria-label="Merge Vector logo — click to shuffle background shapes" title="Click to shuffle logo shapes">
         <svg id="brandLogoSvg" xmlns="http://www.w3.org/2000/svg" width="624" height="252" viewBox="-24 -36 624 252">
           <!-- Intersecting vector shapes motif behind the wordmark -->
           <g data-logo-layer="shape-fill" fill="#ff4b0f" fill-opacity="0.12" stroke="none">
             <rect x="110" y="14" width="156" height="156" rx="24" transform="rotate(-12 188 92)" />
-            <circle cx="294" cy="86" r="88" />
-            <polygon points="402,-8 500,168 304,168" transform="rotate(10 402 98)" />
+            <circle cx="294" cy="86" r="86" />
+            <polygon points="402,-6 500,166 304,166" transform="rotate(10 402 92)" />
           </g>
           <g data-logo-layer="shape-bg" fill="none" stroke="#ff4b0f" stroke-width="6" stroke-linejoin="round">
             <rect x="110" y="14" width="156" height="156" rx="24" transform="rotate(-12 188 92)" />
-            <circle cx="294" cy="86" r="88" />
-            <polygon points="402,-8 500,168 304,168" transform="rotate(10 402 98)" />
+            <circle cx="294" cy="86" r="86" />
+            <polygon points="402,-6 500,166 304,166" transform="rotate(10 402 92)" />
           </g>
           <g data-logo-layer="stroke" font-family="'Chakra Petch', 'Bahnschrift', 'Trebuchet MS', sans-serif" font-weight="700" font-size="76" letter-spacing="1" text-anchor="middle" fill="none" stroke="#ff4b0f" stroke-width="28" stroke-linejoin="round">
             <text x="288" y="116">Merge Vector</text>
@@ -1046,7 +1063,7 @@
             <text x="288" y="116">Merge Vector</text>
           </g>
         </svg>
-      </div>
+      </button>
       <p>Upload, arrange, scale &amp; rotate multiple SVG vectors together and export as one merged SVG or PNG</p>
     </div>
 
@@ -1235,7 +1252,7 @@
         <select id="canvasPresetSelect" aria-label="Canvas and paper size presets">
           <option value="" disabled hidden>Select a canvas or paper size…</option>
           <optgroup label="Paper Sizes (300 DPI)">
-            <option value="2550x3300">A4 Printer Paper 8.5 x 11&quot; (2550 × 3300)</option>
+            <option value="2550x3300">US Letter — 8.5 × 11&quot; (2550 × 3300)</option>
             <option value="2480x3508">ISO A4 — 210 × 297 mm (2480 × 3508)</option>
             <option value="2550x4200">Legal — 8.5 × 14&quot; (2550 × 4200)</option>
             <option value="3300x5100">Tabloid / Ledger — 11 × 17&quot; (3300 × 5100)</option>
@@ -1381,6 +1398,7 @@
       "Press Delete or Backspace anytime to remove the currently selected vector from the canvas.",
       "Toggle '☀️ Light Grid' on the canvas stage when arranging dark vectors on a transparent background.",
       "Hold Ctrl/Cmd or Shift while clicking vectors (or drag a box on empty canvas) to multi-select, press Ctrl+A to select all, and click Combine Selected to merge pieces into one layer.",
+      "Click the Merge Vector logo in the top-left corner to randomly shuffle its three intersecting background shapes.",
       "Press Esc anytime to open Secret Settings with a live Theme Color picker and Reset All."
     ];
 
@@ -1404,6 +1422,7 @@
     };
 
     // DOM References
+    const brandLogoBtn = document.getElementById("brandLogoBtn");
     const brandLogoSvg = document.getElementById("brandLogoSvg");
     const pngScaleSelect = document.getElementById("pngScaleSelect");
     const downloadPngBtn = document.getElementById("downloadPngBtn");
@@ -4512,6 +4531,71 @@
       showToast("All settings and canvas reset to defaults.");
     });
 
+    function randomizeBrandLogoShapes() {
+      if (!brandLogoSvg) return;
+      const shapeFillLayer = brandLogoSvg.querySelector('g[data-logo-layer="shape-fill"]');
+      const shapeStrokeLayer = brandLogoSvg.querySelector('g[data-logo-layer="shape-bg"]');
+      if (!shapeFillLayer || !shapeStrokeLayer) return;
+
+      const SHAPE_KINDS = ["circle", "square", "triangle"];
+      const SLOTS = [
+        { cx: 188, cy: 92, rot: -12 },
+        { cx: 294, cy: 86, rot: 0 },
+        { cx: 402, cy: 92, rot: 10 }
+      ];
+
+      const prevKey = brandLogoSvg.dataset.shapeKey || "";
+      let picks = [];
+      let nextKey = "";
+      for (let attempt = 0; attempt < 10; attempt++) {
+        picks = SLOTS.map(() => SHAPE_KINDS[Math.floor(Math.random() * SHAPE_KINDS.length)]);
+        nextKey = picks.join(",");
+        if (nextKey !== prevKey) break;
+      }
+      brandLogoSvg.dataset.shapeKey = nextKey;
+
+      const svgNS = "http://www.w3.org/2000/svg";
+      const createShapeEl = (kind, slot) => {
+        if (kind === "circle") {
+          const el = document.createElementNS(svgNS, "circle");
+          el.setAttribute("cx", String(slot.cx));
+          el.setAttribute("cy", String(slot.cy));
+          el.setAttribute("r", "86");
+          return el;
+        }
+        if (kind === "square") {
+          const el = document.createElementNS(svgNS, "rect");
+          el.setAttribute("x", String(slot.cx - 78));
+          el.setAttribute("y", String(slot.cy - 78));
+          el.setAttribute("width", "156");
+          el.setAttribute("height", "156");
+          el.setAttribute("rx", "24");
+          if (slot.rot) el.setAttribute("transform", `rotate(${slot.rot} ${slot.cx} ${slot.cy})`);
+          return el;
+        }
+        const el = document.createElementNS(svgNS, "polygon");
+        el.setAttribute(
+          "points",
+          `${slot.cx},${slot.cy - 98} ${slot.cx + 98},${slot.cy + 74} ${slot.cx - 98},${slot.cy + 74}`
+        );
+        if (slot.rot) el.setAttribute("transform", `rotate(${slot.rot} ${slot.cx} ${slot.cy})`);
+        return el;
+      };
+
+      for (const layer of [shapeFillLayer, shapeStrokeLayer]) {
+        layer.textContent = "";
+        SLOTS.forEach((slot, idx) => {
+          layer.appendChild(createShapeEl(picks[idx], slot));
+        });
+      }
+    }
+
+    if (brandLogoBtn) {
+      brandLogoBtn.addEventListener("click", () => {
+        randomizeBrandLogoShapes();
+      });
+    }
+
     function restoreSavedThemeColor() {
       const saved = safeStorageGet(STORAGE_KEYS.THEME_COLOR);
       applyThemeColor(saved || DEFAULT_THEME_COLOR, { persist: false });
@@ -4525,6 +4609,7 @@
 
     // Initialize on load
     restoreSavedThemeColor();
+    randomizeBrandLogoShapes();
     renderLayerList();
     syncTransformInputs();
     syncCanvasInputs();

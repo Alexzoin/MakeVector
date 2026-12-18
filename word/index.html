@@ -1976,12 +1976,12 @@
             Reset All
           </button>
         </div>
-        <a href="../" class="secret-home-btn" title="Return to MakeVector home">
-          ← Back to MakeVector
-        </a>
         <div class="helper-note" style="text-align: center;">
           Both actions preserve your loaded fonts and entered text.
         </div>
+        <a href="../" class="secret-home-btn" title="Return to MakeVector home" style="margin-top: 4px;">
+          ← Back to MakeVector
+        </a>
       </div>
     </div>
   </div>
@@ -7436,7 +7436,7 @@ ${renderKnockoutMaskText()}
     resetThemeColorBtn.addEventListener("click", () => {
       themeColorText.value = DEFAULT_THEME_COLOR;
       applyThemeColor(DEFAULT_THEME_COLOR);
-      showToast("Theme Color reset to native purple.");
+      showToast("Theme Color reset to native purple (#884bde).");
     });
 
     function applyStickerModeRules({ render = true } = {}) {

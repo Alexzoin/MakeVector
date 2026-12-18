@@ -277,6 +277,69 @@
       white-space: nowrap;
     }
 
+    .control-label span.val.is-zero-warning-val {
+      color: #fbbf24;
+    }
+
+    .control-group.is-zero-warning {
+      position: relative;
+      padding: 8px 10px;
+      border-radius: 9px;
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.65);
+      box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.16);
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .control-group.is-zero-warning:hover {
+      background: rgba(245, 158, 11, 0.18);
+      border-color: #fbbf24;
+    }
+
+    .control-group.is-zero-warning .control-label,
+    .control-group.is-zero-warning .control-label span,
+    .control-group.is-zero-warning .control-label span.val {
+      color: #fcd34d;
+    }
+
+    .control-group.is-zero-warning input[type="range"] {
+      accent-color: #f59e0b;
+    }
+
+    .control-group.is-zero-warning::after {
+      content: attr(data-warning-tip);
+      position: absolute;
+      left: 0;
+      bottom: calc(100% + 8px);
+      z-index: 60;
+      width: max-content;
+      min-width: 240px;
+      max-width: 340px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: #1c1914;
+      border: 1px solid rgba(245, 158, 11, 0.75);
+      color: #fef3c7;
+      font-size: 11.5px;
+      line-height: 1.4;
+      font-weight: 500;
+      text-transform: none;
+      letter-spacing: 0;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(4px);
+      pointer-events: none;
+      transition: opacity 0.14s ease, transform 0.14s ease, visibility 0.14s ease;
+    }
+
+    .control-group.is-zero-warning:hover::after,
+    .control-group.is-zero-warning:focus-within::after {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
     .sub-card {
       display: flex;
       flex-direction: column;
@@ -1441,7 +1504,7 @@
           </g>
         </svg>
       </button>
-      <p>Generate precision square, intersecting line, isometric, hex, triangle, dot &amp; polar SVG vectors &amp; PNGs</p>
+      <p>Generate precision square, intersecting line, hex, triangle, dot &amp; polar SVG vectors &amp; PNGs</p>
     </div>
 
     <div class="header-actions">
@@ -1511,8 +1574,7 @@
             <button type="button" data-type="square" class="active" title="Draws individual square/rectangular cell shapes with adjustable padding and corner radius">Square / Rect</button>
             <button type="button" data-type="lines" title="Forms the grid from continuous horizontal and vertical intersecting vector lines">Intersecting Lines</button>
           </div>
-          <div class="segmented-row" style="grid-template-columns: repeat(3, 1fr);">
-            <button type="button" data-type="isometric">Isometric</button>
+          <div class="segmented-row" style="grid-template-columns: repeat(2, 1fr);">
             <button type="button" data-type="hex">Hexagonal</button>
             <button type="button" data-type="triangle">Triangular</button>
           </div>
@@ -1750,7 +1812,7 @@
 
         <div class="grid-2">
           <div class="control-group">
-            <div class="control-label"><span>Line Color</span></div>
+            <div class="control-label"><span id="lineColorLabelText">Line Color</span></div>
             <div class="color-row">
               <input type="color" id="lineColorInput" value="#ffffff" />
               <input type="text" id="lineColorText" value="#ffffff" />
@@ -1770,7 +1832,7 @@
             <span id="strokeWidthLabelText">Line Thickness</span>
             <span class="val" id="strokeWidthVal2">1.5 px</span>
           </div>
-          <input type="range" id="strokeWidthInput" min="0.25" max="16" step="0.25" value="1.5" />
+          <input type="range" id="strokeWidthInput" min="0" max="16" step="0.25" value="1.5" />
         </div>
 
         <div class="control-group" id="lineStyleControl">
@@ -1784,7 +1846,7 @@
         </div>
 
         <div id="dashControlsGroup" class="grid-2" style="display: none;">
-          <div class="control-group">
+          <div class="control-group" id="dashLenControl">
             <div class="control-label">
               <span id="dashLenLabel">Dash</span>
               <span class="val" id="dashLenVal">8 px</span>
@@ -2382,12 +2444,12 @@
       "Toggle '☀️ Light Grid' on the canvas stage when designing dark ink lines on a transparent background.",
       "In Hexagonal mode, switch Label Mode to 'A1, B2' with 'Inside Cells' placement to generate instant tabletop RPG hex maps.",
       "Polar / Radial grids use Width for radial spokes and Height for concentric rings — try adding a Center Hole Radius for radar charts!",
-      "Dot Matrix mode creates clean bullet-journal and isometric-sketching dot grids with highlighted major intersections.",
+      "Dot Matrix mode creates clean bullet-journal and sketching dot grids with highlighted major intersections.",
       "Choose 'Crosses' under Line Style on Intersecting Lines to draw minimalist engineering crosshair ticks at every intersection.",
       "Click the Grid Vector logo in the top-left corner to shuffle its letters and randomize your grid colors.",
       "Use the PNG 1× / 2× / 4× selector in the header to control exported raster resolution while keeping transparent backgrounds crisp.",
       "Unlock 'Linked' under Cell Dimensions to build rectangular non-square grids for music sequencers, calendars, or widescreen tiles.",
-      "Isometric and Triangular grid lines are mathematically clipped to the outer frame — no ugly SVG clip-path artifacts in CAD tools.",
+      "Triangular grid lines are mathematically clipped to the outer frame — no ugly SVG clip-path artifacts in CAD tools.",
       "Enable 'Highlight Center Axes' to emphasize the exact midpoint X and Y axes on technical and coordinate grids.",
       "Blueprint Mode inside Secret Settings (Esc) applies classic cobalt-and-white architectural drafting aesthetics in one click.",
       "You can type grid dimensions up to 200 × 200 directly in the Width and Height number boxes even beyond the slider's 100 range."
@@ -2397,7 +2459,7 @@
       cols: 10,
       rows: 10,
       squareGridLinked: false,
-      gridType: "square", // square, lines, isometric, hex, triangle, dots, polar
+      gridType: "square", // square, lines, hex, triangle, dots, polar
       linesCornerRadius: 0,
       linesOverhang: 0,
       edgeLeft: true,
@@ -2594,6 +2656,7 @@
     const canvasPresetChips = document.getElementById("canvasPresetChips");
 
     const primaryStyleHeading = document.getElementById("primaryStyleHeading");
+    const lineColorLabelText = document.getElementById("lineColorLabelText");
     const strokeWidthLabelText = document.getElementById("strokeWidthLabelText");
     const lineColorInput = document.getElementById("lineColorInput");
     const lineColorText = document.getElementById("lineColorText");
@@ -2606,6 +2669,7 @@
     const lineStyleControl = document.getElementById("lineStyleControl");
     const lineStyleSegmented = document.getElementById("lineStyleSegmented");
     const dashControlsGroup = document.getElementById("dashControlsGroup");
+    const dashLenControl = document.getElementById("dashLenControl");
     const dashLenLabel = document.getElementById("dashLenLabel");
     const dashLenInput = document.getElementById("dashLenInput");
     const dashLenVal = document.getElementById("dashLenVal");
@@ -2871,7 +2935,7 @@
     }
 
     function renderLineSegmentsGroup(id, segments, color, width, opacity, dashAttr, compact, clipAttr = "") {
-      if (!segments.length) return "";
+      if (!segments.length || width <= 0) return "";
       const opAttr = opacity < 1 ? ` stroke-opacity="${fmtNum(opacity)}"` : "";
       if (compact) {
         const d = segments
@@ -2914,7 +2978,9 @@
       }
       if (mode === "cross") {
         const arm = size * 0.85;
-        const sw = Math.max(0.75, Math.min(size * 0.32, state.strokeWidth * 1.15));
+        const sw = state.strokeWidth > 0
+          ? Math.max(0.75, Math.min(size * 0.32, state.strokeWidth * 1.15))
+          : Math.max(0.75, size * 0.24);
         const segs = [];
         for (const [x, y] of points) {
           segs.push([x - arm, y, x + arm, y]);
@@ -3156,7 +3222,7 @@
     }
 
     function renderCurvesGroup(id, pathDs, color, width, opacity, dashAttr, compact, clipAttr = "") {
-      if (!pathDs.length) return "";
+      if (!pathDs.length || width <= 0) return "";
       const opAttr = opacity < 1 ? ` stroke-opacity="${fmtNum(opacity)}"` : "";
       const capAttr = dashAttr && dashAttr.includes("stroke-linecap=") ? "" : ' stroke-linecap="butt"';
       if (compact) {
@@ -3357,9 +3423,11 @@
       const minorOpacity = Math.max(0.05, Math.min(1, state.minorOpacity / 100));
       const cellFillOpacity = Math.max(0.05, Math.min(1, state.cellFillOpacity / 100));
       const dashAttr = getStrokeDashAttr();
+      const rawStrokeW = Number(state.strokeWidth);
+      const rawDotR = Number(state.dotRadius);
       const sw = (state.gridType !== "dots" && state.lineStyle === "dotted")
-        ? Math.max(0.5, (Number(state.dotRadius) || 1.5) * 2)
-        : Math.max(0.25, Number(state.strokeWidth) || 1);
+        ? (Number.isFinite(rawDotR) ? Math.max(0, rawDotR * 2) : 3)
+        : (Number.isFinite(rawStrokeW) ? Math.max(0, rawStrokeW) : 1.5);
       const majorEvery = clampInt(state.majorEvery, 0, 20, 0);
       const minorSub = state.gridType === "lines" ? clampInt(state.minorSub, 1, 10, 1) : 1;
       const borderW = state.outerBorder ? Math.max(0.5, Number(state.borderWidth) || 2) : 0;
@@ -3610,21 +3678,23 @@
           }
         }
 
-        const opAttr = lineOpacity < 1 ? ` stroke-opacity="${fmtNum(lineOpacity)}"` : "";
-        if (compact) {
-          const d = cellRects.map(([x, y, w, h, r]) => rectToPathD(x, y, w, h, r)).join(" ");
-          layers.push(
-            `  <g id="grid-cells" fill="none" stroke="${state.lineColor}" stroke-width="${fmtNum(sw)}"${opAttr}${dashAttr}>\n    <path d="${d}" />\n  </g>`
-          );
-        } else {
-          const rectMarkup = cellRects
-            .map(([x, y, w, h, r]) =>
-              `    <rect x="${fmtNum(x)}" y="${fmtNum(y)}" width="${fmtNum(w)}" height="${fmtNum(h)}"${r > 0 ? ` rx="${fmtNum(r)}"` : ""} />`
-            )
-            .join("\n");
-          layers.push(
-            `  <g id="grid-cells" fill="none" stroke="${state.lineColor}" stroke-width="${fmtNum(sw)}"${opAttr}${dashAttr}>\n${rectMarkup}\n  </g>`
-          );
+        if (sw > 0) {
+          const opAttr = lineOpacity < 1 ? ` stroke-opacity="${fmtNum(lineOpacity)}"` : "";
+          if (compact) {
+            const d = cellRects.map(([x, y, w, h, r]) => rectToPathD(x, y, w, h, r)).join(" ");
+            layers.push(
+              `  <g id="grid-cells" fill="none" stroke="${state.lineColor}" stroke-width="${fmtNum(sw)}"${opAttr}${dashAttr}>\n    <path d="${d}" />\n  </g>`
+            );
+          } else {
+            const rectMarkup = cellRects
+              .map(([x, y, w, h, r]) =>
+                `    <rect x="${fmtNum(x)}" y="${fmtNum(y)}" width="${fmtNum(w)}" height="${fmtNum(h)}"${r > 0 ? ` rx="${fmtNum(r)}"` : ""} />`
+              )
+              .join("\n");
+            layers.push(
+              `  <g id="grid-cells" fill="none" stroke="${state.lineColor}" stroke-width="${fmtNum(sw)}"${opAttr}${dashAttr}>\n${rectMarkup}\n  </g>`
+            );
+          }
         }
 
         // Optional major block divider lines
@@ -4004,7 +4074,7 @@
             }
           }
 
-          if (minorCurveDs.length) {
+          if (sw > 0 && minorCurveDs.length) {
             layers.push(renderCurvesGroup("minor-grid", minorCurveDs, state.lineColor, Math.max(0.25, sw * 0.65), minorOpacity, "", compact, interiorClipAttr));
           }
 
@@ -4039,7 +4109,7 @@
           }
 
           // Unified enabled outer edges when outerBorder is OFF (eliminates corner gaps/notches at thick strokes!)
-          if (drawUnifiedOuterPerimeter && enabledOuterEdgeDs.length) {
+          if (sw > 0 && drawUnifiedOuterPerimeter && enabledOuterEdgeDs.length) {
             if (edgeFlags.left) vLineCount++;
             if (edgeFlags.right) vLineCount++;
             if (edgeFlags.top) hLineCount++;
@@ -4131,115 +4201,7 @@
       }
 
       // =====================================================
-      // 2. ISOMETRIC GRID (30° / 150° + Vertical)
-      // =====================================================
-      else if (state.gridType === "isometric") {
-        const COS30 = Math.sqrt(3) / 2;
-        let dx, dy;
-        if (state.sizingMode === "cell") {
-          dx = cellW * COS30;
-          dy = cellH;
-          gridW = cols * dx;
-          gridH = rows * dy;
-          totalW = Math.round(gridW + marginL + marginR);
-          totalH = Math.round(gridH + marginT + marginB);
-        } else {
-          dx = gridW / cols;
-          dy = gridH / rows;
-        }
-
-        const xMin = ox, xMax = ox + gridW;
-        const yMin = oy, yMax = oy + gridH;
-
-        // Optional alternating vertical-strip / diamond shading
-        if (state.cellFillMode !== "none") {
-          for (let c = 0; c < cols; c++) {
-            for (let r = 0; r <= rows; r++) {
-              const show =
-                state.cellFillMode === "checker" ? (r + c) % 2 === 0 :
-                state.cellFillMode === "rows" ? r % 2 === 0 :
-                c % 2 === 0;
-              if (!show) continue;
-              const x0 = ox + c * dx;
-              const x1 = ox + (c + 1) * dx;
-              const yOff = (c % 2 === 0) ? 0 : dy / 2;
-              const yTop = oy + r * dy - yOff;
-              // Draw upper triangle within bounds
-              const pts = [
-                [x0, yTop],
-                [x1, yTop + dy / 2],
-                [x0, yTop + dy]
-              ];
-              if (yTop >= yMin - 1 && yTop + dy <= yMax + 1) {
-                fillElements.push(`    <polygon points="${pts.map(([px, py]) => `${fmtNum(px)},${fmtNum(py)}`).join(" ")}" />`);
-              }
-            }
-          }
-        }
-
-        // 1) Vertical lines
-        for (let c = 0; c <= cols; c++) {
-          const x = ox + c * dx;
-          const target = majorEvery > 0 && c > 0 && c < cols && c % majorEvery === 0 ? majorSegs : primarySegs;
-          target.push([x, yMin, x, yMax]);
-        }
-
-        // 2) Down-right diagonals: y = oy + k*dy + (x - ox) * (dy / (2*dx))
-        const kMinDown = -Math.ceil(cols / 2) - 1;
-        const kMaxDown = rows + 1;
-        for (let k = kMinDown; k <= kMaxDown; k++) {
-          const xStart = xMin;
-          const yStart = yMin + k * dy;
-          const xEnd = xMax;
-          const yEnd = yStart + (cols * dy) / 2;
-          const clipped = clipLineToRect(xStart, yStart, xEnd, yEnd, xMin, yMin, xMax, yMax);
-          if (clipped) {
-            const target = majorEvery > 0 && Math.abs(k) % majorEvery === 0 ? majorSegs : primarySegs;
-            target.push(clipped);
-          }
-        }
-
-        // 3) Up-right diagonals: y = oy + k*dy - (x - ox) * (dy / (2*dx))
-        const kMinUp = -1;
-        const kMaxUp = rows + Math.ceil(cols / 2) + 1;
-        for (let k = kMinUp; k <= kMaxUp; k++) {
-          const xStart = xMin;
-          const yStart = yMin + k * dy;
-          const xEnd = xMax;
-          const yEnd = yStart - (cols * dy) / 2;
-          const clipped = clipLineToRect(xStart, yStart, xEnd, yEnd, xMin, yMin, xMax, yMax);
-          if (clipped) {
-            const target = majorEvery > 0 && Math.abs(k) % majorEvery === 0 ? majorSegs : primarySegs;
-            target.push(clipped);
-          }
-        }
-
-        // Lattice vertices for markers
-        if (state.markerMode !== "none") {
-          for (let c = 0; c <= cols; c++) {
-            const x = ox + c * dx;
-            const offset = (c % 2 === 1) ? dy / 2 : 0;
-            for (let y = oy + offset; y <= yMax + 0.1; y += dy) {
-              markerPoints.push([x, y]);
-            }
-          }
-        }
-
-        if (state.centerAxes) {
-          axisSegs.push([ox + gridW / 2, yMin, ox + gridW / 2, yMax]);
-          axisSegs.push([xMin, oy + gridH / 2, xMax, oy + gridH / 2]);
-        }
-
-        if (state.labelMode !== "none") {
-          const colXs = Array.from({ length: cols }, (_, c) => ox + (c + 0.5) * dx);
-          const rowYs = Array.from({ length: rows }, (_, r) => oy + (r + 0.5) * dy);
-          emitOuterEdgeLabels(colXs, rowYs);
-        }
-        elementMeta = `${cols} × ${rows} iso`;
-      }
-
-      // =====================================================
-      // 3. HEXAGONAL GRID (Pointy-Top & Flat-Top)
+      // 2. HEXAGONAL GRID (Pointy-Top & Flat-Top)
       // =====================================================
       else if (state.gridType === "hex") {
         const SQRT3 = Math.sqrt(3);
@@ -4344,16 +4306,18 @@
           }
         }
 
-        if (hexGap > 0 || !compact) {
-          const opAttr = lineOpacity < 1 ? ` stroke-opacity="${fmtNum(lineOpacity)}"` : "";
-          const polyMarkup = hexPolys
-            .map((pts) => `    <polygon points="${pts.map(([px, py]) => `${fmtNum(px)},${fmtNum(py)}`).join(" ")}" />`)
-            .join("\n");
-          layers.push(
-            `  <g id="hex-cells" fill="none" stroke="${state.lineColor}" stroke-width="${fmtNum(sw)}" stroke-linejoin="round"${opAttr}${dashAttr}>\n${polyMarkup}\n  </g>`
-          );
-        } else {
-          for (const seg of edgeMap.values()) primarySegs.push(seg);
+        if (sw > 0) {
+          if (hexGap > 0 || !compact) {
+            const opAttr = lineOpacity < 1 ? ` stroke-opacity="${fmtNum(lineOpacity)}"` : "";
+            const polyMarkup = hexPolys
+              .map((pts) => `    <polygon points="${pts.map(([px, py]) => `${fmtNum(px)},${fmtNum(py)}`).join(" ")}" />`)
+              .join("\n");
+            layers.push(
+              `  <g id="hex-cells" fill="none" stroke="${state.lineColor}" stroke-width="${fmtNum(sw)}" stroke-linejoin="round"${opAttr}${dashAttr}>\n${polyMarkup}\n  </g>`
+            );
+          } else {
+            for (const seg of edgeMap.values()) primarySegs.push(seg);
+          }
         }
 
         if (state.markerMode !== "none") {
@@ -4502,8 +4466,8 @@
           }
         }
 
-        const dotR = Math.max(0.75, sw * 0.9);
-        const majorDotR = Math.max(dotR * 1.4, state.majorWidth * 0.75);
+        const dotR = sw > 0 ? Math.max(0.75, sw * 0.9) : 0;
+        const majorDotR = majorEvery > 0 && state.majorWidth > 0 ? Math.max(dotR * 1.4, state.majorWidth * 0.75) : 0;
         const primaryDots = [];
         const majorDots = [];
 
@@ -4514,6 +4478,7 @@
             const isMajor = majorEvery > 0 && c % majorEvery === 0 && r % majorEvery === 0;
             if (isMajor) majorDots.push([x, y]);
             else primaryDots.push([x, y]);
+            if (state.markerMode !== "none") markerPoints.push([x, y]);
           }
         }
 
@@ -4534,8 +4499,8 @@
           }
         };
 
-        emitDots("dot-matrix", primaryDots, dotR, state.lineColor, lineOpacity);
-        emitDots("major-dots", majorDots, majorDotR, state.majorColor, 1);
+        if (dotR > 0) emitDots("dot-matrix", primaryDots, dotR, state.lineColor, lineOpacity);
+        if (majorDotR > 0) emitDots("major-dots", majorDots, majorDotR, state.majorColor, 1);
 
         if (state.centerAxes) {
           axisSegs.push([ox + gridW / 2, oy, ox + gridW / 2, oy + gridH]);
@@ -4625,7 +4590,7 @@
         }
 
         const emitCircles = (id, radii, color, width, opacity, dash) => {
-          if (!radii.length) return;
+          if (!radii.length || width <= 0) return;
           const opAttr = opacity < 1 ? ` stroke-opacity="${fmtNum(opacity)}"` : "";
           const cMarkup = radii
             .map((rad) => `    <circle cx="${fmtNum(cx)}" cy="${fmtNum(cy)}" r="${fmtNum(rad)}" />`)
@@ -4710,7 +4675,9 @@
       }
 
       // 3. Minor sub-grid
-      const minorLayer = renderLineSegmentsGroup("minor-grid", minorSegs, state.lineColor, Math.max(0.25, sw * 0.65), minorOpacity, "", compact, interiorClipAttr);
+      const minorLayer = sw > 0
+        ? renderLineSegmentsGroup("minor-grid", minorSegs, state.lineColor, Math.max(0.25, sw * 0.65), minorOpacity, "", compact, interiorClipAttr)
+        : "";
       if (minorLayer) orderedGroups.push(minorLayer);
 
       // 4. Primary grid lines / custom shape layers
@@ -4849,7 +4816,6 @@
       const typeNames = {
         square: "Square / Rect",
         lines: "Intersecting Lines",
-        isometric: "Isometric",
         hex: "Hexagonal",
         triangle: "Triangular",
         dots: "Dot Matrix",
@@ -4907,6 +4873,7 @@
       const isDots = state.gridType === "dots";
       const isLines = state.gridType === "lines";
       primaryStyleHeading.textContent = isDots ? "Dot Style" : state.gridType === "square" ? "Cell Outlines" : "Grid Lines";
+      lineColorLabelText.textContent = isDots ? "Dot Color" : state.gridType === "square" ? "Outline Color" : "Line Color";
       strokeWidthLabelText.textContent = isDots ? "Dot Size" : "Line Thickness";
       lineStyleControl.style.display = isDots ? "none" : "flex";
 
@@ -4920,16 +4887,21 @@
         }
       }
       const isDottedLine = !isDots && state.lineStyle === "dotted";
+      const isZeroStroke = !isDottedLine && Number(state.strokeWidth) <= 0;
+      const isZeroDotRadius = isDottedLine && Number(state.dotRadius) <= 0;
       strokeWidthControl.style.display = isDottedLine ? "none" : "flex";
-      strokeWidthVal.textContent = isDottedLine ? `r = ${state.dotRadius} px` : `${state.strokeWidth} px`;
+      strokeWidthVal.textContent = isDottedLine
+        ? (isZeroDotRadius ? "⚠️ r = 0 px" : `r = ${state.dotRadius} px`)
+        : (isZeroStroke ? "⚠️ 0 px" : `${state.strokeWidth} px`);
+      strokeWidthVal2.textContent = isZeroStroke ? "⚠️ 0 px" : `${state.strokeWidth} px`;
       dashControlsGroup.style.display = !isDots && (state.lineStyle === "dashed" || state.lineStyle === "dotted") ? "grid" : "none";
       if (isDottedLine) {
         dashLenLabel.textContent = "Dot Radius";
-        dashLenInput.min = "0.5";
+        dashLenInput.min = "0";
         dashLenInput.max = "12";
         dashLenInput.step = "0.25";
         dashLenInput.value = String(state.dotRadius);
-        dashLenVal.textContent = `${state.dotRadius} px`;
+        dashLenVal.textContent = isZeroDotRadius ? "⚠️ 0 px" : `${state.dotRadius} px`;
       } else {
         dashLenLabel.textContent = "Dash";
         dashLenInput.min = "1";
@@ -4937,6 +4909,39 @@
         dashLenInput.step = "0.5";
         dashLenInput.value = String(state.dashLen);
         dashLenVal.textContent = `${state.dashLen} px`;
+      }
+
+      const strokeZeroTip = isDots
+        ? "Hidden: dots can't be seen because Dot Size is 0."
+        : state.gridType === "square"
+        ? "Hidden: cell outlines can't be seen because Line Thickness is 0."
+        : "Hidden: grid lines can't be seen because Line Thickness is 0.";
+      const dotRadiusZeroTip = "Hidden: dotted grid lines can't be seen because Dot Radius is 0.";
+
+      strokeWidthControl.classList.toggle("is-zero-warning", isZeroStroke);
+      if (isZeroStroke) {
+        strokeWidthControl.setAttribute("data-warning-tip", strokeZeroTip);
+        strokeWidthControl.title = strokeZeroTip;
+      } else {
+        strokeWidthControl.removeAttribute("data-warning-tip");
+        strokeWidthControl.removeAttribute("title");
+      }
+
+      dashLenControl.classList.toggle("is-zero-warning", isZeroDotRadius);
+      if (isZeroDotRadius) {
+        dashLenControl.setAttribute("data-warning-tip", dotRadiusZeroTip);
+        dashLenControl.title = dotRadiusZeroTip;
+      } else {
+        dashLenControl.removeAttribute("data-warning-tip");
+        dashLenControl.removeAttribute("title");
+      }
+
+      const activeZeroTip = isZeroStroke ? strokeZeroTip : isZeroDotRadius ? dotRadiusZeroTip : "";
+      strokeWidthVal.classList.toggle("is-zero-warning-val", Boolean(activeZeroTip));
+      if (activeZeroTip) {
+        strokeWidthVal.title = activeZeroTip;
+      } else {
+        strokeWidthVal.removeAttribute("title");
       }
 
       // Subdivisions only apply to Intersecting Lines grid
@@ -5230,7 +5235,6 @@
       const typeNames = {
         square: "Square",
         lines: "Lines",
-        isometric: "Isometric",
         hex: "Hex",
         triangle: "Triangle",
         dots: "Dots",
@@ -6244,6 +6248,8 @@
       state.bgRadius = 0;
       state.lineColor = "#bfdbfe";
       state.lineOpacity = 60;
+      if (Number(state.strokeWidth) <= 0) state.strokeWidth = 1.5;
+      if (Number(state.dotRadius) <= 0) state.dotRadius = 1.5;
       state.majorEvery = Math.max(2, state.majorEvery || 4);
       state.majorColor = "#ffffff";
       state.majorColorIsDefault = false;
