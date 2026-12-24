@@ -1731,11 +1731,18 @@
 
       <div id="bgControlsGroup" style="display: none; flex-direction: column; gap: 12px; padding: 12px; background: rgba(var(--accent-rgb), 0.07); border: 1px solid var(--border); border-radius: 8px;">
         <div class="control-group">
-          <div class="control-label"><span>Background Color</span></div>
-          <div class="color-row">
+          <div class="control-label">
+            <span>Background Color</span>
+            <span class="val" id="bgColorNote"></span>
+          </div>
+          <div class="color-row" id="bgColorRow">
             <input type="color" id="bgColorInput" value="#703eb6" />
             <input type="text" id="bgColorText" value="#703eb6" />
           </div>
+          <label style="display:flex;align-items:center;gap:7px;font-size:12px;color:var(--muted);cursor:pointer;user-select:none;margin-top:2px;">
+            <input type="checkbox" id="bgTransparentFillInput" style="width:15px;height:15px;accent-color:var(--accent);cursor:pointer;" />
+            <span>Transparent fill (stroke only)</span>
+          </label>
         </div>
 
         <div class="control-group" id="cornerRadiusGroup" style="display: none;">
@@ -1892,6 +1899,24 @@
           </span>
         </label>
       </div>
+
+      <!-- Sticker Mode (dedicated solid white die-cut backing below everything) -->
+      <div class="control-group" style="padding: 12px; background: rgba(var(--accent-rgb), 0.07); border: 1px solid var(--border); border-radius: 8px;">
+        <label style="display:flex;align-items:flex-start;gap:8px;cursor:pointer;user-select:none;">
+          <input type="checkbox" id="stickerModeInput" style="width:16px;height:16px;margin-top:2px;accent-color:var(--accent);cursor:pointer;flex-shrink:0;" />
+          <span style="display:flex;flex-direction:column;gap:2px;">
+            <span style="font-size:12.5px;font-weight:600;color:var(--text);">Sticker Mode</span>
+            <span style="font-size:11px;color:var(--muted);line-height:1.35;">Adds a solid white die-cut backing border behind both text and background while keeping their own strokes independent.</span>
+          </span>
+        </label>
+        <div id="stickerControlsGroup" class="control-group" style="display: none; margin-top: 6px;">
+          <div class="control-label">
+            <span>Sticker Thickness</span>
+            <span class="val" id="stickerWidthVal">24 px</span>
+          </div>
+          <input type="range" id="stickerWidthInput" min="2" max="80" step="1" value="24" />
+        </div>
+      </div>
     </aside>
 
     <section class="workspace">
@@ -1958,14 +1983,6 @@
           <input type="text" id="themeColorText" value="#884bde" aria-label="Theme Color hex value" />
         </div>
       </div>
-
-      <label class="secret-toggle-card" for="stickerModeInput">
-        <input type="checkbox" id="stickerModeInput" />
-        <span class="secret-toggle-copy">
-          <span class="secret-toggle-title">Sticker Mode</span>
-          <span class="secret-toggle-desc">Sets both strokes to max (80 px), makes them white, enables Both Strokes Behind Background, and disables Knockout Text &amp; Transparent Fill. Also enforced during Full Randomize.</span>
-        </span>
-      </label>
 
       <div class="secret-danger-section">
         <div class="secret-actions-row">
@@ -2078,9 +2095,11 @@
       bgMode: "none", // 'none', 'rect', 'square', 'oval', 'circle', 'hexagon', 'diamond', 'star', 'triangle', 'cat-eye', or 'heart'
       bgColor: "#703eb6",
       bgColorIsDefault: true,
+      bgTransparentFill: false,
       themeColor: DEFAULT_THEME_COLOR,
       secretSettingsOpen: false,
       stickerMode: false,
+      stickerWidth: 24,
       bgStrokeColor: "#ffffff",
       bgStrokeWidth: 0,
       bgStrokeBelow: false,
@@ -2199,8 +2218,11 @@
     const bgModeSegmented = document.getElementById("bgModeSegmented");
     const bgBadgeVal = document.getElementById("bgBadgeVal");
     const bgControlsGroup = document.getElementById("bgControlsGroup");
+    const bgColorRow = document.getElementById("bgColorRow");
+    const bgColorNote = document.getElementById("bgColorNote");
     const bgColorInput = document.getElementById("bgColorInput");
     const bgColorText = document.getElementById("bgColorText");
+    const bgTransparentFillInput = document.getElementById("bgTransparentFillInput");
     const bgStrokeColorInput = document.getElementById("bgStrokeColorInput");
     const bgStrokeColorText = document.getElementById("bgStrokeColorText");
     const bgStrokeWidthInput = document.getElementById("bgStrokeWidthInput");
@@ -2263,6 +2285,9 @@
     const closeSecretSettingsBtn = document.getElementById("closeSecretSettingsBtn");
     const resetThemeColorBtn = document.getElementById("resetThemeColorBtn");
     const stickerModeInput = document.getElementById("stickerModeInput");
+    const stickerControlsGroup = document.getElementById("stickerControlsGroup");
+    const stickerWidthInput = document.getElementById("stickerWidthInput");
+    const stickerWidthVal = document.getElementById("stickerWidthVal");
     const fullRandomizeBtn = document.getElementById("fullRandomizeBtn");
     const resetAllBtn = document.getElementById("resetAllBtn");
     const themeColorInput = document.getElementById("themeColorInput");
@@ -2641,7 +2666,7 @@
       "Add a Background Stroke (up to 80 px) to give any shape a bold frame—the SVG viewBox expands automatically so borders never clip.",
       "Click 'Render BG Stroke Below Fill' so your background shape keeps its full inner area while the border grows strictly outward.",
       "Click 'Render Both Strokes Behind Background' to merge both the text halo and shape border behind the filled background.",
-      "For instant die-cut sticker mockups: add a white Text Stroke and white BG Stroke, then enable 'Render Both Strokes Behind Background'.",
+      "Enable 'Sticker Mode' at the bottom of the inspector to add a solid white die-cut backing border beneath both your text and background while keeping their own strokes independent.",
       "Check 'Knockout Text (Boolean Subtract)' to punch true transparent letter holes right through any background shape.",
       "Preview 'Knockout Text' on both Dark Grid and Light Grid to make sure your transparent cutouts read clearly on any backdrop.",
       "Enable a Text Stroke while 'Knockout Text' is active to trace crisp colored outlines around your transparent punched-out letters.",
@@ -4868,6 +4893,7 @@
       renderFillOnlyText,
       renderKnockoutMaskText,
       renderStrokeOnlyText,
+      renderStickerText,
       canvasTextSpec = null,
       modeUsed
     }) {
@@ -5329,22 +5355,39 @@
         }
       }
 
-      // Expand viewBox to enclose any rotated background shape + half of bgStrokeWidth (+1px anti-aliasing margin)
-      let artBoxMinX = shapeX;
-      let artBoxMinY = shapeY;
-      let artBoxMaxX = shapeX + shapeW;
-      let artBoxMaxY = shapeY + shapeH;
+      const hasSticker = state.stickerMode && state.stickerWidth > 0;
+      const stickerTextStrokeWidth = +(state.strokeWidth + state.stickerWidth * 2).toFixed(2);
+      const stickerBgStrokeWidth = +(state.bgStrokeWidth + state.stickerWidth * 2).toFixed(2);
+
+      // Expand viewBox to enclose any rotated background shape, strokes, and sticker backing (+anti-aliasing margin)
+      const bgOuterPad = hasBg
+        ? hasSticker
+          ? Math.ceil(stickerBgStrokeWidth / 2) + 2
+          : hasBgStroke
+          ? Math.ceil(state.bgStrokeWidth / 2) + 1
+          : 0
+        : 0;
+      let artBoxMinX = shapeX - bgOuterPad;
+      let artBoxMinY = shapeY - bgOuterPad;
+      let artBoxMaxX = shapeX + shapeW + bgOuterPad;
+      let artBoxMaxY = shapeY + shapeH + bgOuterPad;
       if (bgBounds) {
-        artBoxMinX = Math.min(artBoxMinX, bgBounds.minX);
-        artBoxMinY = Math.min(artBoxMinY, bgBounds.minY);
-        artBoxMaxX = Math.max(artBoxMaxX, bgBounds.maxX);
-        artBoxMaxY = Math.max(artBoxMaxY, bgBounds.maxY);
+        artBoxMinX = Math.min(artBoxMinX, bgBounds.minX - bgOuterPad);
+        artBoxMinY = Math.min(artBoxMinY, bgBounds.minY - bgOuterPad);
+        artBoxMaxX = Math.max(artBoxMaxX, bgBounds.maxX + bgOuterPad);
+        artBoxMaxY = Math.max(artBoxMaxY, bgBounds.maxY + bgOuterPad);
       }
-      const bgStrokePad = hasBgStroke ? Math.ceil(state.bgStrokeWidth / 2) + 1 : 0;
-      const viewBoxX = +(artBoxMinX - bgStrokePad).toFixed(2);
-      const viewBoxY = +(artBoxMinY - bgStrokePad).toFixed(2);
-      const totalWidth = Math.ceil(artBoxMaxX - artBoxMinX) + bgStrokePad * 2;
-      const totalHeight = Math.ceil(artBoxMaxY - artBoxMinY) + bgStrokePad * 2;
+      if (hasSticker) {
+        const textStickerPad = Math.ceil(stickerTextStrokeWidth / 2) + 2;
+        artBoxMinX = Math.min(artBoxMinX, textBounds.minX - textStickerPad);
+        artBoxMinY = Math.min(artBoxMinY, textBounds.minY - textStickerPad);
+        artBoxMaxX = Math.max(artBoxMaxX, textBounds.maxX + textStickerPad);
+        artBoxMaxY = Math.max(artBoxMaxY, textBounds.maxY + textStickerPad);
+      }
+      const viewBoxX = +artBoxMinX.toFixed(2);
+      const viewBoxY = +artBoxMinY.toFixed(2);
+      const totalWidth = Math.ceil(artBoxMaxX - artBoxMinX);
+      const totalHeight = Math.ceil(artBoxMaxY - artBoxMinY);
 
       const exportDefsParts = [];
       const previewDefsParts = [];
@@ -5353,7 +5396,8 @@
         exportDefsParts.push(`    <style>${adobeImportRule}</style>`);
       }
 
-      if (isKnockout) {
+      const hasBgFill = hasBg && !state.bgTransparentFill;
+      if (isKnockout && hasBgFill) {
         const maskMarkup = `    <mask id="knockout-mask" maskUnits="userSpaceOnUse" x="${viewBoxX}" y="${viewBoxY}" width="${totalWidth}" height="${totalHeight}">
       <rect x="${viewBoxX}" y="${viewBoxY}" width="${totalWidth}" height="${totalHeight}" fill="#ffffff" />
 ${renderKnockoutMaskText()}
@@ -5365,8 +5409,9 @@ ${renderKnockoutMaskText()}
       const exportDefs = exportDefsParts.length > 0 ? `\n  <defs>\n${exportDefsParts.join("\n")}\n  </defs>` : "";
       const previewDefs = previewDefsParts.length > 0 ? `\n  <defs>\n${previewDefsParts.join("\n")}\n  </defs>` : "";
 
-      const maskAttr = isKnockout ? ` mask="url(#knockout-mask)"` : "";
+      const maskAttr = isKnockout && hasBgFill ? ` mask="url(#knockout-mask)"` : "";
       const safeBgColor = escapeXml(state.bgColor);
+      const bgStickerAttrs = `fill="#ffffff" stroke="#ffffff" stroke-width="${stickerBgStrokeWidth}" stroke-linejoin="round"`;
       const bgStrokeOnlyAttrs = `fill="none" stroke="${escapeXml(state.bgStrokeColor)}" stroke-width="${state.bgStrokeWidth}" stroke-linejoin="round"`;
       const bgFillOnlyAttrs = `fill="${safeBgColor}"${maskAttr}`;
       const bgCombinedAttrs = `fill="${safeBgColor}" stroke="${escapeXml(state.bgStrokeColor)}" stroke-width="${state.bgStrokeWidth}" stroke-linejoin="round"${maskAttr}`;
@@ -5381,16 +5426,24 @@ ${renderKnockoutMaskText()}
         previewLayers.push(tagPreviewRole(markup, role));
       };
 
+      // Dedicated solid white die-cut sticker backing sits underneath everything
+      if (hasSticker) {
+        if (hasBg) pushLayer(renderBgElement(bgStickerAttrs), "sticker-bg");
+        if (renderStickerText) pushLayer(renderStickerText(stickerTextStrokeWidth), "sticker-text");
+      }
+
       if (hasBg && state.bothStrokesBehindBg) {
         if (hasBgStroke) pushLayer(renderBgElement(bgStrokeOnlyAttrs), "bg-stroke");
         if (hasTextStroke) pushLayer(renderStrokeOnlyText(), "text-stroke");
-        pushLayer(renderBgElement(bgFillOnlyAttrs), "bg-fill");
+        if (hasBgFill) pushLayer(renderBgElement(bgFillOnlyAttrs), "bg-fill");
         if (!isKnockout && !state.transparentFill) {
           pushLayer(renderFillOnlyText(), "text-fill");
         }
       } else {
         if (hasBg) {
-          if (hasBgStroke && state.bgStrokeBelow) {
+          if (!hasBgFill) {
+            if (hasBgStroke) pushLayer(renderBgElement(bgStrokeOnlyAttrs), "bg-stroke");
+          } else if (hasBgStroke && state.bgStrokeBelow) {
             pushLayer(renderBgElement(bgStrokeOnlyAttrs), "bg-stroke");
             pushLayer(renderBgElement(bgFillOnlyAttrs), "bg-fill");
           } else if (hasBgStroke && isKnockout) {
@@ -5628,6 +5681,8 @@ ${renderKnockoutMaskText()}
           `      <path fill="#000000" d="${pathData}" />`,
         renderStrokeOnlyText: () =>
           `  <path fill="none"${strokeAttrs} d="${pathData}" />`,
+        renderStickerText: (sw) =>
+          `  <path fill="#ffffff" stroke="#ffffff" stroke-width="${sw}" stroke-linejoin="round" stroke-linecap="round" d="${pathData}" />`,
         modeUsed: "path"
       });
       composed.missingChars = Array.from(missingSet);
@@ -5777,6 +5832,8 @@ ${renderKnockoutMaskText()}
             `      <g font-family="${escapeXml(cssFamily)}" font-size="${fontSize}"${styleAttrs} text-anchor="middle" fill="#000000">\n${buildCharNodes("        ")}\n      </g>`,
           renderStrokeOnlyText: () =>
             `  <g font-family="${escapeXml(cssFamily)}" font-size="${fontSize}"${styleAttrs} text-anchor="middle" fill="none"${strokeAttrs}>\n${buildCharNodes("    ")}\n  </g>`,
+          renderStickerText: (sw) =>
+            `  <g font-family="${escapeXml(cssFamily)}" font-size="${fontSize}"${styleAttrs} text-anchor="middle" fill="#ffffff" stroke="#ffffff" stroke-width="${sw}" stroke-linejoin="round" stroke-linecap="round">\n${buildCharNodes("    ")}\n  </g>`,
           canvasTextSpec: {
             kind: "warped",
             cssFamily,
@@ -5860,6 +5917,8 @@ ${renderKnockoutMaskText()}
           `      <text font-family="${escapeXml(cssFamily)}" font-size="${fontSize}"${styleAttrs}${spacingAttr} text-anchor="${textAnchor}" fill="#000000">\n${buildTspans("        ")}\n      </text>`,
         renderStrokeOnlyText: () =>
           `  <text font-family="${escapeXml(cssFamily)}" font-size="${fontSize}"${styleAttrs}${spacingAttr} text-anchor="${textAnchor}" fill="none"${strokeAttrs}>\n${buildTspans("    ")}\n  </text>`,
+        renderStickerText: (sw) =>
+          `  <text font-family="${escapeXml(cssFamily)}" font-size="${fontSize}"${styleAttrs}${spacingAttr} text-anchor="${textAnchor}" fill="#ffffff" stroke="#ffffff" stroke-width="${sw}" stroke-linejoin="round" stroke-linecap="round">\n${buildTspans("    ")}\n  </text>`,
         canvasTextSpec: {
           kind: "straight",
           cssFamily,
@@ -5916,7 +5975,11 @@ ${renderKnockoutMaskText()}
       };
       const baseLabel = shapeLabels[state.bgMode] || "None";
       const roundedSuffix = hasCorners && state.bgCornerRadius > 0 ? ` • r${state.bgCornerRadius}px` : "";
-      bgBadgeVal.textContent = `${baseLabel}${roundedSuffix}${isKnockout ? " • Knockout" : ""}`;
+      const bgOutlineSuffix = hasBg && state.bgTransparentFill ? " • Outline" : "";
+      bgBadgeVal.textContent = `${baseLabel}${roundedSuffix}${bgOutlineSuffix}${isKnockout ? " • Knockout" : ""}`;
+
+      bgColorRow.classList.toggle("dimmed", state.bgTransparentFill);
+      bgColorNote.textContent = state.bgTransparentFill ? "Transparent" : "";
 
       const fillIsTransparent = isKnockout || state.transparentFill;
       fillColorRow.classList.toggle("dimmed", fillIsTransparent);
@@ -5962,6 +6025,9 @@ ${renderKnockoutMaskText()}
       bgFillLinkBtn.classList.toggle("active", state.bgFillLinked);
       bgFillLinkBtn.setAttribute("aria-pressed", String(state.bgFillLinked));
       bgFillLinkBtn.textContent = state.bgFillLinked ? "🔗 Linked" : "🔓 Unlinked";
+
+      stickerControlsGroup.style.display = state.stickerMode ? "flex" : "none";
+      stickerWidthVal.textContent = `${state.stickerWidth} px`;
     }
 
     function getPathUnavailableReason(entry, variant) {
@@ -6716,13 +6782,23 @@ ${renderKnockoutMaskText()}
       state.bgColor = bgColorInput.value;
       state.bgColorIsDefault = false;
       bgColorText.value = bgColorInput.value;
-      scheduleColorOnlyUpdate();
+      if (state.bgTransparentFill) {
+        state.bgTransparentFill = false;
+        bgTransparentFillInput.checked = false;
+        updateSvg();
+      } else {
+        scheduleColorOnlyUpdate();
+      }
     });
 
     bgColorInput.addEventListener("change", () => {
       state.bgColor = bgColorInput.value;
       state.bgColorIsDefault = false;
       bgColorText.value = bgColorInput.value;
+      if (state.bgTransparentFill) {
+        state.bgTransparentFill = false;
+        bgTransparentFillInput.checked = false;
+      }
       _colorDirty = true;
       flushPendingColorCommit();
     });
@@ -6732,13 +6808,29 @@ ${renderKnockoutMaskText()}
         state.bgColor = bgColorText.value.trim();
         state.bgColorIsDefault = false;
         bgColorInput.value = state.bgColor;
-        scheduleColorOnlyUpdate();
+        if (state.bgTransparentFill) {
+          state.bgTransparentFill = false;
+          bgTransparentFillInput.checked = false;
+          updateSvg();
+        } else {
+          scheduleColorOnlyUpdate();
+        }
       }
     });
 
     bgColorText.addEventListener("blur", () => {
       bgColorText.value = state.bgColor;
       flushPendingColorCommit();
+    });
+
+    bgTransparentFillInput.addEventListener("change", () => {
+      state.bgTransparentFill = bgTransparentFillInput.checked;
+      if (state.bgTransparentFill && state.bgStrokeWidth <= 0) {
+        state.bgStrokeWidth = 10;
+        bgStrokeWidthInput.value = "10";
+        bgStrokeWidthVal.textContent = "10 px";
+      }
+      updateSvg();
     });
 
     cornerRadiusInput.addEventListener("input", () => {
@@ -6926,11 +7018,15 @@ ${renderKnockoutMaskText()}
         if (state.bgCornerRadius > 0 && state.bgMode !== "oval" && state.bgMode !== "circle") {
           bgPart += `-r${state.bgCornerRadius}`;
         }
+        if (state.bgTransparentFill) bgPart += "-outline";
         if (state.knockoutText) bgPart += "-knockout";
         parts.push(bgPart);
       }
 
       // Notable fill / stroke styling
+      if (state.stickerMode && state.stickerWidth > 0) {
+        parts.push("sticker");
+      }
       if (state.bgMode !== "none" && state.bothStrokesBehindBg && (state.strokeWidth > 0 || state.bgStrokeWidth > 0)) {
         parts.push("strokes-behind");
       } else if (state.transparentFill && !(state.bgMode !== "none" && state.knockoutText)) {
@@ -7068,7 +7164,7 @@ ${renderKnockoutMaskText()}
         };
 
         const drawBgFill = () => {
-          if (!hasBg) return;
+          if (!hasBg || state.bgTransparentFill) return;
           if (isKnockout) {
             // Isolate destination-out on an offscreen canvas so strokes behind the background remain intact!
             const off = document.createElement("canvas");
@@ -7106,6 +7202,25 @@ ${renderKnockoutMaskText()}
           ctx.fillStyle = state.fillColor;
           drawCanvasTextSpec(ctx, result.canvasTextSpec, "fill");
         };
+
+        // Solid white die-cut sticker backing drawn below everything
+        if (state.stickerMode && state.stickerWidth > 0) {
+          const stickerBgW = state.bgStrokeWidth + state.stickerWidth * 2;
+          const stickerTextW = state.strokeWidth + state.stickerWidth * 2;
+          if (hasBg && traceBgShapePath(ctx, shape)) {
+            ctx.fillStyle = "#ffffff";
+            ctx.fill();
+            ctx.strokeStyle = "#ffffff";
+            ctx.lineWidth = stickerBgW;
+            ctx.lineJoin = "round";
+            ctx.stroke();
+          }
+          ctx.strokeStyle = "#ffffff";
+          ctx.lineWidth = stickerTextW;
+          drawCanvasTextSpec(ctx, result.canvasTextSpec, "stroke");
+          ctx.fillStyle = "#ffffff";
+          drawCanvasTextSpec(ctx, result.canvasTextSpec, "fill");
+        }
 
         if (hasBg && state.bothStrokesBehindBg) {
           drawBgStroke();
@@ -7439,46 +7554,15 @@ ${renderKnockoutMaskText()}
       showToast("Theme Color reset to native purple (#884bde).");
     });
 
-    function applyStickerModeRules({ render = true } = {}) {
-      const maxTextStroke = Number(strokeWidthInput.max) || 80;
-      const maxBgStroke = Number(bgStrokeWidthInput.max) || 80;
-
-      state.transparentFill = false;
-      state.strokeColor = "#ffffff";
-      state.strokeColorIsDefault = false;
-      state.strokeWidth = maxTextStroke;
-      state.textStrokeBelow = true;
-
-      state.bgStrokeColor = "#ffffff";
-      state.bgStrokeWidth = maxBgStroke;
-      state.bothStrokesBehindBg = true;
-      state.knockoutText = false;
-
-      transparentFillInput.checked = false;
-      strokeColorInput.value = "#ffffff";
-      strokeColorText.value = "#ffffff";
-      strokeWidthInput.value = String(maxTextStroke);
-      strokeWidthVal.textContent = `${maxTextStroke} px`;
-
-      bgStrokeColorInput.value = "#ffffff";
-      bgStrokeColorText.value = "#ffffff";
-      bgStrokeWidthInput.value = String(maxBgStroke);
-      bgStrokeWidthVal.textContent = `${maxBgStroke} px`;
-      knockoutInput.checked = false;
-
-      if (render) {
-        updateSvg();
-      }
-    }
-
     stickerModeInput.addEventListener("change", () => {
       state.stickerMode = stickerModeInput.checked;
-      if (state.stickerMode) {
-        applyStickerModeRules({ render: true });
-        showToast("Sticker Mode ON — max white strokes behind background.");
-      } else {
-        showToast("Sticker Mode OFF.");
-      }
+      updateSvg();
+    });
+
+    stickerWidthInput.addEventListener("input", () => {
+      state.stickerWidth = Number(stickerWidthInput.value);
+      stickerWidthVal.textContent = `${state.stickerWidth} px`;
+      updateSvg();
     });
 
     async function fullRandomizeAllSettings() {
@@ -7582,8 +7666,9 @@ ${renderKnockoutMaskText()}
       state.bgFillLinked = randBool();
       state.bgFillX = randInt(10, 100);
       state.bgFillY = state.bgFillLinked ? state.bgFillX : randInt(10, 100);
+      state.bgTransparentFill = state.bgMode !== "none" && randBool();
       state.bgStrokeColor = randHex();
-      state.bgStrokeWidth = randStep(0, 80, 0.5);
+      state.bgStrokeWidth = state.bgTransparentFill ? randStep(2, 80, 0.5) : randStep(0, 80, 0.5);
       state.bgStrokeBelow = randBool();
       state.bothStrokesBehindBg = randBool();
       state.knockoutText = randBool();
@@ -7593,6 +7678,7 @@ ${renderKnockoutMaskText()}
       });
       bgColorInput.value = state.bgColor;
       bgColorText.value = state.bgColor;
+      bgTransparentFillInput.checked = state.bgTransparentFill;
       cornerRadiusInput.value = String(state.bgCornerRadius);
       cornerRadiusVal.textContent = `${state.bgCornerRadius} px`;
       if (state.squareSize > Number(squareSizeInput.max)) {
@@ -7629,10 +7715,6 @@ ${renderKnockoutMaskText()}
       bgStrokeWidthVal.textContent = `${state.bgStrokeWidth} px`;
       knockoutInput.checked = state.knockoutText;
 
-      if (state.stickerMode) {
-        applyStickerModeRules({ render: false });
-      }
-
       // 6. Randomize Logo Font & Tip
       randomizeBrandLogoFont(false);
       showRandomTip();
@@ -7662,7 +7744,11 @@ ${renderKnockoutMaskText()}
     async function resetAllSettings() {
       // 1. Reset Theme Color, Sticker Mode, and restore default color flags
       state.stickerMode = false;
+      state.stickerWidth = 24;
       stickerModeInput.checked = false;
+      stickerControlsGroup.style.display = "none";
+      stickerWidthInput.value = "24";
+      stickerWidthVal.textContent = "24 px";
       state.strokeColorIsDefault = true;
       state.bgColorIsDefault = true;
       themeColorText.value = DEFAULT_THEME_COLOR;
@@ -7757,6 +7843,7 @@ ${renderKnockoutMaskText()}
       state.bgFillX = 100;
       state.bgFillY = 100;
       state.bgFillLinked = true;
+      state.bgTransparentFill = false;
       state.bgStrokeColor = "#ffffff";
       state.bgStrokeWidth = 0;
       state.bgStrokeBelow = false;
@@ -7768,6 +7855,7 @@ ${renderKnockoutMaskText()}
       });
       bgColorInput.value = "#703eb6";
       bgColorText.value = "#703eb6";
+      bgTransparentFillInput.checked = false;
       cornerRadiusInput.value = "0";
       cornerRadiusVal.textContent = "0 px";
       squareSizeInput.max = "1600";

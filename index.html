@@ -180,13 +180,13 @@
     </a>
 
     <a class="app-link app-card" href="./card/" aria-label="Open Card Vector" title="Card Vector">
-      <svg xmlns="http://www.w3.org/2000/svg" width="624" height="252" viewBox="-24 -36 624 252" aria-hidden="true">
+      <svg id="cardLogoSvg" xmlns="http://www.w3.org/2000/svg" width="624" height="252" viewBox="-24 -36 624 252" aria-hidden="true">
         <defs>
           <linearGradient id="cardLogoFadeGrad" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0%" stop-color="#ffffff" />
-            <stop offset="70%" stop-color="#ffffff" />
-            <stop offset="81%" stop-color="#555555" />
-            <stop offset="86%" stop-color="#000000" />
+            <stop offset="75%" stop-color="#ffffff" />
+            <stop offset="85%" stop-color="#555555" />
+            <stop offset="90%" stop-color="#000000" />
             <stop offset="100%" stop-color="#000000" />
           </linearGradient>
           <mask id="cardLogoFadeMask" maskUnits="userSpaceOnUse" x="-24" y="-36" width="624" height="252">
@@ -194,7 +194,7 @@
           </mask>
         </defs>
         <g mask="url(#cardLogoFadeMask)">
-          <g transform="translate(152 36) rotate(-10)">
+          <g data-card-slot="left" transform="translate(152 32) rotate(-10)">
             <rect x="-148" y="0" width="296" height="240" rx="26" fill="#141824" stroke="#ff7ac1" stroke-width="6.5" stroke-linejoin="round" />
             <path d="M-116 16 H116 A16 16 0 0 1 132 32 V104 H-132 V32 A16 16 0 0 1 -116 16 Z" fill="#ff7ac1" fill-opacity="0.1" />
             <rect x="-132" y="16" width="264" height="208" rx="16" fill="none" stroke="#ff7ac1" stroke-width="2.5" stroke-opacity="0.45" />
@@ -204,7 +204,7 @@
               <text x="-6" y="83" fill="#ffffff">Card</text>
             </g>
           </g>
-          <g transform="translate(424 36) rotate(10)">
+          <g data-card-slot="right" transform="translate(424 32) rotate(10)">
             <rect x="-148" y="0" width="296" height="240" rx="26" fill="#171b28" stroke="#ff7ac1" stroke-width="6.5" stroke-linejoin="round" />
             <path d="M-116 16 H116 A16 16 0 0 1 132 32 V104 H-132 V32 A16 16 0 0 1 -116 16 Z" fill="#ff7ac1" fill-opacity="0.1" />
             <rect x="-132" y="16" width="264" height="208" rx="16" fill="none" stroke="#ff7ac1" stroke-width="2.5" stroke-opacity="0.45" />
@@ -389,6 +389,23 @@
               layer.appendChild(createShapeEl(picks[idx], slot));
             });
           }
+        }
+      }
+
+      // 4. Card Vector: randomly vary the two fanned cards' rotations and vertical positions
+      const cardSvg = document.getElementById("cardLogoSvg");
+      if (cardSvg) {
+        const leftCard = cardSvg.querySelector('g[data-card-slot="left"]');
+        const rightCard = cardSvg.querySelector('g[data-card-slot="right"]');
+        if (leftCard && rightCard) {
+          const randRange = (min, max) => min + Math.random() * (max - min);
+          const leftRot = randRange(-14, -4);
+          const rightRot = randRange(4, 14);
+          const leftY = randRange(18, 42);
+          const rightY = randRange(18, 42);
+
+          leftCard.setAttribute("transform", `translate(152 ${leftY.toFixed(1)}) rotate(${leftRot.toFixed(1)})`);
+          rightCard.setAttribute("transform", `translate(424 ${rightY.toFixed(1)}) rotate(${rightRot.toFixed(1)})`);
         }
       }
     })();

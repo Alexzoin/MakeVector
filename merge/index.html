@@ -202,6 +202,15 @@
       cursor: not-allowed;
     }
 
+    button.is-deactivated,
+    button.is-deactivated:hover {
+      opacity: 0.45;
+      cursor: not-allowed;
+      background: var(--panel-2);
+      border-color: var(--border);
+      color: var(--muted);
+    }
+
     main {
       flex: 1;
       display: grid;
@@ -1272,15 +1281,18 @@
         <div class="grid-2">
           <div class="dim-num-row">
             <span class="dim-unit">W</span>
-            <input type="number" id="canvasWInput" min="64" max="6000" step="1" value="1000" aria-label="Canvas width" />
+            <input type="number" id="canvasWInput" min="16" max="6000" step="1" value="1000" aria-label="Canvas width" />
             <span class="dim-unit">px</span>
           </div>
           <div class="dim-num-row">
             <span class="dim-unit">H</span>
-            <input type="number" id="canvasHInput" min="64" max="6000" step="1" value="1000" aria-label="Canvas height" />
+            <input type="number" id="canvasHInput" min="16" max="6000" step="1" value="1000" aria-label="Canvas height" />
             <span class="dim-unit">px</span>
           </div>
         </div>
+        <button type="button" id="fitCanvasBtn" class="is-deactivated" aria-disabled="true" style="width:100%;justify-content:center;" title="Upload at least one .SVG vector to fit the canvas to its bounds.">
+          Fit Canvas to Vectors
+        </button>
       </div>
 
       <!-- 5. Canvas Background -->
@@ -1398,6 +1410,7 @@
       "Press Delete or Backspace anytime to remove the currently selected vector from the canvas.",
       "Toggle '☀️ Light Grid' on the canvas stage when arranging dark vectors on a transparent background.",
       "Hold Ctrl/Cmd or Shift while clicking vectors (or drag a box on empty canvas) to multi-select, press Ctrl+A to select all, and click Combine Selected to merge pieces into one layer.",
+      "Use 'Fit Canvas to Selected' (or 'Fit Canvas to All Vectors' when nothing is selected) under Canvas Size to tightly crop the canvas while keeping every layer aligned.",
       "Click the Merge Vector logo in the top-left corner to randomly shuffle its three intersecting background shapes.",
       "Press Esc anytime to open Secret Settings with a live Theme Color picker and Reset All."
     ];
@@ -1479,6 +1492,7 @@
     const canvasPresetSelect = document.getElementById("canvasPresetSelect");
     const canvasWInput = document.getElementById("canvasWInput");
     const canvasHInput = document.getElementById("canvasHInput");
+    const fitCanvasBtn = document.getElementById("fitCanvasBtn");
     const bgModeVal = document.getElementById("bgModeVal");
     const bgModeSegmented = document.getElementById("bgModeSegmented");
     const bgColorRow = document.getElementById("bgColorRow");
@@ -1634,6 +1648,27 @@
         if (p.y > maxY) maxY = p.y;
       }
       return { minX, minY, maxX, maxY };
+    }
+
+    function getCombinedLayerAABB(layers) {
+      if (!layers || !layers.length) return null;
+      let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+      for (const l of layers) {
+        const b = getLayerCanvasAABB(l);
+        if (b.minX < minX) minX = b.minX;
+        if (b.minY < minY) minY = b.minY;
+        if (b.maxX > maxX) maxX = b.maxX;
+        if (b.maxY > maxY) maxY = b.maxY;
+      }
+      if (!Number.isFinite(minX) || !Number.isFinite(minY)) return null;
+      return {
+        minX,
+        minY,
+        maxX,
+        maxY,
+        width: Math.max(1, maxX - minX),
+        height: Math.max(1, maxY - minY)
+      };
     }
 
     function getSelectionBounds(layers = getSelectedLayers()) {
@@ -2374,6 +2409,7 @@
       svgCodeOutput.textContent = exportSvg;
       const bytes = new Blob([exportSvg]).size;
       svgSizeLabel.textContent = bytes > 1024 ? `${(bytes / 1024).toFixed(1)} KB` : `${bytes} B`;
+      syncFitCanvasBtn();
     }
 
     function getPngExportDimensions(width, height) {
@@ -2472,6 +2508,7 @@
       combineLayersBtn.disabled = selList.length < 2;
       combineLayersBtn.textContent = selList.length >= 2 ? `Combine Selected (${selList.length})` : "Combine Selected";
       resetTransformBtn.disabled = selList.length === 0;
+      syncFitCanvasBtn();
 
       if (count === 0) {
         layerList.innerHTML = `<div class="layer-empty">No vectors yet — upload or drag &amp; drop .SVG files onto the canvas.</div>`;
@@ -2632,6 +2669,56 @@
       layerSatVal.textContent = `${layer.saturation}%`;
       layerBrightSlider.value = String(layer.brightness);
       layerBrightVal.textContent = `${layer.brightness}%`;
+      syncFitCanvasBtn();
+    }
+
+    function syncFitCanvasBtn() {
+      if (!fitCanvasBtn) return;
+      const visibleSelected = getSelectedLayers().filter((l) => l.visible);
+      const visibleAll = state.layers.filter((l) => l.visible);
+
+      if (visibleSelected.length === 1) {
+        const target = visibleSelected[0];
+        const b = getCombinedLayerAABB(visibleSelected);
+        const w = Math.round(clampNum(b.width, 16, 6000, state.canvasW));
+        const h = Math.round(clampNum(b.height, 16, 6000, state.canvasH));
+        fitCanvasBtn.textContent = "Fit Canvas to Selected";
+        fitCanvasBtn.title = `Resize the canvas to tightly fit "${target.name}" (${w} × ${h} px) and shift all layers to preserve their relative positions.`;
+        fitCanvasBtn.classList.remove("is-deactivated");
+        fitCanvasBtn.setAttribute("aria-disabled", "false");
+        return;
+      }
+
+      if (visibleSelected.length > 1) {
+        const b = getCombinedLayerAABB(visibleSelected);
+        const w = Math.round(clampNum(b.width, 16, 6000, state.canvasW));
+        const h = Math.round(clampNum(b.height, 16, 6000, state.canvasH));
+        fitCanvasBtn.textContent = `Fit Canvas to Selection (${visibleSelected.length})`;
+        fitCanvasBtn.title = `Resize the canvas to tightly fit the ${visibleSelected.length} selected vectors (${w} × ${h} px) and shift all layers to preserve their relative positions.`;
+        fitCanvasBtn.classList.remove("is-deactivated");
+        fitCanvasBtn.setAttribute("aria-disabled", "false");
+        return;
+      }
+
+      if (visibleAll.length > 0) {
+        const b = getCombinedLayerAABB(visibleAll);
+        const w = Math.round(clampNum(b.width, 16, 6000, state.canvasW));
+        const h = Math.round(clampNum(b.height, 16, 6000, state.canvasH));
+        fitCanvasBtn.textContent = visibleAll.length === 1 ? "Fit Canvas to Vector" : "Fit Canvas to All Vectors";
+        fitCanvasBtn.title = visibleAll.length === 1
+          ? `Resize the canvas to tightly fit "${visibleAll[0].name}" (${w} × ${h} px) with zero outer margin.`
+          : `Resize the canvas to tightly fit all ${visibleAll.length} visible vectors (${w} × ${h} px) with zero outer margin.`;
+        fitCanvasBtn.classList.remove("is-deactivated");
+        fitCanvasBtn.setAttribute("aria-disabled", "false");
+        return;
+      }
+
+      fitCanvasBtn.textContent = "Fit Canvas to Vectors";
+      fitCanvasBtn.title = state.layers.length === 0
+        ? "Upload at least one .SVG vector to fit the canvas to its bounds."
+        : "Unhide at least one vector to fit the canvas to its bounds.";
+      fitCanvasBtn.classList.add("is-deactivated");
+      fitCanvasBtn.setAttribute("aria-disabled", "true");
     }
 
     function syncCanvasInputs() {
@@ -2651,6 +2738,7 @@
         bgColorText.value = state.bgColor;
       }
       pngScaleSelect.value = String(state.pngScale);
+      syncFitCanvasBtn();
     }
 
     function updateSummaryBadge() {
@@ -2664,6 +2752,7 @@
           : `${count} ${count === 1 ? "Vector" : "Vectors"}`;
       summaryBadge.textContent = label;
       summaryBadge.title = label;
+      syncFitCanvasBtn();
     }
 
     function setSelection(ids, { anchorId = undefined } = {}) {
@@ -4127,10 +4216,49 @@
 
     // Canvas Size & Background bindings
     function setCanvasSize(w, h) {
-      state.canvasW = Math.round(clampNum(w, 64, 6000, state.canvasW));
-      state.canvasH = Math.round(clampNum(h, 64, 6000, state.canvasH));
+      state.canvasW = Math.round(clampNum(w, 16, 6000, state.canvasW));
+      state.canvasH = Math.round(clampNum(h, 16, 6000, state.canvasH));
       syncCanvasInputs();
       updateSvg();
+    }
+
+    function fitCanvasToTargetBounds() {
+      const visibleSelected = getSelectedLayers().filter((l) => l.visible);
+      const visibleAll = state.layers.filter((l) => l.visible);
+      const targets = visibleSelected.length ? visibleSelected : visibleAll;
+      if (!targets.length) {
+        showToast(state.layers.length === 0 ? "Upload a vector first to fit the canvas." : "Unhide at least one vector to fit the canvas.");
+        return;
+      }
+
+      const b = getCombinedLayerAABB(targets);
+      if (!b) return;
+
+      const newW = Math.round(clampNum(b.width, 16, 6000, state.canvasW));
+      const newH = Math.round(clampNum(b.height, 16, 6000, state.canvasH));
+      const dx = (newW - b.width) / 2 - b.minX;
+      const dy = (newH - b.height) / 2 - b.minY;
+
+      for (const layer of state.layers) {
+        layer.x += dx;
+        layer.y += dy;
+      }
+
+      state.canvasW = newW;
+      state.canvasH = newH;
+      syncCanvasInputs();
+      syncTransformInputs();
+      updateSvg();
+
+      if (visibleSelected.length === 1) {
+        showToast(`Canvas fitted to "${visibleSelected[0].name}" (${newW} × ${newH} px).`);
+      } else if (visibleSelected.length > 1) {
+        showToast(`Canvas fitted to ${visibleSelected.length} selected vectors (${newW} × ${newH} px).`);
+      } else if (visibleAll.length === 1) {
+        showToast(`Canvas fitted to "${visibleAll[0].name}" (${newW} × ${newH} px).`);
+      } else {
+        showToast(`Canvas fitted to all ${visibleAll.length} vectors (${newW} × ${newH} px).`);
+      }
     }
 
     canvasPresetSelect.addEventListener("change", () => {
@@ -4140,6 +4268,7 @@
     canvasWInput.addEventListener("input", () => setCanvasSize(canvasWInput.value, state.canvasH));
     canvasHInput.addEventListener("input", () => setCanvasSize(state.canvasW, canvasHInput.value));
     swapCanvasBtn.addEventListener("click", () => setCanvasSize(state.canvasH, state.canvasW));
+    fitCanvasBtn.addEventListener("click", () => fitCanvasToTargetBounds());
 
     bgModeSegmented.querySelectorAll("button").forEach((btn) => {
       btn.addEventListener("click", () => {

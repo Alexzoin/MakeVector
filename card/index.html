@@ -988,14 +988,14 @@
 <body>
   <header>
     <div class="brand">
-      <button type="button" id="brandLogoBtn" class="brand-logo-btn is-static" aria-label="Card Vector logo" title="Card Vector">
+      <button type="button" id="brandLogoBtn" class="brand-logo-btn" aria-label="Card Vector logo — click to shuffle card fan" title="Click to shuffle logo cards">
         <svg id="brandLogoSvg" xmlns="http://www.w3.org/2000/svg" width="624" height="252" viewBox="-24 -36 624 252">
           <defs>
             <linearGradient id="cardLogoFadeGrad" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stop-color="#ffffff" />
-              <stop offset="70%" stop-color="#ffffff" />
-              <stop offset="81%" stop-color="#555555" />
-              <stop offset="86%" stop-color="#000000" />
+              <stop offset="75%" stop-color="#ffffff" />
+              <stop offset="85%" stop-color="#555555" />
+              <stop offset="90%" stop-color="#000000" />
               <stop offset="100%" stop-color="#000000" />
             </linearGradient>
             <mask id="cardLogoFadeMask" maskUnits="userSpaceOnUse" x="-24" y="-36" width="624" height="252">
@@ -1004,7 +1004,7 @@
           </defs>
           <g mask="url(#cardLogoFadeMask)">
             <!-- Left fanned card: "Card" -->
-            <g transform="translate(152 36) rotate(-10)">
+            <g data-card-slot="left" transform="translate(152 32) rotate(-10)">
               <rect x="-148" y="0" width="296" height="240" rx="26" fill="#141824" stroke="#ff7ac1" stroke-width="6.5" stroke-linejoin="round" data-logo-stroke />
               <path d="M-116 16 H116 A16 16 0 0 1 132 32 V104 H-132 V32 A16 16 0 0 1 -116 16 Z" fill="#ff7ac1" fill-opacity="0.1" data-logo-fill-tint />
               <rect x="-132" y="16" width="264" height="208" rx="16" fill="none" stroke="#ff7ac1" stroke-width="2.5" stroke-opacity="0.45" data-logo-stroke />
@@ -1015,7 +1015,7 @@
               </g>
             </g>
             <!-- Right fanned card (overlapping in front): "Vector" -->
-            <g transform="translate(424 36) rotate(10)">
+            <g data-card-slot="right" transform="translate(424 32) rotate(10)">
               <rect x="-148" y="0" width="296" height="240" rx="26" fill="#171b28" stroke="#ff7ac1" stroke-width="6.5" stroke-linejoin="round" data-logo-stroke />
               <path d="M-116 16 H116 A16 16 0 0 1 132 32 V104 H-132 V32 A16 16 0 0 1 -116 16 Z" fill="#ff7ac1" fill-opacity="0.1" data-logo-fill-tint />
               <rect x="-132" y="16" width="264" height="208" rx="16" fill="none" stroke="#ff7ac1" stroke-width="2.5" stroke-opacity="0.45" data-logo-stroke />
@@ -2692,45 +2692,18 @@
     // =====================================================
     function randomizeBrandLogoCards() {
       if (!brandLogoSvg) return;
-      const cardBg = brandLogoSvg.querySelector('g[data-logo-layer="card-bg"]');
-      if (!cardBg) return;
+      const leftCard = brandLogoSvg.querySelector('g[data-card-slot="left"]');
+      const rightCard = brandLogoSvg.querySelector('g[data-card-slot="right"]');
+      if (!leftCard || !rightCard) return;
 
       const randRange = (min, max) => min + Math.random() * (max - min);
-      const randBool = () => Math.random() < 0.5;
-      const cards = [
-        { cx: 88, cy: 94, w: 104, h: 148, rot: randRange(-20, -6) },
-        { cx: 278, cy: 90, w: 108, h: 152, rot: randRange(-6, 6) },
-        { cx: 466, cy: 94, w: 104, h: 148, rot: randRange(6, 20) }
-      ];
-      const svgNS = "http://www.w3.org/2000/svg";
-      cardBg.textContent = "";
+      const leftRot = randRange(-14, -4);
+      const rightRot = randRange(4, 14);
+      const leftY = randRange(18, 42);
+      const rightY = randRange(18, 42);
 
-      for (const c of cards) {
-        const g = document.createElementNS(svgNS, "g");
-        g.setAttribute("transform", `translate(${c.cx} ${c.cy}) rotate(${c.rot.toFixed(1)})`);
-        const rx = Math.round(randRange(8, 28));
-        const outer = document.createElementNS(svgNS, "rect");
-        outer.setAttribute("x", String(-c.w / 2));
-        outer.setAttribute("y", String(-c.h / 2));
-        outer.setAttribute("width", String(c.w));
-        outer.setAttribute("height", String(c.h));
-        outer.setAttribute("rx", String(rx));
-        g.appendChild(outer);
-
-        if (randBool()) {
-          const inset = Math.round(randRange(12, 18));
-          const inner = document.createElementNS(svgNS, "rect");
-          inner.setAttribute("x", String(-c.w / 2 + inset));
-          inner.setAttribute("y", String(-c.h / 2 + inset));
-          inner.setAttribute("width", String(c.w - inset * 2));
-          inner.setAttribute("height", String(c.h - inset * 2));
-          inner.setAttribute("rx", String(Math.max(2, rx - inset)));
-          inner.setAttribute("fill", "none");
-          inner.setAttribute("stroke-opacity", "0.6");
-          g.appendChild(inner);
-        }
-        cardBg.appendChild(g);
-      }
+      leftCard.setAttribute("transform", `translate(152 ${leftY.toFixed(1)}) rotate(${leftRot.toFixed(1)})`);
+      rightCard.setAttribute("transform", `translate(424 ${rightY.toFixed(1)}) rotate(${rightRot.toFixed(1)})`);
     }
 
     function randomizeCardColors({ closeSecretModal = false, shuffleLogo = false } = {}) {
@@ -2749,8 +2722,11 @@
     }
 
     brandLogoBtn.addEventListener("click", () => {
-      if (!ENABLE_RANDOMIZE_FEATURES) return;
-      randomizeCardColors({ shuffleLogo: true });
+      if (ENABLE_RANDOMIZE_FEATURES) {
+        randomizeCardColors({ shuffleLogo: true });
+      } else {
+        randomizeBrandLogoCards();
+      }
     });
 
     // =====================================================
@@ -2932,16 +2908,16 @@
     });
 
     function syncRandomizeFeatureState() {
-      brandLogoBtn.classList.toggle("is-static", !ENABLE_RANDOMIZE_FEATURES);
+      brandLogoBtn.classList.remove("is-static");
       brandLogoBtn.setAttribute(
         "aria-label",
         ENABLE_RANDOMIZE_FEATURES
           ? "Card Vector logo — click to shuffle logo cards and randomize mask color"
-          : "Card Vector logo"
+          : "Card Vector logo — click to shuffle card fan"
       );
       brandLogoBtn.title = ENABLE_RANDOMIZE_FEATURES
         ? "Click to shuffle logo cards and randomize mask color"
-        : "Card Vector";
+        : "Click to shuffle logo cards";
       fullRandomizeBtn.disabled = !ENABLE_RANDOMIZE_FEATURES;
       fullRandomizeBtn.title = ENABLE_RANDOMIZE_FEATURES
         ? "Randomize the card mask color"
@@ -2968,6 +2944,7 @@
     // Initialize on load
     syncRandomizeFeatureState();
     restoreSavedThemeColor();
+    randomizeBrandLogoCards();
     syncAllInputsFromState();
     showRandomTip();
     updateSvg();
