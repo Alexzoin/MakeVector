@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Card Vector — Precision Card Mask SVG &amp; PNG Studio</title>
+  <title>Card Vector - Precision Card Mask SVG &amp; PNG Studio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,800&display=swap" rel="stylesheet" />
@@ -476,6 +476,186 @@
       color: var(--muted);
       font-weight: 600;
       flex-shrink: 0;
+    }
+
+    .divider-list {
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      border-radius: 8px;
+      max-height: 210px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .divider-empty {
+      padding: 16px 12px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .divider-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 9px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+      cursor: pointer;
+      transition: background 0.12s ease;
+      user-select: none;
+    }
+
+    .divider-item:last-child {
+      border-bottom: none;
+    }
+
+    .divider-item:hover {
+      background: rgba(var(--accent-rgb), 0.12);
+    }
+
+    .divider-item.active {
+      background: rgba(var(--accent-rgb), 0.22);
+      border-left: 3px solid var(--accent);
+      padding-left: 6px;
+    }
+
+    .divider-item.is-hidden .divider-name,
+    .divider-item.is-hidden .divider-summary {
+      opacity: 0.45;
+      text-decoration: line-through;
+    }
+
+    .divider-name-wrap {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .divider-color-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      flex-shrink: 0;
+    }
+
+    .divider-name {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .divider-summary {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .divider-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      flex-shrink: 0;
+    }
+
+    .divider-icon-btn {
+      padding: 3px 6px;
+      font-size: 11px;
+      border-radius: 5px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      line-height: 1;
+    }
+
+    .divider-icon-btn:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: var(--border);
+      color: var(--text);
+    }
+
+    .divider-icon-btn.danger:hover {
+      background: rgba(239, 68, 68, 0.18);
+      border-color: rgba(239, 68, 68, 0.45);
+      color: #fca5a5;
+    }
+
+    .divider-toolbar {
+      display: flex;
+      gap: 6px;
+    }
+
+    .divider-toolbar button {
+      flex: 1;
+      justify-content: center;
+      padding: 6px 8px;
+      font-size: 11.5px;
+    }
+
+    .divider-inspector-empty {
+      padding: 10px 12px;
+      border: 1px dashed var(--border);
+      border-radius: 8px;
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    @keyframes dividerHighlightFlash {
+      0% { opacity: 1; }
+      40% { opacity: 1; }
+      100% { opacity: 0; }
+    }
+
+    .divider-sel-overlay {
+      pointer-events: none;
+    }
+
+    .divider-sel-overlay.is-flash {
+      animation: dividerHighlightFlash 1.1s ease-out forwards;
+    }
+
+    .divider-field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .divider-pos-row {
+      display: grid;
+      grid-template-columns: 1fr 76px auto;
+      align-items: center;
+      gap: 6px;
+    }
+
+    #dividerInspectorCard input[type="text"],
+    #dividerInspectorCard input[type="number"],
+    #dividerInspectorCard select {
+      padding: 6px 8px;
+      font-size: 12.5px;
+    }
+
+    #dividerInspectorCard input[type="color"] {
+      width: 30px;
+      height: 30px;
+      border-radius: 7px;
+    }
+
+    #dividerInspectorCard .segmented button {
+      padding: 5px 6px;
+      font-size: 11.5px;
     }
 
     .sidebar-footer {
@@ -988,7 +1168,7 @@
 <body>
   <header>
     <div class="brand">
-      <button type="button" id="brandLogoBtn" class="brand-logo-btn" aria-label="Card Vector logo — click to shuffle card fan" title="Click to shuffle logo cards">
+      <button type="button" id="brandLogoBtn" class="brand-logo-btn" aria-label="Card Vector logo: click to shuffle card fan" title="Click to shuffle logo cards">
         <svg id="brandLogoSvg" xmlns="http://www.w3.org/2000/svg" width="624" height="252" viewBox="-24 -36 624 252">
           <defs>
             <linearGradient id="cardLogoFadeGrad" x1="0" y1="0" x2="0" y2="1">
@@ -1028,7 +1208,7 @@
           </g>
         </svg>
       </button>
-      <p>Generate rounded card masks &amp; hollow border frames for Unity, games &amp; UI as crisp SVGs &amp; transparent PNGs</p>
+      <p>Generate rounded card masks, hollow border frames &amp; dividing lines for games, print &amp; UI as crisp SVGs &amp; transparent PNGs</p>
     </div>
 
     <div class="header-actions">
@@ -1059,6 +1239,7 @@
           <option value="mtg">Magic: The Gathering (63mm × 88mm)</option>
           <option value="yugioh">Yu-Gi-Oh! (59mm × 86mm)</option>
           <option value="square">Square (1:1)</option>
+          <option value="tall1x2">Tall (1×2)</option>
           <option value="businessCard">Business Card (3.5" × 2")</option>
         </select>
       </div>
@@ -1244,7 +1425,117 @@
         </div>
       </div>
 
-      <!-- 7. Canvas Padding -->
+      <!-- 7. Dividing Lines -->
+      <div class="control-group">
+        <div class="control-label">
+          <span>Dividing Lines</span>
+          <span class="val" id="dividingLinesCountVal">0 lines</span>
+        </div>
+        <div class="divider-list" id="dividingLinesList">
+          <div class="divider-empty">No dividing lines yet. Click + Add Line to split your card.</div>
+        </div>
+        <div class="divider-toolbar">
+          <button type="button" id="addDividingLineBtn" class="primary" title="Add a new dividing line">+ Add Line</button>
+          <button type="button" id="duplicateDividingLineBtn" style="display:none;" disabled title="Duplicate the selected dividing line(s)">Duplicate</button>
+        </div>
+
+        <div id="dividerInspectorEmpty" class="divider-inspector-empty" style="display:none;">
+          Click a line to edit it (Shift/Ctrl+click or Ctrl+A to select, Ctrl+C/V/D to copy/paste/duplicate, ↑/↓ or ←/→ to reorder, Del/Backspace to delete).
+        </div>
+
+        <div id="dividerInspectorWrap" style="display:none;flex-direction:column;gap:7px;margin-top:2px;">
+          <div class="control-label">
+            <span id="selectedDividerTitle">Selected Line</span>
+            <span class="val" id="selectedDividerSummary"></span>
+          </div>
+          <div id="dividerInspectorCard" class="sub-card">
+            <div class="divider-field">
+              <div class="control-label" style="font-size:11px;"><span>Direction</span></div>
+              <div class="segmented" id="dividerDirectionSegmented">
+                <button type="button" data-dir="horizontal" class="active">Horizontal</button>
+                <button type="button" data-dir="vertical">Vertical</button>
+                <button type="button" data-dir="arbitrary">Arbitrary</button>
+              </div>
+            </div>
+
+            <div class="divider-field" id="dividerAngleGroup" style="display:none;">
+              <div class="control-label" style="font-size:11px;">
+                <span>Angle</span>
+                <span class="val" id="dividerAngleVal">45°</span>
+              </div>
+              <div class="dim-num-row">
+                <input type="number" id="dividerAngleInput" min="-180" max="180" step="1" value="45" aria-label="Dividing line angle in degrees" />
+                <span class="dim-unit">°</span>
+              </div>
+              <input type="range" id="dividerAngleSlider" min="-180" max="180" step="1" value="45" aria-label="Dividing line angle slider" />
+            </div>
+
+            <div class="divider-field">
+              <div class="control-label" style="font-size:11px;">
+                <span>Color</span>
+                <span class="val" id="dividerColorVal">#000000</span>
+              </div>
+              <div class="color-row">
+                <input type="color" id="dividerColorInput" value="#000000" aria-label="Dividing line color picker" />
+                <input type="text" id="dividerColorText" value="#000000" aria-label="Dividing line hex color" />
+              </div>
+            </div>
+
+            <div class="divider-field">
+              <div class="control-label" style="font-size:11px;">
+                <span id="dividerLengthLabel">Length (% of Width)</span>
+                <span class="val" id="dividerLengthVal">85%</span>
+              </div>
+              <div class="dim-num-row">
+                <input type="number" id="dividerLengthInput" min="1" max="200" step="1" value="85" aria-label="Dividing line length percentage" />
+                <span class="dim-unit">%</span>
+              </div>
+              <input type="range" id="dividerLengthSlider" min="1" max="100" step="1" value="85" aria-label="Dividing line length slider" />
+            </div>
+
+            <div class="divider-field">
+              <div class="control-label" style="font-size:11px;">
+                <span>Position Relative To</span>
+                <span class="val" id="dividerPosVal">Top 25%</span>
+              </div>
+              <div class="divider-pos-row">
+                <select id="dividerAnchorSelect" aria-label="Dividing line position reference edge"></select>
+                <input type="number" id="dividerPosInput" min="0" max="100" step="1" value="25" aria-label="Dividing line position percentage" />
+                <span class="dim-unit">%</span>
+              </div>
+              <input type="range" id="dividerPosSlider" min="0" max="100" step="1" value="25" aria-label="Dividing line position slider" />
+            </div>
+
+            <div class="grid-2">
+              <div class="divider-field">
+                <div class="control-label" style="font-size:11px;">
+                  <span>Thickness</span>
+                  <span class="val" id="dividerThicknessVal">6 px</span>
+                </div>
+                <div class="dim-num-row">
+                  <input type="number" id="dividerThicknessInput" min="1" max="512" step="1" value="6" aria-label="Dividing line thickness in pixels" />
+                  <span class="dim-unit">px</span>
+                </div>
+                <input type="range" id="dividerThicknessSlider" min="1" max="60" step="1" value="6" aria-label="Dividing line thickness slider" />
+              </div>
+
+              <div class="divider-field">
+                <div class="control-label" style="font-size:11px;">
+                  <span>End Radius</span>
+                  <span class="val" id="dividerRadiusVal">3 px</span>
+                </div>
+                <div class="dim-num-row">
+                  <input type="number" id="dividerRadiusInput" min="0" max="256" step="0.5" value="3" aria-label="Dividing line end corner radius in pixels" />
+                  <span class="dim-unit">px</span>
+                </div>
+                <input type="range" id="dividerRadiusSlider" min="0" max="3" step="0.5" value="3" aria-label="Dividing line end corner radius slider" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 8. Canvas Padding -->
       <div class="control-group">
         <div class="control-label">
           <span>Canvas Padding</span>
@@ -1273,7 +1564,7 @@
 
       <div class="canvas-stage-wrap">
         <div class="stage-overlay-controls">
-          <button type="button" id="nineSliceGuidesToggleBtn" class="grid-toggle-btn" aria-pressed="false" title="Toggle preview-only Unity 9-slice cut guides (never exported)">
+          <button type="button" id="nineSliceGuidesToggleBtn" class="grid-toggle-btn" aria-pressed="false" title="Toggle preview-only 9-slice cut guides (never exported)">
             📐 9-Slice Guides
           </button>
           <button type="button" id="lightGridToggleBtn" class="grid-toggle-btn" aria-pressed="false" title="Toggle light checkered backdrop for previewing dark masks">
@@ -1332,14 +1623,22 @@
       <label class="secret-toggle-card" for="nineSliceModeInput">
         <input type="checkbox" id="nineSliceModeInput" />
         <span class="secret-toggle-copy">
-          <span class="secret-toggle-title">Unity 9-Slice Preset</span>
-          <span class="secret-toggle-desc">Configures a compact 128 × 128 white sprite mask with 24 px corners — ideal for Unity UI Image Sliced mode at any aspect ratio.</span>
+          <span class="secret-toggle-title">9-Slice Preset</span>
+          <span class="secret-toggle-desc">Configures a compact 128 × 128 white sprite mask with 24 px corners, ideal for 9-slice / nine-patch UI scaling at any aspect ratio.</span>
+        </span>
+      </label>
+
+      <label class="secret-toggle-card" for="alwaysHighlightDividerCheckbox">
+        <input type="checkbox" id="alwaysHighlightDividerCheckbox" />
+        <span class="secret-toggle-copy">
+          <span class="secret-toggle-title">Always Highlight Selected Lines</span>
+          <span class="secret-toggle-desc">Keep the preview bounding box permanently visible around selected dividing line(s) instead of flashing briefly.</span>
         </span>
       </label>
 
       <div class="secret-danger-section">
         <div class="secret-actions-row">
-          <button type="button" id="fullRandomizeBtn" class="secret-danger-btn" disabled title="Color randomization is currently disabled">
+          <button type="button" id="fullRandomizeBtn" class="secret-danger-btn" title="Randomize the card mask, outer border stroke, and dividing line colors">
             Randomize Colors
           </button>
           <button type="button" id="resetAllBtn" class="secret-reset-btn" title="Reset every setting and Theme Color back to factory defaults">
@@ -1360,9 +1659,11 @@
 
   <script>
     const DEFAULT_THEME_COLOR = "#ff7ac1";
-    const ENABLE_RANDOMIZE_FEATURES = false;
+    const ENABLE_RANDOMIZE_FEATURES = true;
     const STORAGE_KEYS = {
-      THEME_COLOR: "cardVector_themeColor_v2"
+      THEME_COLOR: "cardVector_themeColor_v2",
+      ALWAYS_HIGHLIGHT_DIVIDER: "cardVector_alwaysHighlightDivider_v1",
+      DIVIDER_CLIPBOARD: "cardVector_dividerClipboard_v1"
     };
 
     const RATIO_PRESETS = {
@@ -1373,6 +1674,7 @@
       mtg: { label: "Magic: The Gathering", width: 315, height: 440 },
       yugioh: { label: "Yu-Gi-Oh!", width: 300, height: 437 },
       square: { label: "Square (1:1)", width: 300, height: 300 },
+      tall1x2: { label: "Tall (1×2)", width: 300, height: 600 },
       businessCard: { label: "Business Card", width: 420, height: 240 }
     };
 
@@ -1384,23 +1686,55 @@
     };
 
     const APP_TIPS = [
-      "White (#FFFFFF) masks work seamlessly with Unity UI Mask and Sprite Mask components while letting you tint the card color in-engine.",
+      "White (#FFFFFF) masks work seamlessly with game engine UI and sprite masks while letting you tint the card color dynamically.",
+      "Pick a Card Dimension Preset like Playing Card, Tarot, MTG, Square (1:1), or Tall (1×2), then lock the aspect ratio (🔗 Locked) to scale cleanly.",
       "Enable 'Inner Transparency' to generate hollow card borders and overlay frames with crisp concentric inner corners.",
-      "Use the PNG 1× / 2× / 4× selector in the header to export exact native pixels (1×) or Retina-sharp high-DPI card sprites (2×/4×).",
+      "Use the PNG 1× / 2× / 4× selector in the header to export exact native pixels (1×) or high-DPI card sprites (2×/4×).",
       "Toggle '☀️ Light Grid' on the canvas stage whenever you switch Mask Color to Black (#000000) or dark shades.",
-      "Press Esc anytime to open Secret Settings with a live Theme Color picker and Unity 9-Slice Preset.",
+      "Press Esc anytime to open Secret Settings with a live Theme Color picker, 9-Slice Preset, Always Highlight Selected Lines, Randomize Colors, and Reset All.",
       ...(ENABLE_RANDOMIZE_FEATURES
-        ? ["Click the Card Vector logo in the top-left corner to fan the logo cards and roll a random mask color."]
+        ? ["Click the Card Vector logo in the top-left corner to fan the logo cards and randomize colors for the card, border stroke, and dividing lines."]
         : []),
-      "Lock the aspect ratio (🔗 Locked) after picking a card preset like MTG or Tarot to scale to higher resolutions without distorting proportions.",
-      "Compact (<path>) mode uses fill-rule='evenodd' for hollow frames, making the SVG compatible with Unity Vector Graphics, Figma, and Illustrator.",
+      "Use 'Compact (<path>)' mode for minimal single-path SVGs using fill-rule='evenodd', compatible with game engines, Figma, Inkscape, and Illustrator.",
+      "Use 'Editable Shapes' mode in the code drawer when you want clean <rect> elements and an SVG <mask> you can tweak by hand.",
       "Unlock 'Linked' under Corner Radius to sculpt asymmetric card masks with independent Top-Left, Top-Right, Bottom-Left, and Bottom-Right corners.",
-      "Click '⇄ Swap' under Card Dimensions to flip any portrait card preset into a landscape card layout in one click.",
-      "Toggle '📐 9-Slice Guides' on the canvas stage to preview Unity Sprite Editor cut lines and exact L/R/T/B pixel borders without adding them to exports.",
+      "Click '⇄ Swap' under Card Dimensions to flip any portrait card preset (like Playing Card or Tall 1×2) into a landscape layout in one click.",
+      "Toggle '📐 9-Slice Guides' on the canvas stage to preview 9-slice cut lines and exact L/R/T/B pixel borders without adding them to exports.",
       "Enable 'Invert Mask' to turn the card into a stencil overlay with a transparent rounded window and opaque outer corners.",
       "Turn on 'Outer Border Stroke' to build ready-to-use bordered card bases while keeping exact export pixel dimensions intact.",
-      "Use 'Editable Shapes' mode in the code drawer when you want clean <rect> elements and an SVG <mask> you can tweak by hand."
+      "Add Dividing Lines to split cards horizontally, vertically, or at any arbitrary angle, with percentage-based length, edge-relative positioning, thickness, and end corner radius.",
+      "Hold Shift or Ctrl/Cmd while clicking dividing lines (or press Ctrl+A) to multi-select and edit color, direction, length, position, thickness, or end radius on all selected lines at once.",
+      "Use Ctrl+C, Ctrl+V, and Ctrl+D to copy, paste, and duplicate selected dividing lines, ↑/↓ or ←/→ to reorder them in the list, and Delete or Backspace to remove them.",
+      "Click any dividing line in the list to flash its bounding box on the canvas, toggle 👁 to hide it without deleting, or enable 'Always Highlight Selected Lines' in Secret Settings (Esc).",
+      "Press Ctrl+Z (or Cmd+Z) to undo changes and Ctrl+Shift+Z (or Cmd+Shift+Z / Ctrl+Y) to redo."
     ];
+
+    const DIVIDER_ANCHOR_OPTIONS = {
+      horizontal: [
+        { value: "top", label: "Top" },
+        { value: "bottom", label: "Bottom" }
+      ],
+      vertical: [
+        { value: "left", label: "Left" },
+        { value: "right", label: "Right" }
+      ],
+      arbitrary: [
+        { value: "left", label: "Left" },
+        { value: "right", label: "Right" },
+        { value: "top", label: "Top" },
+        { value: "bottom", label: "Bottom" }
+      ]
+    };
+
+    const DIVIDER_ANCHOR_LABELS = {
+      left: "Left",
+      right: "Right",
+      top: "Top",
+      bottom: "Bottom"
+    };
+
+    const DIVIDER_DEFAULT_POSITIONS = [25, 75, 50, 15, 85, 33, 67];
+    let _nextDividingLineId = 1;
 
     const state = {
       ratioKey: "",
@@ -1423,6 +1757,12 @@
       outerStrokeWidth: 8,
       outerStrokeColor: "#000000",
       outerStrokeColorIsDefault: true,
+      dividingLines: [],
+      selectedDividingLineIds: new Set(),
+      dividerSelectionAnchorId: null,
+      dividingLineClipboard: [],
+      dividingLinePasteCount: 0,
+      alwaysShowDividerHighlight: false,
       padding: 0,
       exportMode: "compact", // compact, elements
       pngScale: 1,
@@ -1488,6 +1828,37 @@
     const outerStrokeColorVal = document.getElementById("outerStrokeColorVal");
     const outerStrokeColorInput = document.getElementById("outerStrokeColorInput");
     const outerStrokeColorText = document.getElementById("outerStrokeColorText");
+    const dividingLinesCountVal = document.getElementById("dividingLinesCountVal");
+    const addDividingLineBtn = document.getElementById("addDividingLineBtn");
+    const duplicateDividingLineBtn = document.getElementById("duplicateDividingLineBtn");
+    const alwaysHighlightDividerCheckbox = document.getElementById("alwaysHighlightDividerCheckbox");
+    const dividingLinesList = document.getElementById("dividingLinesList");
+    const dividerInspectorEmpty = document.getElementById("dividerInspectorEmpty");
+    const dividerInspectorWrap = document.getElementById("dividerInspectorWrap");
+    const selectedDividerTitle = document.getElementById("selectedDividerTitle");
+    const selectedDividerSummary = document.getElementById("selectedDividerSummary");
+    const dividerDirectionSegmented = document.getElementById("dividerDirectionSegmented");
+    const dividerAngleGroup = document.getElementById("dividerAngleGroup");
+    const dividerAngleVal = document.getElementById("dividerAngleVal");
+    const dividerAngleInput = document.getElementById("dividerAngleInput");
+    const dividerAngleSlider = document.getElementById("dividerAngleSlider");
+    const dividerColorVal = document.getElementById("dividerColorVal");
+    const dividerColorInput = document.getElementById("dividerColorInput");
+    const dividerColorText = document.getElementById("dividerColorText");
+    const dividerLengthLabel = document.getElementById("dividerLengthLabel");
+    const dividerLengthVal = document.getElementById("dividerLengthVal");
+    const dividerLengthInput = document.getElementById("dividerLengthInput");
+    const dividerLengthSlider = document.getElementById("dividerLengthSlider");
+    const dividerPosVal = document.getElementById("dividerPosVal");
+    const dividerAnchorSelect = document.getElementById("dividerAnchorSelect");
+    const dividerPosInput = document.getElementById("dividerPosInput");
+    const dividerPosSlider = document.getElementById("dividerPosSlider");
+    const dividerThicknessVal = document.getElementById("dividerThicknessVal");
+    const dividerThicknessInput = document.getElementById("dividerThicknessInput");
+    const dividerThicknessSlider = document.getElementById("dividerThicknessSlider");
+    const dividerRadiusVal = document.getElementById("dividerRadiusVal");
+    const dividerRadiusInput = document.getElementById("dividerRadiusInput");
+    const dividerRadiusSlider = document.getElementById("dividerRadiusSlider");
     const paddingInput = document.getElementById("paddingInput");
     const paddingVal = document.getElementById("paddingVal");
     const resetBtn = document.getElementById("resetBtn");
@@ -1534,6 +1905,12 @@
 
     function clampInt(val, min, max, fallback) {
       const n = parseInt(val, 10);
+      if (!Number.isFinite(n)) return fallback;
+      return Math.max(min, Math.min(max, n));
+    }
+
+    function clampFloat(val, min, max, fallback) {
+      const n = parseFloat(val);
       if (!Number.isFinite(n)) return fallback;
       return Math.max(min, Math.min(max, n));
     }
@@ -1647,6 +2024,114 @@
       if (rTL > 0.001) cmds.push(`A${fmtNum(rTL)} ${fmtNum(rTL)} 0 0 1 ${fmtNum(x + rTL)} ${fmtNum(y)}`);
       cmds.push("Z");
       return cmds.join("");
+    }
+
+    function rotatedRoundedRectPathD(cx, cy, length, thickness, radius, angleDeg) {
+      const hw = length / 2;
+      const hh = thickness / 2;
+      const r = Math.max(0, Math.min(Number(radius) || 0, hw, hh));
+      const rad = (angleDeg * Math.PI) / 180;
+      const cos = Math.cos(rad);
+      const sin = Math.sin(rad);
+      const pt = (lx, ly) =>
+        `${fmtNum(cx + lx * cos - ly * sin)} ${fmtNum(cy + lx * sin + ly * cos)}`;
+
+      if (r <= 0.001) {
+        return `M${pt(-hw, -hh)}L${pt(hw, -hh)}L${pt(hw, hh)}L${pt(-hw, hh)}Z`;
+      }
+
+      const dx = hw - r;
+      const dy = hh - r;
+      const rs = fmtNum(r);
+      const cmds = [`M${pt(-dx, -hh)}`];
+      if (dx > 0.001) cmds.push(`L${pt(dx, -hh)}`);
+      cmds.push(`A${rs} ${rs} 0 0 1 ${pt(hw, -dy)}`);
+      if (dy > 0.001) cmds.push(`L${pt(hw, dy)}`);
+      cmds.push(`A${rs} ${rs} 0 0 1 ${pt(dx, hh)}`);
+      if (dx > 0.001) cmds.push(`L${pt(-dx, hh)}`);
+      cmds.push(`A${rs} ${rs} 0 0 1 ${pt(-hw, dy)}`);
+      if (dy > 0.001) cmds.push(`L${pt(-hw, -dy)}`);
+      cmds.push(`A${rs} ${rs} 0 0 1 ${pt(-dx, -hh)}`);
+      cmds.push("Z");
+      return cmds.join("");
+    }
+
+    function normalizeDividerAnchor(direction, anchor) {
+      if (direction === "horizontal") {
+        if (anchor === "top" || anchor === "bottom") return anchor;
+        return anchor === "right" ? "bottom" : "top";
+      }
+      if (direction === "vertical") {
+        if (anchor === "left" || anchor === "right") return anchor;
+        return anchor === "bottom" ? "right" : "left";
+      }
+      return ["left", "right", "top", "bottom"].includes(anchor) ? anchor : "top";
+    }
+
+    function computeDividingLineGeometry(line, ox, oy, w, h) {
+      const dir = line.direction === "vertical" || line.direction === "arbitrary" ? line.direction : "horizontal";
+      const anchor = normalizeDividerAnchor(dir, line.positionAnchor);
+      const posPct = clampFloat(line.positionPct, 0, 100, 50);
+      const lenPct = clampFloat(line.lengthPct, 1, 200, 85);
+      const thickness = Math.max(1, clampFloat(line.thickness, 1, 512, 6));
+      const angleDeg = dir === "horizontal" ? 0 : dir === "vertical" ? 90 : clampFloat(line.angle, -180, 180, 45);
+      const angleRad = (angleDeg * Math.PI) / 180;
+
+      let refDim = w;
+      if (dir === "horizontal") {
+        refDim = w;
+      } else if (dir === "vertical") {
+        refDim = h;
+      } else {
+        const cosA = Math.abs(Math.cos(angleRad));
+        const sinA = Math.abs(Math.sin(angleRad));
+        const spanX = cosA > 1e-6 ? w / cosA : Infinity;
+        const spanY = sinA > 1e-6 ? h / sinA : Infinity;
+        refDim = Math.min(spanX, spanY);
+      }
+
+      const length = Math.max(0.5, refDim * (lenPct / 100));
+      const maxRadius = Math.min(length / 2, thickness / 2);
+      const radius = Math.max(0, Math.min(clampFloat(line.cornerRadius, 0, 256, 0), maxRadius));
+
+      let cx = ox + w / 2;
+      let cy = oy + h / 2;
+      if (anchor === "top") {
+        cy = oy + h * (posPct / 100);
+      } else if (anchor === "bottom") {
+        cy = oy + h * (1 - posPct / 100);
+      } else if (anchor === "left") {
+        cx = ox + w * (posPct / 100);
+      } else if (anchor === "right") {
+        cx = ox + w * (1 - posPct / 100);
+      }
+
+      let d;
+      if (dir === "horizontal") {
+        d = roundedRectPathD(cx - length / 2, cy - thickness / 2, length, thickness, radius, radius, radius, radius);
+      } else if (dir === "vertical") {
+        d = roundedRectPathD(cx - thickness / 2, cy - length / 2, thickness, length, radius, radius, radius, radius);
+      } else {
+        d = rotatedRoundedRectPathD(cx, cy, length, thickness, radius, angleDeg);
+      }
+
+      return {
+        id: line.id,
+        color: line.color,
+        direction: dir,
+        anchor,
+        posPct,
+        lenPct,
+        angleDeg,
+        angleRad,
+        refDim,
+        length,
+        thickness,
+        radius,
+        cx,
+        cy,
+        d
+      };
     }
 
     function traceRoundedRectCanvas(ctx, x, y, w, h, tl, tr, br, bl) {
@@ -1814,14 +2299,51 @@
 
       const notices = [];
       if (state.innerTransparency && !hasCutout) {
-        notices.push(`Frame Thickness (${bw} px) fills the entire ${w} × ${h} px card — lower it below ${Math.floor(Math.min(w, h) / 2)} px to open the transparent inner window.`);
+        notices.push(`Frame Thickness (${bw} px) fills the entire ${w} × ${h} px card. Lower it below ${Math.floor(Math.min(w, h) / 2)} px to open the transparent inner window.`);
       }
       if (state.outerStrokeEnabled && rawStrokeW > Math.min(w, h)) {
         notices.push(`Outer Stroke Width (${rawStrokeW} px) was clamped to ${strokeW} px to stay within the ${w} × ${h} px canvas.`);
       }
       const extraNotice = notices.join(" ");
 
+      const dividingLineSpecs = state.dividingLines
+        .filter((line) => line.visible !== false)
+        .map((line) => computeDividingLineGeometry(line, ox, oy, w, h));
+
+      const defsLines = [];
       const bodyLines = [];
+
+      if (dividingLineSpecs.length > 0) {
+        const clipShape =
+          state.exportMode === "elements" && isUniformCorners
+            ? `      <rect x="${fmtNum(ox)}" y="${fmtNum(oy)}" width="${w}" height="${h}"${oTL > 0.01 ? ` rx="${fmtNum(oTL)}"` : ""} />`
+            : `      <path d="${outerD}" />`;
+        defsLines.push(
+          `    <clipPath id="card-divider-clip">\n${clipShape}\n    </clipPath>`
+        );
+      }
+
+      const pushDividingLinesMarkup = () => {
+        if (dividingLineSpecs.length === 0) return;
+        const dlLines = dividingLineSpecs.map((dl) => {
+          if (state.exportMode === "compact") {
+            return `    <path id="card-divider-${dl.id}" d="${dl.d}" fill="${dl.color}" />`;
+          }
+          const rxAttr = dl.radius > 0.001 ? ` rx="${fmtNum(dl.radius)}"` : "";
+          if (dl.direction === "horizontal") {
+            return `    <rect id="card-divider-${dl.id}" x="${fmtNum(dl.cx - dl.length / 2)}" y="${fmtNum(dl.cy - dl.thickness / 2)}" width="${fmtNum(dl.length)}" height="${fmtNum(dl.thickness)}"${rxAttr} fill="${dl.color}" />`;
+          }
+          if (dl.direction === "vertical") {
+            return `    <rect id="card-divider-${dl.id}" x="${fmtNum(dl.cx - dl.thickness / 2)}" y="${fmtNum(dl.cy - dl.length / 2)}" width="${fmtNum(dl.thickness)}" height="${fmtNum(dl.length)}"${rxAttr} fill="${dl.color}" />`;
+          }
+          const rotAttr = Math.abs(dl.angleDeg) > 0.001
+            ? ` transform="rotate(${fmtNum(dl.angleDeg)} ${fmtNum(dl.cx)} ${fmtNum(dl.cy)})"`
+            : "";
+          return `    <rect id="card-divider-${dl.id}" x="${fmtNum(dl.cx - dl.length / 2)}" y="${fmtNum(dl.cy - dl.thickness / 2)}" width="${fmtNum(dl.length)}" height="${fmtNum(dl.thickness)}"${rxAttr} fill="${dl.color}"${rotAttr} />`;
+        });
+        bodyLines.push(`  <g id="card-dividing-lines" clip-path="url(#card-divider-clip)">\n${dlLines.join("\n")}\n  </g>`);
+      };
+
       if (state.exportMode === "compact") {
         if (isInverted) {
           const d = hasCutout ? `${fullCanvasD} ${outerD} ${innerD}` : `${fullCanvasD} ${outerD}`;
@@ -1831,6 +2353,8 @@
         } else if (fillRectSpec) {
           bodyLines.push(`  <path id="card-mask-shape" d="${fillRectSpec.d}" fill="${color}"${opAttr} />`);
         }
+
+        pushDividingLinesMarkup();
 
         if (outerStrokeSpec) {
           bodyLines.push(
@@ -1859,16 +2383,16 @@
             outerMaskShape("#000000")
           ];
           if (hasCutout) maskParts.push(innerMaskShape("#ffffff"));
-          bodyLines.push(
-            `  <defs>\n    <mask id="card-cutout-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="${totalW}" height="${totalH}">\n${maskParts.join("\n")}\n    </mask>\n  </defs>`
+          defsLines.unshift(
+            `    <mask id="card-cutout-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="${totalW}" height="${totalH}">\n${maskParts.join("\n")}\n    </mask>`
           );
           bodyLines.push(
             `  <rect id="card-mask-shape" x="0" y="0" width="${totalW}" height="${totalH}" fill="${color}"${opAttr} mask="url(#card-cutout-mask)" />`
           );
         } else if (fillRectSpec) {
           if (hasCutout) {
-            bodyLines.push(
-              `  <defs>\n    <mask id="card-cutout-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="${totalW}" height="${totalH}">\n      <rect x="0" y="0" width="${totalW}" height="${totalH}" fill="#ffffff" />\n${innerMaskShape("#000000")}\n    </mask>\n  </defs>`
+            defsLines.unshift(
+              `    <mask id="card-cutout-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="${totalW}" height="${totalH}">\n      <rect x="0" y="0" width="${totalW}" height="${totalH}" fill="#ffffff" />\n${innerMaskShape("#000000")}\n    </mask>`
             );
           }
           const maskAttr = hasCutout ? ` mask="url(#card-cutout-mask)"` : "";
@@ -1883,6 +2407,8 @@
           }
         }
 
+        pushDividingLinesMarkup();
+
         if (outerStrokeSpec) {
           if (outerStrokeSpec.isUniform) {
             bodyLines.push(
@@ -1896,13 +2422,17 @@
         }
       }
 
+      const allBodyLines = defsLines.length
+        ? [`  <defs>\n${defsLines.join("\n")}\n  </defs>`, ...bodyLines]
+        : bodyLines;
+
       const svgOpen = `<svg xmlns="http://www.w3.org/2000/svg" width="${totalW}" height="${totalH}" viewBox="0 0 ${totalW} ${totalH}">`;
-      const svg = [svgOpen, ...bodyLines, `</svg>`].join("\n");
+      const svg = [svgOpen, ...allBodyLines, `</svg>`].join("\n");
 
       const nineSlice = computeNineSliceBorders(totalW, totalH, [oTL, oTR, oBR, oBL], hasCutout, bw, strokeW, pad);
       const guideMarkup = state.showNineSliceGuides ? buildNineSliceGuideMarkup(totalW, totalH, nineSlice) : "";
       const previewSvg = guideMarkup
-        ? [svgOpen, ...bodyLines, guideMarkup, `</svg>`].join("\n")
+        ? [svgOpen, ...allBodyLines, guideMarkup, `</svg>`].join("\n")
         : svg;
 
       return {
@@ -1918,6 +2448,7 @@
         invertMask: isInverted,
         borderWidth: bw,
         innerRect: hasCutout ? { x: ox + bw, y: oy + bw, w: iw, h: ih, radii: [iTL, iTR, iBR, iBL] } : null,
+        dividingLines: dividingLineSpecs,
         outerStroke: outerStrokeSpec,
         nineSlice,
         extraNotice
@@ -1936,7 +2467,7 @@
       if (!svgEl) return false;
       const shapeEl = svgEl.querySelector("#card-mask-shape");
       const strokeEl = svgEl.querySelector("#card-border-stroke");
-      if (!shapeEl && !strokeEl) return false;
+      if (!shapeEl && !strokeEl && state.dividingLines.length === 0) return false;
       if (shapeEl) {
         shapeEl.setAttribute("fill", state.maskColor);
         const opacity = Math.max(0.05, Math.min(1, state.maskOpacity / 100));
@@ -1948,6 +2479,10 @@
       }
       if (strokeEl) {
         strokeEl.setAttribute("stroke", state.outerStrokeColor);
+      }
+      for (const line of state.dividingLines) {
+        const dlEl = svgEl.querySelector(`#card-divider-${line.id}`);
+        if (dlEl) dlEl.setAttribute("fill", line.color);
       }
       return true;
     }
@@ -2032,7 +2567,7 @@
       const scaleSuffix = pngScale > 1.001
         ? ` • @${fmtNum(pngScale)}×: ${Math.round(L * pngScale)} / ${Math.round(R * pngScale)} / ${Math.round(T * pngScale)} / ${Math.round(B * pngScale)}`
         : "";
-      nineSliceReadout.innerHTML = `<strong>Unity 9-Slice (L/R/T/B):</strong> ${L} / ${R} / ${T} / ${B} px${scaleSuffix}`;
+      nineSliceReadout.innerHTML = `<strong>9-Slice (L/R/T/B):</strong> ${L} / ${R} / ${T} / ${B} px${scaleSuffix}`;
       nineSliceReadout.classList.add("visible");
     }
 
@@ -2052,6 +2587,7 @@
       state.currentSvgString = result.svg;
 
       svgPreviewContainer.innerHTML = result.previewSvg;
+      syncDividerSelectionOverlay({ flash: false });
       svgCodeOutput.textContent = result.svg;
 
       const bytes = new Blob([result.svg]).size;
@@ -2062,7 +2598,9 @@
       const baseKind = state.innerTransparency ? `Hollow Frame (${state.borderWidth}px)` : "Solid Mask";
       const invPrefix = state.invertMask ? "Inverted " : "";
       const strokeSuffix = state.outerStrokeEnabled ? ` + ${state.outerStrokeWidth}px Stroke` : "";
-      cardSummaryBadge.textContent = `${invPrefix}${baseKind}${strokeSuffix} • ${ratioLabel}`;
+      const divCount = state.dividingLines.filter((line) => line.visible !== false).length;
+      const divSuffix = divCount > 0 ? ` + ${divCount} Divider${divCount === 1 ? "" : "s"}` : "";
+      cardSummaryBadge.textContent = `${invPrefix}${baseKind}${strokeSuffix}${divSuffix} • ${ratioLabel}`;
 
       renderModeBadge.textContent =
         state.exportMode === "compact"
@@ -2079,6 +2617,156 @@
       }
 
       fitSvgPreviewToStage();
+      if (!_isApplyingHistory) {
+        scheduleHistoryCapture();
+      }
+    }
+
+    // =====================================================
+    // UNDO / REDO HISTORY (Ctrl+Z / Ctrl+Shift+Z)
+    // =====================================================
+    const MAX_HISTORY_STEPS = 80;
+    const _undoStack = [];
+    const _redoStack = [];
+    let _historyCurrent = null;
+    let _historyTimer = 0;
+    let _isApplyingHistory = false;
+
+    function serializeHistoryState() {
+      return JSON.stringify({
+        ratioKey: state.ratioKey,
+        width: state.width,
+        height: state.height,
+        aspectLocked: state.aspectLocked,
+        lockedRatio: state.lockedRatio,
+        cornersLinked: state.cornersLinked,
+        radius: state.radius,
+        radiusTL: state.radiusTL,
+        radiusTR: state.radiusTR,
+        radiusBR: state.radiusBR,
+        radiusBL: state.radiusBL,
+        maskColor: state.maskColor,
+        maskOpacity: state.maskOpacity,
+        innerTransparency: state.innerTransparency,
+        borderWidth: state.borderWidth,
+        invertMask: state.invertMask,
+        outerStrokeEnabled: state.outerStrokeEnabled,
+        outerStrokeWidth: state.outerStrokeWidth,
+        outerStrokeColor: state.outerStrokeColor,
+        outerStrokeColorIsDefault: state.outerStrokeColorIsDefault,
+        dividingLines: state.dividingLines.map((l) => ({ ...l })),
+        selectedDividingLineIds: [...state.selectedDividingLineIds],
+        dividerSelectionAnchorId: state.dividerSelectionAnchorId,
+        padding: state.padding,
+        exportMode: state.exportMode,
+        pngScale: state.pngScale,
+        nineSliceMode: state.nineSliceMode
+      });
+    }
+
+    function applyHistorySnapshot(json) {
+      let snap;
+      try { snap = JSON.parse(json); } catch (_) { return; }
+      _isApplyingHistory = true;
+      try {
+        state.ratioKey = snap.ratioKey || "";
+        state.width = snap.width;
+        state.height = snap.height;
+        state.aspectLocked = Boolean(snap.aspectLocked);
+        state.lockedRatio = snap.lockedRatio || (snap.width / snap.height);
+        state.cornersLinked = Boolean(snap.cornersLinked);
+        state.radius = snap.radius;
+        state.radiusTL = snap.radiusTL;
+        state.radiusTR = snap.radiusTR;
+        state.radiusBR = snap.radiusBR;
+        state.radiusBL = snap.radiusBL;
+        state.maskColor = snap.maskColor;
+        state.maskOpacity = snap.maskOpacity;
+        state.innerTransparency = Boolean(snap.innerTransparency);
+        state.borderWidth = snap.borderWidth;
+        state.invertMask = Boolean(snap.invertMask);
+        state.outerStrokeEnabled = Boolean(snap.outerStrokeEnabled);
+        state.outerStrokeWidth = snap.outerStrokeWidth;
+        state.outerStrokeColor = snap.outerStrokeColor;
+        state.outerStrokeColorIsDefault = Boolean(snap.outerStrokeColorIsDefault);
+        state.dividingLines = Array.isArray(snap.dividingLines) ? snap.dividingLines.map((l) => ({ ...l })) : [];
+        state.selectedDividingLineIds = new Set(Array.isArray(snap.selectedDividingLineIds) ? snap.selectedDividingLineIds : []);
+        state.dividerSelectionAnchorId = snap.dividerSelectionAnchorId ?? null;
+        for (const l of state.dividingLines) {
+          if (Number.isFinite(l.id) && l.id >= _nextDividingLineId) {
+            _nextDividingLineId = l.id + 1;
+          }
+        }
+        state.padding = snap.padding;
+        state.exportMode = snap.exportMode || "compact";
+        state.pngScale = snap.pngScale || 1;
+        state.nineSliceMode = Boolean(snap.nineSliceMode);
+
+        renderDividingLinesList();
+        syncAllInputsFromState();
+        updateSvg();
+      } finally {
+        _isApplyingHistory = false;
+      }
+    }
+
+    function commitHistorySnapshot() {
+      if (_isApplyingHistory || _historyCurrent === null) return;
+      const next = serializeHistoryState();
+      if (next === _historyCurrent) return;
+      _undoStack.push(_historyCurrent);
+      if (_undoStack.length > MAX_HISTORY_STEPS) _undoStack.shift();
+      _historyCurrent = next;
+      _redoStack.length = 0;
+    }
+
+    function scheduleHistoryCapture() {
+      if (_isApplyingHistory || _historyCurrent === null) return;
+      clearTimeout(_historyTimer);
+      _historyTimer = setTimeout(() => {
+        _historyTimer = 0;
+        commitHistorySnapshot();
+      }, 240);
+    }
+
+    function flushHistoryCapture() {
+      if (_historyTimer) {
+        clearTimeout(_historyTimer);
+        _historyTimer = 0;
+      }
+      commitHistorySnapshot();
+    }
+
+    function initHistoryBaseline() {
+      clearTimeout(_historyTimer);
+      _historyTimer = 0;
+      _undoStack.length = 0;
+      _redoStack.length = 0;
+      _historyCurrent = serializeHistoryState();
+    }
+
+    function undoHistory() {
+      flushPendingColorCommit();
+      flushHistoryCapture();
+      if (!_undoStack.length) return false;
+      const prev = _undoStack.pop();
+      _redoStack.push(_historyCurrent);
+      _historyCurrent = prev;
+      applyHistorySnapshot(prev);
+      showToast("Undo");
+      return true;
+    }
+
+    function redoHistory() {
+      flushPendingColorCommit();
+      flushHistoryCapture();
+      if (!_redoStack.length) return false;
+      const next = _redoStack.pop();
+      _undoStack.push(_historyCurrent);
+      _historyCurrent = next;
+      applyHistorySnapshot(next);
+      showToast("Redo");
+      return true;
     }
 
     // =====================================================
@@ -2151,6 +2839,34 @@
         ctx.restore();
       }
 
+      if (result.dividingLines && result.dividingLines.length > 0) {
+        ctx.save();
+        ctx.scale(scale, scale);
+        const cr = result.cardRect;
+        traceRoundedRectCanvas(ctx, cr.x, cr.y, cr.w, cr.h, oTL, oTR, oBR, oBL);
+        ctx.clip();
+        for (const dl of result.dividingLines) {
+          ctx.save();
+          ctx.translate(dl.cx, dl.cy);
+          if (Math.abs(dl.angleRad) > 1e-6) ctx.rotate(dl.angleRad);
+          ctx.fillStyle = dl.color;
+          traceRoundedRectCanvas(
+            ctx,
+            -dl.length / 2,
+            -dl.thickness / 2,
+            dl.length,
+            dl.thickness,
+            dl.radius,
+            dl.radius,
+            dl.radius,
+            dl.radius
+          );
+          ctx.fill();
+          ctx.restore();
+        }
+        ctx.restore();
+      }
+
       if (result.outerStroke) {
         const os = result.outerStroke;
         ctx.save();
@@ -2173,10 +2889,12 @@
       const invTag = state.invertMask ? "inv-" : "";
       const shapeTag = state.innerTransparency ? `frame-b${state.borderWidth}` : "mask";
       const strokeTag = state.outerStrokeEnabled ? `_s${state.outerStrokeWidth}` : "";
+      const visibleDivCount = state.dividingLines.filter((line) => line.visible !== false).length;
+      const divTag = visibleDivCount > 0 ? `_d${visibleDivCount}` : "";
       const padTag = state.padding > 0 ? `_p${state.padding}` : "";
       const rTag = state.cornersLinked ? `r${state.radius}` : `r${state.radiusTL}-${state.radiusTR}-${state.radiusBR}-${state.radiusBL}`;
       const scaleTag = ext === "png" && state.pngScale > 1 ? `_${state.pngScale}x` : "";
-      return `card_${invTag}${shapeTag}_${w}x${h}_${rTag}${strokeTag}${padTag}_${colorTag}${scaleTag}.${ext}`;
+      return `card_${invTag}${shapeTag}_${w}x${h}_${rTag}${strokeTag}${divTag}${padTag}_${colorTag}${scaleTag}.${ext}`;
     }
 
     downloadPngBtn.addEventListener("click", async () => {
@@ -2202,7 +2920,7 @@
         showToast(`Exported ${a.download}`);
       } catch (err) {
         console.error("PNG export error:", err);
-        showToast("PNG export failed — see console for details.");
+        showToast("PNG export failed. See console for details.");
       } finally {
         downloadPngBtn.disabled = false;
         downloadPngBtn.textContent = origText;
@@ -2229,7 +2947,7 @@
         await navigator.clipboard.writeText(state.currentSvgString);
         showToast("SVG code copied to clipboard!");
       } catch (_) {
-        showToast("Could not copy automatically — select from the SVG code box below.");
+        showToast("Could not copy automatically. Select from the SVG code box below.");
       }
     });
 
@@ -2339,6 +3057,7 @@
 
       nineSliceModeInput.checked = state.nineSliceMode;
       syncSliderBounds();
+      refreshDividingLineReadouts();
     }
 
     function applyRatioPreset(key) {
@@ -2607,6 +3326,800 @@
       flushPendingColorCommit();
     });
 
+    // =====================================================
+    // DIVIDING LINES LIST UI, MULTI-SELECT & HIGHLIGHT OVERLAY
+    // =====================================================
+    let _dividerHighlightTimer = 0;
+
+    function clearDividerHighlightFlashTimer() {
+      if (_dividerHighlightTimer) {
+        clearTimeout(_dividerHighlightTimer);
+        _dividerHighlightTimer = 0;
+      }
+    }
+
+    function createDefaultDividingLine() {
+      const idx = state.dividingLines.length;
+      const id = _nextDividingLineId++;
+      const posPct = DIVIDER_DEFAULT_POSITIONS[idx % DIVIDER_DEFAULT_POSITIONS.length];
+      return {
+        id,
+        name: `Line ${id}`,
+        visible: true,
+        color: getDefaultOuterStrokeColor(state.maskColor),
+        direction: "horizontal",
+        angle: 45,
+        lengthPct: 85,
+        positionAnchor: "top",
+        positionPct: posPct,
+        thickness: 6,
+        cornerRadius: 3
+      };
+    }
+
+    function getSelectedDividingLines() {
+      if (!state.selectedDividingLineIds.size) return [];
+      return state.dividingLines.filter((item) => state.selectedDividingLineIds.has(item.id));
+    }
+
+    function buildDividerSelectionOverlayEl(selectedLines, result, isFlash) {
+      const svgNS = "http://www.w3.org/2000/svg";
+      const g = document.createElementNS(svgNS, "g");
+      g.setAttribute("id", "preview-divider-selection");
+      g.setAttribute("class", `divider-sel-overlay${isFlash ? " is-flash" : ""}`);
+      g.setAttribute("fill", "none");
+      g.setAttribute("pointer-events", "none");
+
+      const { x: ox, y: oy, w, h } = result.cardRect;
+      const minDim = Math.min(w, h);
+      const padBox = Math.max(3, minDim * 0.015);
+      const sw = Math.max(1.5, minDim * 0.006);
+      const dash = `${fmtNum(sw * 3.2)} ${fmtNum(sw * 2)}`;
+      const accent = state.themeColor || DEFAULT_THEME_COLOR;
+
+      for (const line of selectedLines) {
+        const dl = computeDividingLineGeometry(line, ox, oy, w, h);
+        const boxW = dl.length + padBox * 2;
+        const boxH = dl.thickness + padBox * 2;
+        const boxR = Math.min(boxW / 2, boxH / 2, dl.radius + padBox * 0.65);
+        const x = dl.cx - boxW / 2;
+        const y = dl.cy - boxH / 2;
+        const isHidden = line.visible === false;
+
+        const itemG = document.createElementNS(svgNS, "g");
+        itemG.setAttribute("data-highlight-divider-id", String(line.id));
+        if (Math.abs(dl.angleDeg) > 0.001) {
+          itemG.setAttribute("transform", `rotate(${fmtNum(dl.angleDeg)} ${fmtNum(dl.cx)} ${fmtNum(dl.cy)})`);
+        }
+
+        const box = document.createElementNS(svgNS, "rect");
+        box.setAttribute("x", fmtNum(x));
+        box.setAttribute("y", fmtNum(y));
+        box.setAttribute("width", fmtNum(boxW));
+        box.setAttribute("height", fmtNum(boxH));
+        if (boxR > 0.01) box.setAttribute("rx", fmtNum(boxR));
+        box.setAttribute("fill", accent);
+        box.setAttribute("fill-opacity", isHidden ? "0.06" : "0.14");
+        box.setAttribute("stroke", accent);
+        box.setAttribute("stroke-width", fmtNum(sw));
+        if (isHidden) box.setAttribute("stroke-dasharray", dash);
+
+        itemG.appendChild(box);
+        g.appendChild(itemG);
+      }
+
+      return g;
+    }
+
+    function syncDividerSelectionOverlay({ flash = false } = {}) {
+      const svgEl = svgPreviewContainer.querySelector("svg");
+      if (!svgEl || !state.lastRenderResult) return;
+
+      const existing = svgEl.querySelector("#preview-divider-selection");
+      if (existing) existing.remove();
+
+      const selLines = getSelectedDividingLines();
+      if (!selLines.length) {
+        clearDividerHighlightFlashTimer();
+        return;
+      }
+
+      if (state.alwaysShowDividerHighlight) {
+        clearDividerHighlightFlashTimer();
+        svgEl.appendChild(buildDividerSelectionOverlayEl(selLines, state.lastRenderResult, false));
+        return;
+      }
+
+      if (flash) {
+        clearDividerHighlightFlashTimer();
+        svgEl.appendChild(buildDividerSelectionOverlayEl(selLines, state.lastRenderResult, true));
+        _dividerHighlightTimer = setTimeout(() => {
+          _dividerHighlightTimer = 0;
+          const curSvg = svgPreviewContainer.querySelector("svg");
+          const curOverlay = curSvg && curSvg.querySelector("#preview-divider-selection");
+          if (curOverlay && !state.alwaysShowDividerHighlight) {
+            curOverlay.remove();
+          }
+        }, 1150);
+      }
+    }
+
+    function formatDividerSummary(line) {
+      const dirLabel =
+        line.direction === "horizontal"
+          ? "Horiz"
+          : line.direction === "vertical"
+            ? "Vert"
+            : `${fmtNum(line.angle)}°`;
+      const anchorLabel = DIVIDER_ANCHOR_LABELS[line.positionAnchor] || "Top";
+      return `${dirLabel} · ${anchorLabel} ${fmtNum(line.positionPct)}%`;
+    }
+
+    function getDividerLengthDimensionName(direction) {
+      if (direction === "horizontal") return "Width";
+      if (direction === "vertical") return "Height";
+      return "Span";
+    }
+
+    function syncSelectedDividerRowsInList(lines) {
+      for (const line of lines) {
+        const row = dividingLinesList.querySelector(`.divider-item[data-divider-id="${line.id}"]`);
+        if (!row) continue;
+        const dot = row.querySelector(".divider-color-dot");
+        if (dot) dot.style.background = line.color;
+        const summary = row.querySelector(".divider-summary");
+        if (summary) summary.textContent = formatDividerSummary(line);
+      }
+    }
+
+    function syncDividerInspector() {
+      const totalLines = state.dividingLines.length;
+      const selList = getSelectedDividingLines();
+      const isMulti = selList.length > 1;
+
+      duplicateDividingLineBtn.style.display = totalLines > 0 ? "" : "none";
+      duplicateDividingLineBtn.disabled = selList.length === 0;
+      duplicateDividingLineBtn.textContent = isMulti ? `Duplicate (${selList.length})` : "Duplicate";
+      duplicateDividingLineBtn.title = isMulti
+        ? `Duplicate ${selList.length} selected dividing lines (Ctrl+D)`
+        : "Duplicate the selected dividing line (Ctrl+D)";
+
+      alwaysHighlightDividerCheckbox.checked = state.alwaysShowDividerHighlight;
+
+      if (!selList.length) {
+        dividerInspectorWrap.style.display = "none";
+        dividerInspectorEmpty.style.display = totalLines > 0 ? "block" : "none";
+        return;
+      }
+
+      dividerInspectorEmpty.style.display = "none";
+      dividerInspectorWrap.style.display = "flex";
+
+      for (const item of selList) {
+        item.positionAnchor = normalizeDividerAnchor(item.direction, item.positionAnchor);
+      }
+
+      const primary = selList[selList.length - 1];
+      const primaryGeom = computeDividingLineGeometry(primary, 0, 0, Math.max(10, state.width), Math.max(10, state.height));
+
+      const allSame = (fn) => selList.every((item) => fn(item) === fn(primary));
+      const sameDir = allSame((item) => item.direction);
+      const sameColor = allSame((item) => item.color.toUpperCase());
+      const sameLen = allSame((item) => item.lengthPct);
+      const sameAnchor = allSame((item) => item.positionAnchor);
+      const samePos = allSame((item) => item.positionPct);
+      const sameThick = allSame((item) => item.thickness);
+      const sameRad = allSame((item) => item.cornerRadius);
+
+      selectedDividerTitle.textContent = isMulti
+        ? `Selected · ${selList.length} Lines`
+        : `Selected · ${primary.name}`;
+      selectedDividerSummary.textContent = isMulti
+        ? (sameDir
+          ? `All ${primary.direction === "horizontal" ? "Horiz" : primary.direction === "vertical" ? "Vert" : "Arbitrary"}`
+          : "Mixed")
+        : formatDividerSummary(primary);
+
+      dividerDirectionSegmented.querySelectorAll("button").forEach((btn) => {
+        btn.classList.toggle("active", sameDir && btn.dataset.dir === primary.direction);
+      });
+
+      const arbLines = selList.filter((item) => item.direction === "arbitrary");
+      const hasArb = arbLines.length > 0;
+      dividerAngleGroup.style.display = hasArb ? "flex" : "none";
+      if (hasArb) {
+        const arbPrimary = arbLines[arbLines.length - 1];
+        const sameAngle = arbLines.every((item) => item.angle === arbPrimary.angle);
+        dividerAngleVal.textContent = sameAngle ? `${fmtNum(arbPrimary.angle)}°` : "Mixed";
+        if (document.activeElement !== dividerAngleInput) dividerAngleInput.value = String(arbPrimary.angle);
+        dividerAngleSlider.value = String(arbPrimary.angle);
+      }
+
+      const upperColor = primary.color.toUpperCase();
+      dividerColorVal.textContent = sameColor ? upperColor : "Mixed";
+      dividerColorInput.value = upperColor.toLowerCase();
+      if (document.activeElement !== dividerColorText) dividerColorText.value = upperColor;
+
+      dividerLengthLabel.textContent = sameDir
+        ? `Length (% of ${getDividerLengthDimensionName(primary.direction)})`
+        : "Length (% of Dimension)";
+      dividerLengthVal.textContent = isMulti
+        ? (sameLen ? `${fmtNum(primary.lengthPct)}%` : "Mixed")
+        : `${fmtNum(primary.lengthPct)}% (${fmtNum(primaryGeom.length)} px)`;
+      if (document.activeElement !== dividerLengthInput) dividerLengthInput.value = String(primary.lengthPct);
+      dividerLengthSlider.value = String(Math.min(100, primary.lengthPct));
+
+      // Anchor dropdown: filtered when all selected lines share a direction; all 4 when arbitrary or mixed
+      const anchorMode = sameDir ? primary.direction : "arbitrary";
+      const allowed = DIVIDER_ANCHOR_OPTIONS[anchorMode];
+      const existingVals = Array.from(dividerAnchorSelect.options).map((o) => o.value).join(",");
+      const targetVals = allowed.map((o) => o.value).join(",");
+      if (existingVals !== targetVals) {
+        dividerAnchorSelect.textContent = "";
+        for (const opt of allowed) {
+          const optEl = document.createElement("option");
+          optEl.value = opt.value;
+          optEl.textContent = opt.label;
+          dividerAnchorSelect.appendChild(optEl);
+        }
+      }
+      dividerAnchorSelect.value = primary.positionAnchor;
+      if (isMulti && (!sameAnchor || !samePos)) {
+        dividerPosVal.textContent = sameAnchor
+          ? `${DIVIDER_ANCHOR_LABELS[primary.positionAnchor]} · Mixed`
+          : "Mixed";
+      } else {
+        dividerPosVal.textContent = `${DIVIDER_ANCHOR_LABELS[primary.positionAnchor]} ${fmtNum(primary.positionPct)}%`;
+      }
+      if (document.activeElement !== dividerPosInput) dividerPosInput.value = String(primary.positionPct);
+      dividerPosSlider.value = String(primary.positionPct);
+
+      dividerThicknessVal.textContent = sameThick ? `${fmtNum(primary.thickness)} px` : "Mixed";
+      if (document.activeElement !== dividerThicknessInput) dividerThicknessInput.value = String(primary.thickness);
+      dividerThicknessSlider.value = String(Math.min(60, primary.thickness));
+
+      const maxThick = Math.max(...selList.map((item) => item.thickness));
+      const maxR = Math.max(0.5, Number((maxThick / 2).toFixed(2)));
+      dividerRadiusSlider.max = String(maxR);
+      dividerRadiusSlider.value = String(Math.min(primary.cornerRadius, maxR));
+      if (document.activeElement !== dividerRadiusInput) dividerRadiusInput.value = String(primary.cornerRadius);
+      const isPill = !isMulti && primary.cornerRadius >= primary.thickness / 2 - 0.01;
+      dividerRadiusVal.textContent = sameRad
+        ? `${fmtNum(isMulti ? primary.cornerRadius : primaryGeom.radius)} px`
+        : "Mixed";
+      dividerRadiusVal.title = isPill ? "Fully rounded pill ends" : "End corner radius";
+
+      syncSelectedDividerRowsInList(selList);
+    }
+
+    function refreshDividingLineReadouts() {
+      const count = state.dividingLines.length;
+      dividingLinesCountVal.textContent = `${count} ${count === 1 ? "line" : "lines"}`;
+      syncDividerInspector();
+    }
+
+    function setDividerSelection(ids, { anchorId, flash = true } = {}) {
+      const validIds = new Set(state.dividingLines.map((item) => item.id));
+      const next = new Set();
+      for (const id of ids) {
+        if (validIds.has(id)) next.add(id);
+      }
+      state.selectedDividingLineIds = next;
+      if (anchorId !== undefined) {
+        state.dividerSelectionAnchorId = anchorId && next.has(anchorId) ? anchorId : null;
+      } else if (state.dividerSelectionAnchorId && !next.has(state.dividerSelectionAnchorId)) {
+        const last = [...next].pop() || null;
+        state.dividerSelectionAnchorId = last;
+      }
+      renderDividingLinesList();
+      syncDividerSelectionOverlay({ flash: flash && next.size > 0 });
+    }
+
+    function selectDividingLine(id) {
+      if (id == null) {
+        setDividerSelection([], { anchorId: null, flash: false });
+      } else {
+        setDividerSelection([id], { anchorId: id, flash: true });
+      }
+    }
+
+    function toggleDividingLineSelection(id) {
+      if (id == null) return;
+      const next = new Set(state.selectedDividingLineIds);
+      if (next.has(id)) {
+        next.delete(id);
+      } else {
+        next.add(id);
+      }
+      setDividerSelection(next, {
+        anchorId: next.has(id) ? id : undefined,
+        flash: next.size > 0
+      });
+    }
+
+    function selectDividingLineRange(targetId) {
+      if (targetId == null) return;
+      // Display order in sidebar is reversed (topmost painted line first)
+      const displayIds = [...state.dividingLines].reverse().map((l) => l.id);
+      const anchor = state.dividerSelectionAnchorId && displayIds.includes(state.dividerSelectionAnchorId)
+        ? state.dividerSelectionAnchorId
+        : targetId;
+      const aIdx = displayIds.indexOf(anchor);
+      const tIdx = displayIds.indexOf(targetId);
+      if (aIdx < 0 || tIdx < 0) {
+        selectDividingLine(targetId);
+        return;
+      }
+      const lo = Math.min(aIdx, tIdx);
+      const hi = Math.max(aIdx, tIdx);
+      setDividerSelection(displayIds.slice(lo, hi + 1), { anchorId: anchor, flash: true });
+    }
+
+    function moveDividingLineOrder(id, delta) {
+      const idx = state.dividingLines.findIndex((item) => item.id === id);
+      if (idx === -1) return;
+      const targetIdx = idx + delta;
+      if (targetIdx < 0 || targetIdx >= state.dividingLines.length) return;
+      const [moved] = state.dividingLines.splice(idx, 1);
+      state.dividingLines.splice(targetIdx, 0, moved);
+      renderDividingLinesList();
+      updateSvg();
+    }
+
+    function moveSelectedDividingLinesOrder(delta) {
+      const sel = state.selectedDividingLineIds;
+      const arr = state.dividingLines;
+      if (!sel.size || arr.length < 2) return;
+      let changed = false;
+      if (delta > 0) {
+        // Move up in list (higher index / painted more in front)
+        for (let i = arr.length - 2; i >= 0; i--) {
+          if (sel.has(arr[i].id) && !sel.has(arr[i + 1].id)) {
+            [arr[i], arr[i + 1]] = [arr[i + 1], arr[i]];
+            changed = true;
+          }
+        }
+      } else if (delta < 0) {
+        // Move down in list (lower index / painted further behind)
+        for (let i = 1; i < arr.length; i++) {
+          if (sel.has(arr[i].id) && !sel.has(arr[i - 1].id)) {
+            [arr[i], arr[i - 1]] = [arr[i - 1], arr[i]];
+            changed = true;
+          }
+        }
+      }
+      if (!changed) return;
+      renderDividingLinesList();
+      updateSvg();
+    }
+
+    function deleteDividingLine(id) {
+      const idx = state.dividingLines.findIndex((item) => item.id === id);
+      if (idx === -1) return;
+      state.dividingLines.splice(idx, 1);
+      state.selectedDividingLineIds.delete(id);
+      if (state.dividerSelectionAnchorId === id) {
+        state.dividerSelectionAnchorId = null;
+      }
+      if (state.selectedDividingLineIds.size === 0 && state.dividingLines.length > 0) {
+        const fallback = state.dividingLines[Math.min(idx, state.dividingLines.length - 1)];
+        state.selectedDividingLineIds.add(fallback.id);
+        state.dividerSelectionAnchorId = fallback.id;
+      }
+      renderDividingLinesList();
+      updateSvg();
+    }
+
+    function deleteSelectedDividingLines() {
+      const selList = getSelectedDividingLines();
+      if (!selList.length) return;
+      if (selList.length === 1) {
+        deleteDividingLine(selList[0].id);
+        return;
+      }
+      const firstIdx = state.dividingLines.findIndex((item) => state.selectedDividingLineIds.has(item.id));
+      state.dividingLines = state.dividingLines.filter((item) => !state.selectedDividingLineIds.has(item.id));
+      state.selectedDividingLineIds.clear();
+      state.dividerSelectionAnchorId = null;
+      if (state.dividingLines.length > 0) {
+        const fallback = state.dividingLines[Math.min(firstIdx, state.dividingLines.length - 1)];
+        state.selectedDividingLineIds.add(fallback.id);
+        state.dividerSelectionAnchorId = fallback.id;
+      }
+      renderDividingLinesList();
+      updateSvg();
+    }
+
+    function selectAllDividingLines() {
+      if (!state.dividingLines.length) return;
+      const allIds = state.dividingLines.map((l) => l.id);
+      setDividerSelection(allIds, { anchorId: allIds[allIds.length - 1], flash: true });
+    }
+
+    function copySelectedDividingLines() {
+      const selList = getSelectedDividingLines();
+      if (!selList.length) return false;
+      const snapshot = selList.map((line) => ({
+        visible: line.visible !== false,
+        color: line.color,
+        direction: line.direction,
+        angle: line.angle,
+        lengthPct: line.lengthPct,
+        positionAnchor: line.positionAnchor,
+        positionPct: line.positionPct,
+        thickness: line.thickness,
+        cornerRadius: line.cornerRadius
+      }));
+      state.dividingLineClipboard = snapshot;
+      state.dividingLinePasteCount = 0;
+      try {
+        safeStorageSet(STORAGE_KEYS.DIVIDER_CLIPBOARD, JSON.stringify(snapshot));
+      } catch (_) {}
+      showToast(
+        selList.length === 1
+          ? `Copied "${selList[0].name}"`
+          : `Copied ${selList.length} dividing lines`
+      );
+      return true;
+    }
+
+    function getDividingLineClipboardItems() {
+      if (state.dividingLineClipboard.length > 0) {
+        return state.dividingLineClipboard;
+      }
+      const raw = safeStorageGet(STORAGE_KEYS.DIVIDER_CLIPBOARD);
+      if (!raw) return [];
+      try {
+        const parsed = JSON.parse(raw);
+        if (!Array.isArray(parsed)) return [];
+        return parsed.filter((item) => item && typeof item === "object");
+      } catch (_) {
+        return [];
+      }
+    }
+
+    function pasteDividingLines() {
+      const items = getDividingLineClipboardItems();
+      if (!items.length) return false;
+
+      state.dividingLinePasteCount += 1;
+      const stepOffset = 10 * state.dividingLinePasteCount;
+      const newClones = [];
+
+      for (const src of items) {
+        const id = _nextDividingLineId++;
+        const dir = src.direction === "vertical" || src.direction === "arbitrary" ? src.direction : "horizontal";
+        const basePos = clampFloat(src.positionPct, 0, 100, 50);
+        const nextPos = basePos <= 50
+          ? Math.min(100, basePos + stepOffset)
+          : Math.max(0, basePos - stepOffset);
+        newClones.push({
+          id,
+          name: `Line ${id}`,
+          visible: src.visible !== false,
+          color: normalizeHex(src.color) || getDefaultOuterStrokeColor(state.maskColor),
+          direction: dir,
+          angle: clampFloat(src.angle, -180, 180, 45),
+          lengthPct: clampFloat(src.lengthPct, 1, 200, 85),
+          positionAnchor: normalizeDividerAnchor(dir, src.positionAnchor),
+          positionPct: nextPos,
+          thickness: clampFloat(src.thickness, 1, 512, 6),
+          cornerRadius: clampFloat(src.cornerRadius, 0, 256, 3)
+        });
+      }
+
+      const selList = getSelectedDividingLines();
+      const insertIdx = selList.length
+        ? state.dividingLines.findIndex((item) => item.id === selList[selList.length - 1].id) + 1
+        : state.dividingLines.length;
+      state.dividingLines.splice(insertIdx, 0, ...newClones);
+      state.selectedDividingLineIds = new Set(newClones.map((c) => c.id));
+      state.dividerSelectionAnchorId = newClones[newClones.length - 1].id;
+
+      renderDividingLinesList();
+      updateSvg();
+      syncDividerSelectionOverlay({ flash: true });
+      showToast(
+        newClones.length === 1
+          ? `Pasted "${newClones[0].name}"`
+          : `Pasted ${newClones.length} dividing lines`
+      );
+      return true;
+    }
+
+    function duplicateSelectedDividingLines() {
+      const selList = getSelectedDividingLines();
+      if (!selList.length) return;
+
+      const newClones = [];
+      for (const src of selList) {
+        const id = _nextDividingLineId++;
+        const nextPos = src.positionPct <= 50
+          ? Math.min(100, src.positionPct + 10)
+          : Math.max(0, src.positionPct - 10);
+        newClones.push({
+          ...src,
+          id,
+          name: `Line ${id}`,
+          positionPct: nextPos
+        });
+      }
+
+      const lastSrcIdx = state.dividingLines.findIndex((item) => item.id === selList[selList.length - 1].id);
+      state.dividingLines.splice(lastSrcIdx + 1, 0, ...newClones);
+      state.selectedDividingLineIds = new Set(newClones.map((c) => c.id));
+      state.dividerSelectionAnchorId = newClones[newClones.length - 1].id;
+
+      renderDividingLinesList();
+      updateSvg();
+      syncDividerSelectionOverlay({ flash: true });
+    }
+
+    function renderDividingLinesList() {
+      const count = state.dividingLines.length;
+      dividingLinesCountVal.textContent = `${count} ${count === 1 ? "line" : "lines"}`;
+
+      // Prune any stale IDs from selection set
+      if (count === 0) {
+        state.selectedDividingLineIds.clear();
+        state.dividerSelectionAnchorId = null;
+      } else {
+        const validIds = new Set(state.dividingLines.map((l) => l.id));
+        for (const id of [...state.selectedDividingLineIds]) {
+          if (!validIds.has(id)) state.selectedDividingLineIds.delete(id);
+        }
+        if (state.dividerSelectionAnchorId && !validIds.has(state.dividerSelectionAnchorId)) {
+          state.dividerSelectionAnchorId = null;
+        }
+      }
+
+      dividingLinesList.textContent = "";
+      if (count === 0) {
+        const emptyEl = document.createElement("div");
+        emptyEl.className = "divider-empty";
+        emptyEl.textContent = "No dividing lines yet. Click + Add Line to split your card.";
+        dividingLinesList.appendChild(emptyEl);
+        syncDividerInspector();
+        return;
+      }
+
+      // Render topmost painted line first (matches Merge Vector layer order)
+      for (let i = state.dividingLines.length - 1; i >= 0; i--) {
+        const line = state.dividingLines[i];
+        line.positionAnchor = normalizeDividerAnchor(line.direction, line.positionAnchor);
+        const isSelected = state.selectedDividingLineIds.has(line.id);
+
+        const row = document.createElement("div");
+        row.className = "divider-item" + (isSelected ? " active" : "") + (line.visible === false ? " is-hidden" : "");
+        row.dataset.dividerId = String(line.id);
+        row.title = "Click to select • Shift/Ctrl+click or Ctrl+A to multi-select • Ctrl+C/V/D • ↑/↓ or ←/→ to move in list • Del/Backspace to delete";
+
+        const nameWrap = document.createElement("div");
+        nameWrap.className = "divider-name-wrap";
+
+        const dot = document.createElement("span");
+        dot.className = "divider-color-dot";
+        dot.style.background = line.color;
+
+        const nameSpan = document.createElement("span");
+        nameSpan.className = "divider-name";
+        nameSpan.textContent = line.name;
+
+        const summarySpan = document.createElement("span");
+        summarySpan.className = "divider-summary";
+        summarySpan.textContent = formatDividerSummary(line);
+
+        nameWrap.append(dot, nameSpan, summarySpan);
+
+        const actions = document.createElement("div");
+        actions.className = "divider-actions";
+
+        const upBtn = document.createElement("button");
+        upBtn.type = "button";
+        upBtn.className = "divider-icon-btn";
+        upBtn.textContent = "↑";
+        upBtn.title = "Move up in list / bring forward (↑ or ← Arrow)";
+        upBtn.setAttribute("aria-label", `Bring ${line.name} forward`);
+        upBtn.disabled = i === state.dividingLines.length - 1;
+        upBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          moveDividingLineOrder(line.id, 1);
+        });
+
+        const downBtn = document.createElement("button");
+        downBtn.type = "button";
+        downBtn.className = "divider-icon-btn";
+        downBtn.textContent = "↓";
+        downBtn.title = "Move down in list / send backward (↓ or → Arrow)";
+        downBtn.setAttribute("aria-label", `Send ${line.name} backward`);
+        downBtn.disabled = i === 0;
+        downBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          moveDividingLineOrder(line.id, -1);
+        });
+
+        const visBtn = document.createElement("button");
+        visBtn.type = "button";
+        visBtn.className = "divider-icon-btn";
+        visBtn.textContent = line.visible !== false ? "👁" : "⊘";
+        visBtn.title = line.visible !== false ? "Hide dividing line" : "Show dividing line";
+        visBtn.setAttribute("aria-label", line.visible !== false ? `Hide ${line.name}` : `Show ${line.name}`);
+        visBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          line.visible = line.visible === false;
+          renderDividingLinesList();
+          updateSvg();
+        });
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "divider-icon-btn danger";
+        delBtn.textContent = "×";
+        delBtn.title = "Delete dividing line (Delete or Backspace)";
+        delBtn.setAttribute("aria-label", `Delete ${line.name}`);
+        delBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          deleteDividingLine(line.id);
+        });
+
+        actions.append(upBtn, downBtn, visBtn, delBtn);
+        row.append(nameWrap, actions);
+        row.addEventListener("click", (e) => {
+          blurFocusedControl();
+          if (e.shiftKey) {
+            selectDividingLineRange(line.id);
+          } else if (e.ctrlKey || e.metaKey) {
+            toggleDividingLineSelection(line.id);
+          } else {
+            selectDividingLine(line.id);
+          }
+        });
+        dividingLinesList.appendChild(row);
+      }
+
+      syncDividerInspector();
+    }
+
+    addDividingLineBtn.addEventListener("click", () => {
+      const line = createDefaultDividingLine();
+      state.dividingLines.push(line);
+      state.selectedDividingLineIds = new Set([line.id]);
+      state.dividerSelectionAnchorId = line.id;
+      renderDividingLinesList();
+      updateSvg();
+      syncDividerSelectionOverlay({ flash: true });
+    });
+
+    duplicateDividingLineBtn.addEventListener("click", () => duplicateSelectedDividingLines());
+
+    alwaysHighlightDividerCheckbox.addEventListener("change", () => {
+      state.alwaysShowDividerHighlight = alwaysHighlightDividerCheckbox.checked;
+      safeStorageSet(STORAGE_KEYS.ALWAYS_HIGHLIGHT_DIVIDER, state.alwaysShowDividerHighlight ? "1" : "0");
+      syncDividerSelectionOverlay({ flash: false });
+    });
+
+    // Selected Dividing Line(s) Inspector bindings (applies to all selected lines)
+    dividerDirectionSegmented.querySelectorAll("button").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const selList = getSelectedDividingLines();
+        if (!selList.length) return;
+        const targetDir = btn.dataset.dir;
+        for (const line of selList) {
+          line.direction = targetDir;
+          line.positionAnchor = normalizeDividerAnchor(targetDir, line.positionAnchor);
+        }
+        syncDividerInspector();
+        updateSvg();
+      });
+    });
+
+    const setSelectedDividerAngle = (raw) => {
+      const selList = getSelectedDividingLines();
+      if (!selList.length) return;
+      const val = clampFloat(raw, -180, 180, selList[selList.length - 1].angle);
+      for (const line of selList) {
+        line.angle = val;
+      }
+      syncDividerInspector();
+      updateSvg();
+    };
+    dividerAngleInput.addEventListener("input", () => setSelectedDividerAngle(dividerAngleInput.value));
+    dividerAngleSlider.addEventListener("input", () => setSelectedDividerAngle(dividerAngleSlider.value));
+
+    const setSelectedDividerColor = (rawHex, live) => {
+      const selList = getSelectedDividingLines();
+      if (!selList.length) return;
+      const norm = normalizeHex(rawHex);
+      if (!norm) return;
+      for (const line of selList) {
+        line.color = norm;
+      }
+      syncDividerInspector();
+      if (live) {
+        scheduleColorOnlyUpdate();
+      } else {
+        updateSvg();
+      }
+    };
+    dividerColorInput.addEventListener("input", () => setSelectedDividerColor(dividerColorInput.value, true));
+    dividerColorInput.addEventListener("change", () => {
+      setSelectedDividerColor(dividerColorInput.value, true);
+      _colorDirty = true;
+      flushPendingColorCommit();
+    });
+    dividerColorText.addEventListener("input", () => {
+      const norm = normalizeHex(dividerColorText.value);
+      if (norm) setSelectedDividerColor(norm, true);
+    });
+    dividerColorText.addEventListener("blur", () => {
+      const selList = getSelectedDividingLines();
+      if (selList.length) dividerColorText.value = selList[selList.length - 1].color;
+      flushPendingColorCommit();
+    });
+
+    const setSelectedDividerLength = (raw) => {
+      const selList = getSelectedDividingLines();
+      if (!selList.length) return;
+      const val = clampFloat(raw, 1, 200, selList[selList.length - 1].lengthPct);
+      for (const line of selList) {
+        line.lengthPct = val;
+      }
+      syncDividerInspector();
+      updateSvg();
+    };
+    dividerLengthInput.addEventListener("input", () => setSelectedDividerLength(dividerLengthInput.value));
+    dividerLengthSlider.addEventListener("input", () => setSelectedDividerLength(dividerLengthSlider.value));
+
+    dividerAnchorSelect.addEventListener("change", () => {
+      const selList = getSelectedDividingLines();
+      if (!selList.length) return;
+      const chosen = dividerAnchorSelect.value;
+      for (const line of selList) {
+        line.positionAnchor = normalizeDividerAnchor(line.direction, chosen);
+      }
+      syncDividerInspector();
+      updateSvg();
+    });
+
+    const setSelectedDividerPos = (raw) => {
+      const selList = getSelectedDividingLines();
+      if (!selList.length) return;
+      const val = clampFloat(raw, 0, 100, selList[selList.length - 1].positionPct);
+      for (const line of selList) {
+        line.positionPct = val;
+      }
+      syncDividerInspector();
+      updateSvg();
+    };
+    dividerPosInput.addEventListener("input", () => setSelectedDividerPos(dividerPosInput.value));
+    dividerPosSlider.addEventListener("input", () => setSelectedDividerPos(dividerPosSlider.value));
+
+    const setSelectedDividerThickness = (raw) => {
+      const selList = getSelectedDividingLines();
+      if (!selList.length) return;
+      const val = clampFloat(raw, 1, 512, selList[selList.length - 1].thickness);
+      for (const line of selList) {
+        line.thickness = val;
+      }
+      syncDividerInspector();
+      updateSvg();
+    };
+    dividerThicknessInput.addEventListener("input", () => setSelectedDividerThickness(dividerThicknessInput.value));
+    dividerThicknessSlider.addEventListener("input", () => setSelectedDividerThickness(dividerThicknessSlider.value));
+
+    const setSelectedDividerRadius = (raw) => {
+      const selList = getSelectedDividingLines();
+      if (!selList.length) return;
+      const val = clampFloat(raw, 0, 256, selList[selList.length - 1].cornerRadius);
+      for (const line of selList) {
+        line.cornerRadius = val;
+      }
+      syncDividerInspector();
+      updateSvg();
+    };
+    dividerRadiusInput.addEventListener("input", () => setSelectedDividerRadius(dividerRadiusInput.value));
+    dividerRadiusSlider.addEventListener("input", () => setSelectedDividerRadius(dividerRadiusSlider.value));
+
     paddingInput.addEventListener("input", () => {
       state.padding = clampInt(paddingInput.value, 0, 120, 0);
       paddingVal.textContent = `${state.padding} px`;
@@ -2630,6 +4143,9 @@
     pngScaleSelect.addEventListener("change", () => {
       state.pngScale = Number(pngScaleSelect.value) || 1;
       fitSvgPreviewToStage();
+      if (!_isApplyingHistory) {
+        scheduleHistoryCapture();
+      }
     });
 
     lightGridToggleBtn.addEventListener("click", () => {
@@ -2663,6 +4179,11 @@
       state.outerStrokeWidth = 8;
       state.outerStrokeColor = "#000000";
       state.outerStrokeColorIsDefault = true;
+      state.dividingLines = [];
+      state.selectedDividingLineIds.clear();
+      state.dividerSelectionAnchorId = null;
+      clearDividerHighlightFlashTimer();
+      _nextDividingLineId = 1;
       state.padding = 0;
       state.exportMode = "compact";
       state.pngScale = 1;
@@ -2671,6 +4192,8 @@
       if (includeTheme) {
         state.lightGrid = false;
         state.showNineSliceGuides = false;
+        state.alwaysShowDividerHighlight = false;
+        safeStorageSet(STORAGE_KEYS.ALWAYS_HIGHLIGHT_DIVIDER, "0");
         canvasStage.classList.remove("light-grid");
         lightGridToggleBtn.classList.remove("active");
         lightGridToggleBtn.setAttribute("aria-pressed", "false");
@@ -2678,6 +4201,7 @@
         applyThemeColor(DEFAULT_THEME_COLOR, { persist: true });
       }
 
+      renderDividingLinesList();
       syncAllInputsFromState();
       updateSvg();
     }
@@ -2708,16 +4232,41 @@
 
     function randomizeCardColors({ closeSecretModal = false, shuffleLogo = false } = {}) {
       const randInt = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
-      const hex = rgbToHex(randInt(0, 255), randInt(0, 255), randInt(0, 255)).toUpperCase();
+      const randHex = () => rgbToHex(randInt(0, 255), randInt(0, 255), randInt(0, 255)).toUpperCase();
+      const maskHex = randHex();
+
       if (shuffleLogo) {
         randomizeBrandLogoCards();
       }
-      setMaskColor(hex, { live: false });
+
+      state.maskColor = maskHex;
+      if (state.outerStrokeEnabled) {
+        state.outerStrokeColor = randHex();
+        state.outerStrokeColorIsDefault = false;
+      } else if (state.outerStrokeColorIsDefault) {
+        state.outerStrokeColor = getDefaultOuterStrokeColor(maskHex);
+      }
+
+      const lineCount = state.dividingLines.length;
+      for (const line of state.dividingLines) {
+        line.color = randHex();
+      }
+
+      syncAllInputsFromState();
+      if (lineCount > 0) {
+        renderDividingLinesList();
+      }
+      updateSvg();
+
+      const parts = [`Mask ${maskHex}`];
+      if (state.outerStrokeEnabled) parts.push(`Stroke ${state.outerStrokeColor}`);
+      if (lineCount > 0) parts.push(`${lineCount} ${lineCount === 1 ? "line" : "lines"}`);
+
       if (closeSecretModal) {
         setSecretSettingsOpen(false);
-        showToast(`Mask color randomized: ${hex} (Press Esc to roll again)`);
+        showToast(`Colors randomized (${parts.join(" · ")}). Press Esc to roll again`);
       } else {
-        showToast(`Mask color randomized: ${hex}`);
+        showToast(`Colors randomized (${parts.join(" · ")})`);
       }
     }
 
@@ -2788,6 +4337,10 @@
         });
       }
 
+      if (state.alwaysShowDividerHighlight) {
+        syncDividerSelectionOverlay({ flash: false });
+      }
+
       themeColorInput.value = hex;
       if (document.activeElement !== themeColorText) {
         themeColorText.value = hex;
@@ -2844,10 +4397,120 @@
       }
     }
 
+    const TEXT_INPUT_TYPES = new Set(["text", "number", "search", "email", "url", "tel", "password"]);
+
+    function isTypingTarget(el) {
+      if (!el) return false;
+      if (el.isContentEditable) return true;
+      const tag = el.tagName;
+      if (tag === "TEXTAREA") return true;
+      if (tag === "INPUT") {
+        const type = (el.type || "text").toLowerCase();
+        return TEXT_INPUT_TYPES.has(type);
+      }
+      return false;
+    }
+
+    function isArrowControlTarget(el) {
+      if (!el) return false;
+      if (isTypingTarget(el)) return true;
+      const tag = el.tagName;
+      if (tag === "SELECT") return true;
+      if (tag === "INPUT" && (el.type || "").toLowerCase() === "range") return true;
+      return false;
+    }
+
+    function blurFocusedControl() {
+      const active = document.activeElement;
+      if (!active || active === document.body) return;
+      const tag = active.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") {
+        active.blur();
+      }
+    }
+
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
         e.preventDefault();
         setSecretSettingsOpen(!state.secretSettingsOpen);
+        return;
+      }
+
+      if (state.secretSettingsOpen) return;
+
+      const mod = e.ctrlKey || e.metaKey;
+      const keyLower = (e.key || "").toLowerCase();
+      const inCodeDrawer = Boolean(e.target && e.target.closest && e.target.closest(".code-drawer"));
+
+      // Ctrl+Z / Cmd+Z (Undo) and Ctrl+Shift+Z / Cmd+Shift+Z / Ctrl+Y (Redo)
+      if (mod && !isTypingTarget(e.target)) {
+        if (keyLower === "z" && !e.shiftKey) {
+          e.preventDefault();
+          undoHistory();
+          return;
+        }
+        if ((keyLower === "z" && e.shiftKey) || (keyLower === "y" && !e.shiftKey && !e.metaKey)) {
+          e.preventDefault();
+          redoHistory();
+          return;
+        }
+      }
+
+      // Ctrl+D / Cmd+D duplicates all selected dividing lines
+      if (mod && keyLower === "d" && !isTypingTarget(e.target)) {
+        if (state.selectedDividingLineIds.size > 0) {
+          e.preventDefault();
+          duplicateSelectedDividingLines();
+        }
+        return;
+      }
+
+      if (isTypingTarget(e.target)) return;
+
+      // Ctrl+A / Cmd+A selects all dividing lines (unless inside code drawer)
+      if (mod && keyLower === "a" && !inCodeDrawer) {
+        if (state.dividingLines.length > 0) {
+          e.preventDefault();
+          selectAllDividingLines();
+        }
+        return;
+      }
+
+      // Ctrl+C / Cmd+C copies selected dividing lines (unless user highlighted text)
+      if (mod && keyLower === "c" && !inCodeDrawer) {
+        const hasTextSelection = String(window.getSelection ? window.getSelection() : "").length > 0;
+        if (!hasTextSelection && state.selectedDividingLineIds.size > 0) {
+          e.preventDefault();
+          copySelectedDividingLines();
+        }
+        return;
+      }
+
+      // Ctrl+V / Cmd+V pastes copied dividing lines
+      if (mod && keyLower === "v") {
+        if (getDividingLineClipboardItems().length > 0) {
+          e.preventDefault();
+          pasteDividingLines();
+        }
+        return;
+      }
+
+      if ((e.key === "Delete" || e.key === "Backspace" || e.key === "Del") && state.selectedDividingLineIds.size > 0) {
+        e.preventDefault();
+        deleteSelectedDividingLines();
+        return;
+      }
+
+      if (isArrowControlTarget(e.target)) return;
+
+      if (state.selectedDividingLineIds.size > 0) {
+        if (e.key === "ArrowUp" || e.key === "ArrowLeft") {
+          e.preventDefault();
+          moveSelectedDividingLinesOrder(1);
+        } else if (e.key === "ArrowDown" || e.key === "ArrowRight") {
+          e.preventDefault();
+          moveSelectedDividingLinesOrder(-1);
+        }
       }
     });
 
@@ -2898,7 +4561,7 @@
         state.showNineSliceGuides = true;
         syncAllInputsFromState();
         updateSvg();
-        showToast("Unity 9-Slice Preset applied (128 × 128, 24 px corners).");
+        showToast("9-Slice Preset applied (128 × 128, 24 px corners).");
       }
     });
 
@@ -2912,15 +4575,15 @@
       brandLogoBtn.setAttribute(
         "aria-label",
         ENABLE_RANDOMIZE_FEATURES
-          ? "Card Vector logo — click to shuffle logo cards and randomize mask color"
-          : "Card Vector logo — click to shuffle card fan"
+          ? "Card Vector logo: click to shuffle logo cards and randomize card colors"
+          : "Card Vector logo: click to shuffle card fan"
       );
       brandLogoBtn.title = ENABLE_RANDOMIZE_FEATURES
-        ? "Click to shuffle logo cards and randomize mask color"
+        ? "Click to shuffle logo cards and randomize card colors"
         : "Click to shuffle logo cards";
       fullRandomizeBtn.disabled = !ENABLE_RANDOMIZE_FEATURES;
       fullRandomizeBtn.title = ENABLE_RANDOMIZE_FEATURES
-        ? "Randomize the card mask color"
+        ? "Randomize the card mask, outer border stroke, and dividing line colors"
         : "Color randomization is currently disabled";
     }
 
@@ -2930,9 +4593,10 @@
       showToast("All settings reset to factory defaults.");
     });
 
-    function restoreSavedThemeColor() {
-      const saved = safeStorageGet(STORAGE_KEYS.THEME_COLOR);
-      applyThemeColor(saved || DEFAULT_THEME_COLOR, { persist: false });
+    function restoreSavedPreferences() {
+      const savedTheme = safeStorageGet(STORAGE_KEYS.THEME_COLOR);
+      applyThemeColor(savedTheme || DEFAULT_THEME_COLOR, { persist: false });
+      state.alwaysShowDividerHighlight = safeStorageGet(STORAGE_KEYS.ALWAYS_HIGHLIGHT_DIVIDER) === "1";
     }
 
     // ResizeObserver so preview always fits smoothly inside stage
@@ -2943,11 +4607,13 @@
 
     // Initialize on load
     syncRandomizeFeatureState();
-    restoreSavedThemeColor();
+    restoreSavedPreferences();
     randomizeBrandLogoCards();
+    renderDividingLinesList();
     syncAllInputsFromState();
     showRandomTip();
     updateSvg();
+    initHistoryBaseline();
   </script>
 </body>
 </html>

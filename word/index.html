@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Word Vector — Local, Google &amp; Adobe Fonts to SVG Studio</title>
+  <title>Word Vector - Local, Google &amp; Adobe Fonts to SVG Studio</title>
   <!-- opentype.js for converting local font glyphs directly to vector <path> outlines -->
   <script src="https://cdn.jsdelivr.net/npm/opentype.js@1.3.4/dist/opentype.min.js"></script>
   <style>
@@ -1365,7 +1365,7 @@
 <body>
   <header>
     <div class="brand">
-      <button type="button" id="brandLogoBtn" class="brand-logo-btn" aria-label="Word Vector logo — click to randomize font" title="Click to switch logo to a random available font">
+      <button type="button" id="brandLogoBtn" class="brand-logo-btn" aria-label="Word Vector logo: click to randomize font" title="Click to switch logo to a random available font">
         <svg id="brandLogoSvg" xmlns="http://www.w3.org/2000/svg" width="654" height="254" viewBox="-333.61 -61.57 654 254">
           <g data-logo-layer="stroke" font-family="sans-serif" font-size="96" text-anchor="middle" fill="none" stroke="#884bde" stroke-width="46.5" stroke-linejoin="round">
             <text transform="translate(-230.97 87.24) rotate(-13.42)">W</text>
@@ -1466,7 +1466,7 @@
           </div>
           <div class="kit-chips" id="googleGrabbedChips" style="display: none;"></div>
           <div class="helper-note">
-            Click any font below to download its vector outlines (<code>&lt;path&gt;</code>) immediately—no API key needed.
+            Click any font below to download its vector outlines (<code>&lt;path&gt;</code>) immediately, with no API key needed.
           </div>
         </div>
 
@@ -2359,7 +2359,7 @@
       };
     }
 
-    // Official Adobe Fonts (Typekit) REST API v1 JSONP helper — works from both localhost and file://
+    // Official Adobe Fonts (Typekit) REST API v1 JSONP helper (works from both localhost and file://)
     let typekitJsonpSeq = 0;
     function typekitJsonp(pathAndQuery, timeoutMs = 15000) {
       return new Promise((resolve, reject) => {
@@ -2584,10 +2584,10 @@
     }
 
     const APP_TIPS = [
-      "Click the Word Vector logo in the upper-left corner to randomize its font and see which font was picked.",
+      "Click the Word Vector logo in the top-left corner to randomize its font and see which font was picked.",
       "Click this Tip bar anytime to cycle through over 100 tips and re-style the 'Tip:' label in a new random font.",
-      "Toggle 'Light Grid' in the top-right corner of the checkered canvas whenever you're designing dark text or borders.",
-      "When Light Grid is on, click 'Dark Grid' in the same corner to switch back to the dark studio checkerboard.",
+      "Toggle '☀️ Light Grid' on the canvas stage whenever you're designing dark text or borders.",
+      "When Light Grid is on, click '🌙 Dark Grid' in the same corner to switch back to the dark studio checkerboard.",
       "Click 'Load All Installed Computer Fonts' in the Local & Loaded tab to unlock every system font with vector <path> outlines.",
       "Loading all installed computer fonts also automatically refreshes the header logo with a new random font from your system.",
       "Use 'Open Font File (.ttf/.otf/.woff)' in the Local & Loaded tab to convert any local font file straight to <path> outlines.",
@@ -2602,7 +2602,7 @@
       "Click the ↗ arrow next to any Google Font row to preview its full specimen page on fonts.google.com.",
       "Grabbed Google Fonts stay saved in your browser's local storage so they're ready next time you open Word Vector.",
       "Switching weights or italics on a Google Font lazily downloads only the exact variant you pick for crisp <path> outlines.",
-      "If the currently selected Google Font is already grabbed, the Grab button deactivates—click it anytime for confirmation.",
+      "If the currently selected Google Font is already grabbed, the Grab button deactivates. Click it anytime for confirmation.",
       "Press Enter inside the Google Fonts search bar after pasting a fonts.google.com URL to grab it without clicking.",
       "Use the ↻ button in Google Fonts or Adobe Fonts to refresh the 24-hour cached font catalog whenever new fonts are added.",
       "Switch to the Adobe Fonts tab to search over 6,200 font families from fonts.adobe.com across Full, Free/Trial, and Personal libraries.",
@@ -2617,7 +2617,7 @@
       "Use the 'Font Style / Weight' dropdown beneath the font list to switch between Light, Regular, Bold, Italic, and Black variants.",
       "Type in the 'Available Fonts' search bar to quickly filter across all loaded local, Google, Adobe, and uploaded fonts at once.",
       "Drag the bottom-right corner of the Message Text box to expand it when editing multi-line quotes or stacked headlines.",
-      "Press Enter inside Message Text to create multi-line vector layouts—Left, Center, and Right alignment work across every line.",
+      "Press Enter inside Message Text to create multi-line vector layouts. Left, Center, and Right alignment work across every line.",
       "Keep an eye on the character counter above Message Text when fitting slogans onto tight badges or circular seals.",
       "Switch SVG Output Mode in the Generated SVG Markup bar between 'Vector Paths (<path>)' and 'Editable Text (<text>)'.",
       "Choose 'Vector Paths (<path>)' when sending SVGs to printers, vinyl cutters, or collaborators who don't have your font installed.",
@@ -2639,31 +2639,32 @@
       "Crank Letter Spacing up toward 80 px with uppercase sans-serif fonts for minimalist tracked-out luxury wordmarks.",
       "Tune Line Height down to 0.7x for dramatic tightly-stacked poster typography, or up to 2.5x for airy multi-line quotes.",
       "Scale Font Size from 12 px all the way to 300 px to match tiny UI badges or bold high-resolution hero graphics.",
-      "Canvas Padding (0–120 px) sets the breathing room around your text—and controls how roomy Rect, Oval, Hex, and Diamond shapes feel.",
+      "Canvas Padding (0–120 px) sets the breathing room around your text and controls how roomy Rect, Oval, Hex, and Diamond shapes feel.",
       "Set Canvas Padding to 0 px when you want an edge-to-edge tight crop with zero wasted margin around your artwork.",
       "Type any 6-digit hex color code (like #ff3366) directly into the Fill, Stroke, Background, or BG Stroke text fields for exact brand colors.",
-      "Check 'Transparent fill (stroke only)' under Fill Color for hollow outline typography—if Stroke Width is 0, it jumps to 10 px automatically.",
+      "Check 'Transparent fill (stroke only)' under Fill Color for hollow outline typography. If Stroke Width is 0, it jumps to 10 px automatically.",
       "Selecting a new color in the Fill Color picker automatically unchecks 'Transparent fill' so your chosen color appears immediately.",
-      "Text Stroke Width goes all the way up to 80 px—perfect for chunky retro sticker halos and bold mascot lettering.",
+      "Text Stroke Width goes all the way up to 80 px, perfect for chunky retro sticker halos and bold mascot lettering.",
       "Click 'Render Text Stroke Below Fill' so thick strokes expand outward without squeezing or hiding thin letter stems.",
       "Combine a high Text Stroke Width (30–60 px) with 'Render Text Stroke Below Fill' to recreate the style of the Word Vector header logo.",
       "Pair 'Transparent fill (stroke only)' with a thin stroke on a clean sans-serif font for sleek wireframe display headlines.",
       "Choose 'Full Rect Background' for solid banners, lower-thirds, and clean rectangular social headers.",
       "Choose 'Full Rect Background' and push Rounded Corners toward 200 px to turn your background into a smooth pill or stadium badge.",
-      "Every cornered shape—Rect, Square, Hexagon, Diamond, Star, Triangle, Cat Eye, and Heart—supports the Rounded Corners slider.",
+      "Every cornered shape (Rect, Square, Hexagon, Diamond, Star, Triangle, Cat Eye, and Heart) supports the Rounded Corners slider.",
       "Choose 'Square' and click 'Fit' to frame your text inside a perfectly centered 1:1 icon tile or avatar.",
       "Choose 'Oval' to automatically inscribe a smooth ellipse edge-to-edge inside the bounding rectangle.",
-      "Choose 'Circle' and click 'Fit' to wrap your text inside a balanced circular emblem—or dial Diameter anywhere from 60 to 1600 px.",
+      "Choose 'Circle' and click 'Fit' to wrap your text inside a balanced circular emblem, or dial Diameter anywhere from 60 to 1600 px.",
       "Choose 'Hexagon' for crisp 6-sided tech badges, laptop stickers, and geometric patches.",
       "Choose 'Diamond' for retro signage, heraldic crests, and bold centered monograms.",
       "Use the Shape Fill X and Fill Y sliders (0%–100%) to pull any background shape smoothly inward toward the canvas center.",
-      "Shape Fill X and Y start linked (🔗 Linked) so both axes scale proportionally—click the link button to switch to 🔓 Unlinked.",
+      "Shape Fill X and Y start linked (🔗 Linked) so both axes scale proportionally. Click the link button to switch to 🔓 Unlinked.",
       "Unlink Shape Fill X and Y on a Circle to turn it into a custom-proportioned ellipse centered right behind your text.",
       "Unlink Shape Fill X and Y on a Square to fine-tune custom rectangular proportions around a fixed center.",
       "Click '🔓 Unlinked' back to '🔗 Linked' anytime to snap Fill Y right back to match Fill X.",
       "Try setting Shape Fill Y to 40–60% on a Full Rect Background with Rounded Corners to create a stylish horizontal highlighter ribbon behind your text.",
       "Try a smaller Circle or Square with long text so the letters dramatically break out past the edges of the shape.",
-      "Add a Background Stroke (up to 80 px) to give any shape a bold frame—the SVG viewBox expands automatically so borders never clip.",
+      "Add a Background Stroke (up to 80 px) to give any shape a bold frame. The SVG viewBox expands automatically so borders never clip.",
+      "Check 'Transparent fill (stroke only)' under Background Color to turn any background shape into a hollow outline frame.",
       "Click 'Render BG Stroke Below Fill' so your background shape keeps its full inner area while the border grows strictly outward.",
       "Click 'Render Both Strokes Behind Background' to merge both the text halo and shape border behind the filled background.",
       "Enable 'Sticker Mode' at the bottom of the inspector to add a solid white die-cut backing border beneath both your text and background while keeping their own strokes independent.",
@@ -2685,9 +2686,10 @@
       "Want a clean monogram? Type 1–3 initials, pick a bold Serif Google Font, choose Diamond or Hexagon, and check Knockout Text.",
       "Press Enter inside the Adobe Web Project ID box or API Token box to load projects immediately from the keyboard.",
       "When a font selection menu is selected, press Left Arrow or Right Arrow to step to the previous or next font in the list.",
-      "When a font selection menu is selected, press R to pick a random font from the list—great for quick inspiration.",
-      "Psst… press Esc anytime to open the secret settings menu and customize the app's Theme Color.",
-      "Everything runs locally in one standalone index.html file—bookmark it or open it offline anytime to design vectors with your local fonts."
+      "When a font selection menu is selected, press R to pick a random font from the list for quick inspiration.",
+      "Press Esc anytime to open Secret Settings with a live Theme Color picker, Randomize All, Reset All, and a link back to MakeVector.",
+      "Everything runs locally in one standalone index.html file. Bookmark it or open it offline anytime to design vectors with your local fonts.",
+      "Press Ctrl+Z (or Cmd+Z) to undo changes and Ctrl+Shift+Z (or Cmd+Shift+Z / Ctrl+Y) to redo."
     ];
 
     let lastTipIndex = -1;
@@ -2721,9 +2723,9 @@
         if (chosenFont.source === "adobe-web" || chosenFont.source === "google") {
           ensureWebFontLoaded(chosenFont, chosenFont.variants[0]);
         }
-        tipBarBtn.title = `Tip ${idx + 1} of ${APP_TIPS.length} ("Tip:" font: ${chosenFont.family}) — Click for another random tip`;
+        tipBarBtn.title = `Tip ${idx + 1} of ${APP_TIPS.length} ("Tip:" font: ${chosenFont.family}) · Click for another random tip`;
       } else {
-        tipBarBtn.title = `Tip ${idx + 1} of ${APP_TIPS.length} — Click for another random tip`;
+        tipBarBtn.title = `Tip ${idx + 1} of ${APP_TIPS.length} · Click for another random tip`;
       }
     }
 
@@ -2741,7 +2743,7 @@
         ensureWebFontLoaded(chosen, chosen.variants[0]);
       }
       if (brandLogoBtn) {
-        brandLogoBtn.title = `Word Vector — Logo font: ${chosen.family} (click for a random font)`;
+        brandLogoBtn.title = `Word Vector · Logo font: ${chosen.family} (click for a random font)`;
       }
       if (notify) {
         showToast(`Logo font: ${chosen.family}`);
@@ -3231,7 +3233,7 @@
           });
           adobeAccountKitsList.appendChild(btn);
         }
-        showToast(`Found ${detailed.length} Adobe Web Project${detailed.length === 1 ? "" : "s"} — click one to load!`);
+        showToast(`Found ${detailed.length} Adobe Web Project${detailed.length === 1 ? "" : "s"}. Click one to load!`);
       } catch (err) {
         console.error(err);
         showToast("Token error: " + (err.message || err));
@@ -3482,7 +3484,7 @@
           const moreNote = document.createElement("div");
           moreNote.className = "empty-state";
           moreNote.style.padding = "8px 12px";
-          moreNote.textContent = `Showing first ${MAX_RENDER} of ${matches.length.toLocaleString()} matches — type more letters to narrow down.`;
+          moreNote.textContent = `Showing first ${MAX_RENDER} of ${matches.length.toLocaleString()} matches. Type more letters to narrow down.`;
           fragment.appendChild(moreNote);
         }
 
@@ -4085,7 +4087,7 @@
           showToast(
             wasAlreadySelected
               ? `This font is already grabbed (${already.family}).`
-              : `This font is already grabbed — selected "${already.family}".`
+              : `This font is already grabbed; selected "${already.family}".`
           );
         }
         return true;
@@ -4413,7 +4415,7 @@
           const moreNote = document.createElement("div");
           moreNote.className = "empty-state";
           moreNote.style.padding = "8px 12px";
-          moreNote.textContent = `Showing first ${MAX_RENDER} of ${matches.length.toLocaleString()} matches — type more letters to narrow down.`;
+          moreNote.textContent = `Showing first ${MAX_RENDER} of ${matches.length.toLocaleString()} matches. Type more letters to narrow down.`;
           fragment.appendChild(moreNote);
         }
 
@@ -4536,7 +4538,7 @@
       }
       if (/unsupported opentype signature/i.test(msg)) {
         const printable = /^[\x20-\x7e]{4}$/.test(sigStr) ? `"${sigStr}"` : "non-OpenType";
-        return `Unsupported font container (${printable}) — opentype.js cannot extract <path> outlines from this font.`;
+        return `Unsupported font container (${printable}): opentype.js cannot extract <path> outlines from this font.`;
       }
       return `Could not parse vector outlines (${msg}).`;
     }
@@ -6000,7 +6002,7 @@ ${renderKnockoutMaskText()}
         textStrokeBelowBtn.setAttribute("aria-disabled", "true");
         textStrokeBelowBtn.textContent = "🔒 Text Stroke Below Fill";
         textStrokeBelowBtn.title =
-          'Locked ON because "Render Both Strokes Behind Background" is enabled — the text stroke is drawn behind the background shape (and therefore below the text fill). Disable "Both Strokes Behind Background" to toggle this.';
+          'Locked ON because "Render Both Strokes Behind Background" is enabled: the text stroke is drawn behind the background shape (and therefore below the text fill). Disable "Both Strokes Behind Background" to toggle this.';
       } else {
         textStrokeBelowBtn.removeAttribute("aria-disabled");
         textStrokeBelowBtn.textContent = state.textStrokeBelow
@@ -6036,8 +6038,8 @@ ${renderKnockoutMaskText()}
 
       if (entry && entry.source === "adobe-web") {
         return {
-          shortBadge: "Adobe Web Font (<text> — <path> unavailable)",
-          detail: `Vector <path> unavailable for "${fontName}": Adobe Web Project fonts stream via CSS and do not expose raw font binaries. Showing <text> instead — activate this font in Creative Cloud Desktop and click "Load All Installed Computer Fonts" for <path> outlines.`
+          shortBadge: "Adobe Web Font (<text>; <path> unavailable)",
+          detail: `Vector <path> unavailable for "${fontName}": Adobe Web Project fonts stream via CSS and do not expose raw font binaries. Showing <text> instead. Activate this font in Creative Cloud Desktop and click "Load All Installed Computer Fonts" for <path> outlines.`
         };
       }
 
@@ -6213,8 +6215,8 @@ ${renderKnockoutMaskText()}
 
       if (result.modeUsed === "path" && missingChars.length > 0) {
         renderModeBadge.textContent = loadingExtraSubsets
-          ? `⏳ Mode: Vector Outlines (<path> — loading subset...)${knockoutSuffix}`
-          : `⚠️ Mode: Vector Outlines (<path> — ${missingChars.length} missing glyph${missingChars.length === 1 ? "" : "s"})${knockoutSuffix}`;
+          ? `⏳ Mode: Vector Outlines (<path>, loading subset...)${knockoutSuffix}`
+          : `⚠️ Mode: Vector Outlines (<path>, ${missingChars.length} missing glyph${missingChars.length === 1 ? "" : "s"})${knockoutSuffix}`;
         renderModeBadge.className = "badge amber";
       } else if (result.modeUsed === "path") {
         renderModeBadge.textContent = `Mode: Vector Outlines (<path>)${knockoutSuffix}`;
@@ -6235,6 +6237,213 @@ ${renderKnockoutMaskText()}
       const initPngDims = getPngExportDimensions(result.width, result.height);
       dimensionsBadge.textContent = `SVG: ${result.width} × ${result.height} px • PNG: ${initPngDims.outW} × ${initPngDims.outH} px${initPngDims.capped ? " max" : ""}`;
       fitSvgPreviewToStage();
+      if (!_isApplyingHistory) {
+        scheduleHistoryCapture();
+      }
+    }
+
+    // =====================================================
+    // UNDO / REDO HISTORY (Ctrl+Z / Ctrl+Shift+Z)
+    // =====================================================
+    const MAX_HISTORY_STEPS = 80;
+    const WORD_HISTORY_KEYS = [
+      "selectedFontId", "selectedFamily", "selectedVariantIndex",
+      "exportMode", "warpMode", "archAngle", "archRotate",
+      "waveAmplitude", "waveCycles", "wavePhase", "waveRotate",
+      "message", "fontSize", "letterSpacing", "lineHeight", "align", "padding",
+      "fillColor", "transparentFill", "strokeColor", "strokeColorIsDefault", "strokeWidth", "textStrokeBelow",
+      "bgMode", "bgColor", "bgColorIsDefault", "bgTransparentFill",
+      "stickerMode", "stickerWidth",
+      "bgStrokeColor", "bgStrokeWidth", "bgStrokeBelow", "bothStrokesBehindBg",
+      "bgCornerRadius", "squareSize", "ovalRotation", "circleDiameter",
+      "hexagonRotation", "diamondRotation", "starRotation", "starPoints",
+      "triangleRotation", "catEyeOrientation", "heartRotation",
+      "bgFillX", "bgFillY", "bgFillLinked", "knockoutText",
+      "pngScale", "embedAdobeCss"
+    ];
+    const _undoStack = [];
+    const _redoStack = [];
+    let _historyCurrent = null;
+    let _historyTimer = 0;
+    let _isApplyingHistory = false;
+
+    function serializeHistoryState() {
+      const snap = {};
+      for (const k of WORD_HISTORY_KEYS) snap[k] = state[k];
+      return JSON.stringify(snap);
+    }
+
+    function syncWordUiFromState() {
+      messageInput.value = state.message;
+      charCountLabel.textContent = `${state.message.length} char${state.message.length === 1 ? "" : "s"}`;
+
+      exportModeSegmented.querySelectorAll("button").forEach((b) => {
+        b.classList.toggle("active", b.dataset.mode === state.exportMode);
+      });
+      pngScaleSelect.value = String(state.pngScale);
+      embedAdobeCssInput.checked = Boolean(state.embedAdobeCss);
+
+      warpModeSegmented.querySelectorAll("button").forEach((b) => {
+        b.classList.toggle("active", b.dataset.warp === state.warpMode);
+      });
+      archControlsGroup.style.display = state.warpMode === "arch" ? "flex" : "none";
+      waveControlsGroup.style.display = state.warpMode === "wave" ? "flex" : "none";
+      archAngleInput.value = String(state.archAngle);
+      archAngleVal.textContent = `${state.archAngle}°`;
+      archRotateInput.checked = Boolean(state.archRotate);
+      waveAmplitudeInput.value = String(state.waveAmplitude);
+      waveAmplitudeVal.textContent = `${state.waveAmplitude} px`;
+      waveCyclesInput.value = String(state.waveCycles);
+      waveCyclesVal.textContent = `${Number(state.waveCycles).toFixed(1)}x`;
+      wavePhaseInput.value = String(state.wavePhase);
+      wavePhaseVal.textContent = `${state.wavePhase}°`;
+      waveRotateInput.checked = Boolean(state.waveRotate);
+      warpBadgeVal.textContent =
+        state.warpMode === "arch" ? `Arch (${state.archAngle}°)` : state.warpMode === "wave" ? "Sine Wave" : "Straight";
+
+      fontSizeInput.value = String(state.fontSize);
+      fontSizeVal.textContent = `${state.fontSize} px`;
+      letterSpacingInput.value = String(state.letterSpacing);
+      letterSpacingVal.textContent = `${state.letterSpacing} px`;
+      lineHeightInput.value = String(state.lineHeight);
+      lineHeightVal.textContent = `${Number(state.lineHeight).toFixed(1)}x`;
+      alignSegmented.querySelectorAll("button").forEach((b) => {
+        b.classList.toggle("active", b.dataset.align === state.align);
+      });
+      paddingInput.value = String(state.padding);
+      paddingVal.textContent = `${state.padding} px`;
+
+      fillColorInput.value = state.fillColor.toLowerCase();
+      fillColorText.value = state.fillColor;
+      transparentFillInput.checked = Boolean(state.transparentFill);
+      strokeColorInput.value = state.strokeColor.toLowerCase();
+      strokeColorText.value = state.strokeColor;
+      strokeWidthInput.value = String(state.strokeWidth);
+      strokeWidthVal.textContent = `${state.strokeWidth} px`;
+
+      bgModeSegmented.querySelectorAll("button").forEach((b) => {
+        b.classList.toggle("active", b.dataset.bg === state.bgMode);
+      });
+      bgColorInput.value = state.bgColor.toLowerCase();
+      bgColorText.value = state.bgColor;
+      bgTransparentFillInput.checked = Boolean(state.bgTransparentFill);
+      cornerRadiusInput.value = String(state.bgCornerRadius);
+      cornerRadiusVal.textContent = `${state.bgCornerRadius} px`;
+      squareSizeInput.value = String(state.squareSize);
+      squareSizeVal.textContent = `${state.squareSize} px`;
+      ovalRotationInput.value = String(state.ovalRotation);
+      ovalRotationVal.textContent = `${state.ovalRotation}°`;
+      circleDiameterInput.value = String(state.circleDiameter);
+      circleDiameterVal.textContent = `${state.circleDiameter} px`;
+      hexagonRotationInput.value = String(state.hexagonRotation);
+      hexagonRotationVal.textContent = `${state.hexagonRotation}°`;
+      diamondRotationInput.value = String(state.diamondRotation);
+      diamondRotationVal.textContent = `${state.diamondRotation}°`;
+      starRotationInput.value = String(state.starRotation);
+      starRotationVal.textContent = `${state.starRotation}°`;
+      starPointsInput.value = String(state.starPoints);
+      starPointsVal.textContent = String(state.starPoints);
+      triangleRotationInput.value = String(state.triangleRotation);
+      triangleRotationVal.textContent = `${state.triangleRotation}°`;
+      heartRotationInput.value = String(state.heartRotation);
+      heartRotationVal.textContent = `${state.heartRotation}°`;
+      bgFillXInput.value = String(state.bgFillX);
+      bgFillXVal.textContent = `${state.bgFillX}%`;
+      bgFillYInput.value = String(state.bgFillY);
+      bgFillYVal.textContent = `${state.bgFillY}%`;
+      bgStrokeColorInput.value = state.bgStrokeColor.toLowerCase();
+      bgStrokeColorText.value = state.bgStrokeColor;
+      bgStrokeWidthInput.value = String(state.bgStrokeWidth);
+      bgStrokeWidthVal.textContent = `${state.bgStrokeWidth} px`;
+      knockoutInput.checked = Boolean(state.knockoutText);
+
+      stickerModeInput.checked = Boolean(state.stickerMode);
+      stickerWidthInput.value = String(state.stickerWidth);
+      syncBackgroundUi();
+    }
+
+    function applyHistorySnapshot(json) {
+      let snap;
+      try { snap = JSON.parse(json); } catch (_) { return; }
+      _isApplyingHistory = true;
+      try {
+        for (const k of WORD_HISTORY_KEYS) {
+          if (Object.prototype.hasOwnProperty.call(snap, k)) {
+            state[k] = snap[k];
+          }
+        }
+        if (state.selectedFontId && !state.fonts.some((f) => f.id === state.selectedFontId)) {
+          const fallback = state.fonts[0] || null;
+          state.selectedFontId = fallback ? fallback.id : null;
+          state.selectedFamily = fallback ? fallback.family : "Segoe UI";
+          state.selectedVariantIndex = 0;
+        }
+        syncWordUiFromState();
+        renderFontList();
+        renderVariantSelector();
+        updateSvg();
+      } finally {
+        _isApplyingHistory = false;
+      }
+    }
+
+    function commitHistorySnapshot() {
+      if (_isApplyingHistory || _historyCurrent === null) return;
+      const next = serializeHistoryState();
+      if (next === _historyCurrent) return;
+      _undoStack.push(_historyCurrent);
+      if (_undoStack.length > MAX_HISTORY_STEPS) _undoStack.shift();
+      _historyCurrent = next;
+      _redoStack.length = 0;
+    }
+
+    function scheduleHistoryCapture() {
+      if (_isApplyingHistory || _historyCurrent === null) return;
+      clearTimeout(_historyTimer);
+      _historyTimer = setTimeout(() => {
+        _historyTimer = 0;
+        commitHistorySnapshot();
+      }, 240);
+    }
+
+    function flushHistoryCapture() {
+      if (_historyTimer) {
+        clearTimeout(_historyTimer);
+        _historyTimer = 0;
+      }
+      commitHistorySnapshot();
+    }
+
+    function initHistoryBaseline() {
+      clearTimeout(_historyTimer);
+      _historyTimer = 0;
+      _undoStack.length = 0;
+      _redoStack.length = 0;
+      _historyCurrent = serializeHistoryState();
+    }
+
+    function undoHistory() {
+      flushPendingColorCommit();
+      flushHistoryCapture();
+      if (!_undoStack.length) return false;
+      const prev = _undoStack.pop();
+      _redoStack.push(_historyCurrent);
+      _historyCurrent = prev;
+      applyHistorySnapshot(prev);
+      showToast("Undo");
+      return true;
+    }
+
+    function redoHistory() {
+      flushPendingColorCommit();
+      flushHistoryCapture();
+      if (!_redoStack.length) return false;
+      const next = _redoStack.pop();
+      _undoStack.push(_historyCurrent);
+      _historyCurrent = next;
+      applyHistorySnapshot(next);
+      showToast("Redo");
+      return true;
     }
 
     function getPngExportDimensions(width, height) {
@@ -6965,7 +7174,7 @@ ${renderKnockoutMaskText()}
         await navigator.clipboard.writeText(state.currentSvgString);
         showToast("SVG code copied to clipboard!");
       } catch (_) {
-        showToast("Could not copy automatically — select from the SVG code box below.");
+        showToast("Could not copy automatically. Select from the SVG code box below.");
       }
     });
 
@@ -7513,10 +7722,42 @@ ${renderKnockoutMaskText()}
       }
     }
 
+    const TEXT_INPUT_TYPES = new Set(["text", "number", "search", "email", "url", "tel", "password"]);
+
+    function isTypingTarget(el) {
+      if (!el) return false;
+      if (el.isContentEditable) return true;
+      const tag = el.tagName;
+      if (tag === "TEXTAREA") return true;
+      if (tag === "INPUT") {
+        const type = (el.type || "text").toLowerCase();
+        return TEXT_INPUT_TYPES.has(type);
+      }
+      return false;
+    }
+
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
         e.preventDefault();
         setSecretSettingsOpen(!state.secretSettingsOpen);
+        return;
+      }
+
+      if (state.secretSettingsOpen) return;
+
+      const mod = e.ctrlKey || e.metaKey;
+      const keyLower = (e.key || "").toLowerCase();
+      if (mod && !isTypingTarget(e.target)) {
+        if (keyLower === "z" && !e.shiftKey) {
+          e.preventDefault();
+          undoHistory();
+          return;
+        }
+        if ((keyLower === "z" && e.shiftKey) || (keyLower === "y" && !e.shiftKey && !e.metaKey)) {
+          e.preventDefault();
+          redoHistory();
+          return;
+        }
       }
     });
 
@@ -7951,6 +8192,7 @@ ${renderKnockoutMaskText()}
     // Initialize on load
     restoreSavedThemeColor();
     initBaselineFonts();
+    initHistoryBaseline();
     restoreSavedGoogleFonts();
     restoreSavedAdobeKits();
   </script>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Merge Vector — Vector Composition SVG &amp; PNG Studio</title>
+  <title>Merge Vector - Vector Composition SVG &amp; PNG Studio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@700&display=swap" rel="stylesheet" />
@@ -1052,7 +1052,7 @@
 <body>
   <header>
     <div class="brand">
-      <button type="button" id="brandLogoBtn" class="brand-logo-btn" aria-label="Merge Vector logo — click to shuffle background shapes" title="Click to shuffle logo shapes">
+      <button type="button" id="brandLogoBtn" class="brand-logo-btn" aria-label="Merge Vector logo: click to shuffle background shapes" title="Click to shuffle logo shapes">
         <svg id="brandLogoSvg" xmlns="http://www.w3.org/2000/svg" width="624" height="252" viewBox="-24 -36 624 252">
           <!-- Intersecting vector shapes motif behind the wordmark -->
           <g data-logo-layer="shape-fill" fill="#ff4b0f" fill-opacity="0.12" stroke="none">
@@ -1108,7 +1108,7 @@
           <span class="val" id="selectedNameVal">None</span>
         </div>
         <div class="layer-list" id="layerList">
-          <div class="layer-empty">No vectors yet — upload or drag &amp; drop .SVG files onto the canvas.</div>
+          <div class="layer-empty">No vectors yet. Upload or drag &amp; drop .SVG files onto the canvas.</div>
         </div>
         <div class="layer-toolbar">
           <button type="button" id="duplicateLayerBtn" disabled title="Duplicate selected vector(s) (Ctrl+D)">Duplicate</button>
@@ -1208,7 +1208,7 @@
             <select id="layerColorModeSelect" aria-label="Vector color adjustment mode">
               <option value="none" selected>Original (Unchanged)</option>
               <option value="recolor">Solid Recolor (Monochrome / Black / White)</option>
-              <option value="modulate">Modulate / Tint (Multiply — White &amp; Shaded)</option>
+              <option value="modulate">Modulate / Tint (Multiply: White &amp; Shaded)</option>
               <option value="hsb">Hue / Sat / Bright (Full-Color Art)</option>
             </select>
 
@@ -1261,14 +1261,14 @@
         <select id="canvasPresetSelect" aria-label="Canvas and paper size presets">
           <option value="" disabled hidden>Select a canvas or paper size…</option>
           <optgroup label="Paper Sizes (300 DPI)">
-            <option value="2550x3300">US Letter — 8.5 × 11&quot; (2550 × 3300)</option>
-            <option value="2480x3508">ISO A4 — 210 × 297 mm (2480 × 3508)</option>
-            <option value="2550x4200">Legal — 8.5 × 14&quot; (2550 × 4200)</option>
-            <option value="3300x5100">Tabloid / Ledger — 11 × 17&quot; (3300 × 5100)</option>
-            <option value="1748x2480">ISO A5 — 148 × 210 mm (1748 × 2480)</option>
-            <option value="3508x4961">ISO A3 — 297 × 420 mm (3508 × 4961)</option>
-            <option value="1200x1800">Postcard — 4 × 6&quot; (1200 × 1800)</option>
-            <option value="1500x2100">Photo / Flyer — 5 × 7&quot; (1500 × 2100)</option>
+            <option value="2550x3300">US Letter: 8.5 × 11&quot; (2550 × 3300)</option>
+            <option value="2480x3508">ISO A4: 210 × 297 mm (2480 × 3508)</option>
+            <option value="2550x4200">Legal: 8.5 × 14&quot; (2550 × 4200)</option>
+            <option value="3300x5100">Tabloid / Ledger: 11 × 17&quot; (3300 × 5100)</option>
+            <option value="1748x2480">ISO A5: 148 × 210 mm (1748 × 2480)</option>
+            <option value="3508x4961">ISO A3: 297 × 420 mm (3508 × 4961)</option>
+            <option value="1200x1800">Postcard: 4 × 6&quot; (1200 × 1800)</option>
+            <option value="1500x2100">Photo / Flyer: 5 × 7&quot; (1500 × 2100)</option>
           </optgroup>
           <optgroup label="Digital &amp; Card Sizes">
             <option value="512x512">Square 512 × 512</option>
@@ -1402,17 +1402,21 @@
 
     const APP_TIPS = [
       "Drag and drop multiple .SVG files directly onto the canvas stage to import them all at once.",
-      "Press Ctrl+D (or Cmd+D) to duplicate the selected vector with all of its current transforms intact.",
-      "Drag the corner handles on the selected vector to scale, or drag the top knob to rotate (hold Shift to snap to 15°).",
-      "Use the Arrow keys to nudge the selected vector by 1 px, or hold Shift + Arrow to nudge by 10 px.",
+      "Press Ctrl+D (or Cmd+D) to duplicate the selected vector(s) with all of their current transforms intact.",
+      "Drag the corner handles on the selected vector(s) to scale, or drag the top knob to rotate (hold Shift to snap to 15°).",
+      "Use the Arrow keys to nudge the selected vector(s) by 1 px, or hold Shift + Arrow to nudge by 10 px.",
       "Every uploaded SVG automatically gets unique internal IDs so masks and gradients from Word Vector, Grid Vector, or Card Vector never collide.",
-      "Click any layer in the sidebar list to select it, or use ↑ / ↓ to change which vector sits in front.",
-      "Press Delete or Backspace anytime to remove the currently selected vector from the canvas.",
+      "Click any layer in the sidebar list to select it, use ↑ / ↓ to change which vector sits in front, or click 👁 to toggle visibility without deleting.",
+      "Press Delete or Backspace anytime to remove the currently selected vector(s) from the canvas.",
       "Toggle '☀️ Light Grid' on the canvas stage when arranging dark vectors on a transparent background.",
-      "Hold Ctrl/Cmd or Shift while clicking vectors (or drag a box on empty canvas) to multi-select, press Ctrl+A to select all, and click Combine Selected to merge pieces into one layer.",
+      "Hold Ctrl/Cmd or Shift while clicking vectors (or drag a box on empty canvas) to multi-select, press Ctrl+A to select all, and click 'Combine Selected' to merge pieces into one layer.",
+      "Click 'Shatter Vector' to break a single multi-part SVG apart into individual movable and recolorable layers.",
+      "Use 'Color Adjustment' under the selected vector inspector to Solid Recolor, Modulate / Tint, or adjust Hue, Saturation, and Brightness with pure vector baking.",
       "Use 'Fit Canvas to Selected' (or 'Fit Canvas to All Vectors' when nothing is selected) under Canvas Size to tightly crop the canvas while keeping every layer aligned.",
+      "Use the PNG 1× / 2× / 4× selector in the header to control exported raster resolution while keeping transparent backgrounds crisp.",
       "Click the Merge Vector logo in the top-left corner to randomly shuffle its three intersecting background shapes.",
-      "Press Esc anytime to open Secret Settings with a live Theme Color picker and Reset All."
+      "Press Esc anytime to open Secret Settings with a live Theme Color picker and Reset All.",
+      "Press Ctrl+Z (or Cmd+Z) to undo changes and Ctrl+Shift+Z (or Cmd+Shift+Z / Ctrl+Y) to redo."
     ];
 
     const state = {
@@ -1725,7 +1729,7 @@
     }
 
     // =====================================================
-    // PURE VECTOR COLOR BAKING (Approach A — Zero <filter>)
+    // PURE VECTOR COLOR BAKING (Approach A: Zero <filter>)
     // =====================================================
     const COLOR_ATTR_NAMES = ["fill", "stroke", "stop-color", "flood-color", "lighting-color", "color"];
     const CSS_COLOR_PROP_RE = /\b(fill|stroke|stop-color|flood-color|lighting-color|color)\s*:\s*([^;!}]+)/gi;
@@ -2481,6 +2485,157 @@
       updateSummaryBadge();
 
       fitSvgPreviewToStage();
+      if (!_isApplyingHistory) {
+        scheduleHistoryCapture();
+      }
+    }
+
+    // =====================================================
+    // UNDO / REDO HISTORY (Ctrl+Z / Ctrl+Shift+Z)
+    // =====================================================
+    const MAX_HISTORY_STEPS = 60;
+    const _undoStack = [];
+    const _redoStack = [];
+    let _historyCurrent = null;
+    let _historyTimer = 0;
+    let _isApplyingHistory = false;
+
+    function captureHistorySnapshot() {
+      const layersCopy = state.layers.map((l) => ({
+        ...l,
+        viewBox: { ...l.viewBox }
+      }));
+      const key = JSON.stringify({
+        canvasW: state.canvasW,
+        canvasH: state.canvasH,
+        bgMode: state.bgMode,
+        bgColor: state.bgColor,
+        scaleLinked: state.scaleLinked,
+        pngScale: state.pngScale,
+        layers: layersCopy.map((l) => ({
+          id: l.id,
+          name: l.name,
+          x: l.x,
+          y: l.y,
+          scaleX: l.scaleX,
+          scaleY: l.scaleY,
+          rotation: l.rotation,
+          flipH: l.flipH,
+          flipV: l.flipV,
+          opacity: l.opacity,
+          visible: l.visible,
+          colorMode: l.colorMode,
+          recolorColor: l.recolorColor,
+          modulateColor: l.modulateColor,
+          hueShift: l.hueShift,
+          saturation: l.saturation,
+          brightness: l.brightness
+        }))
+      });
+      return {
+        key,
+        data: {
+          canvasW: state.canvasW,
+          canvasH: state.canvasH,
+          bgMode: state.bgMode,
+          bgColor: state.bgColor,
+          scaleLinked: state.scaleLinked,
+          nextLayerUid: state.nextLayerUid,
+          pngScale: state.pngScale,
+          selectedLayerIds: [...state.selectedLayerIds],
+          selectionAnchorId: state.selectionAnchorId,
+          layers: layersCopy
+        }
+      };
+    }
+
+    function applyHistorySnapshot(snap) {
+      if (!snap || !snap.data) return;
+      _isApplyingHistory = true;
+      try {
+        const d = snap.data;
+        state.canvasW = d.canvasW;
+        state.canvasH = d.canvasH;
+        state.bgMode = d.bgMode;
+        state.bgColor = d.bgColor;
+        state.scaleLinked = Boolean(d.scaleLinked);
+        state.nextLayerUid = Math.max(state.nextLayerUid, d.nextLayerUid || 1);
+        state.pngScale = d.pngScale || 2;
+        state.layers = d.layers.map((l) => ({
+          ...l,
+          viewBox: { ...l.viewBox }
+        }));
+        const validIds = new Set(state.layers.map((l) => l.id));
+        state.selectedLayerIds = new Set((d.selectedLayerIds || []).filter((id) => validIds.has(id)));
+        state.selectionAnchorId = d.selectionAnchorId && validIds.has(d.selectionAnchorId) ? d.selectionAnchorId : null;
+        pngScaleSelect.value = String(state.pngScale);
+
+        renderLayerList();
+        syncTransformInputs();
+        syncCanvasInputs();
+        updateSvg();
+      } finally {
+        _isApplyingHistory = false;
+      }
+    }
+
+    function commitHistorySnapshot() {
+      if (_isApplyingHistory || _historyCurrent === null) return;
+      const next = captureHistorySnapshot();
+      if (next.key === _historyCurrent.key) return;
+      _undoStack.push(_historyCurrent);
+      if (_undoStack.length > MAX_HISTORY_STEPS) _undoStack.shift();
+      _historyCurrent = next;
+      _redoStack.length = 0;
+    }
+
+    function scheduleHistoryCapture() {
+      if (_isApplyingHistory || _historyCurrent === null) return;
+      clearTimeout(_historyTimer);
+      _historyTimer = setTimeout(() => {
+        _historyTimer = 0;
+        commitHistorySnapshot();
+      }, 240);
+    }
+
+    function flushHistoryCapture() {
+      if (_historyTimer) {
+        clearTimeout(_historyTimer);
+        _historyTimer = 0;
+      }
+      commitHistorySnapshot();
+    }
+
+    function initHistoryBaseline() {
+      clearTimeout(_historyTimer);
+      _historyTimer = 0;
+      _undoStack.length = 0;
+      _redoStack.length = 0;
+      _historyCurrent = captureHistorySnapshot();
+    }
+
+    function undoHistory() {
+      flushPendingCommit();
+      flushHistoryCapture();
+      if (!_undoStack.length) return false;
+      const prev = _undoStack.pop();
+      _redoStack.push(_historyCurrent);
+      _historyCurrent = prev;
+      applyHistorySnapshot(prev);
+      showToast("Undo");
+      return true;
+    }
+
+    function redoHistory() {
+      flushPendingCommit();
+      flushHistoryCapture();
+      if (!_redoStack.length) return false;
+      const next = _redoStack.pop();
+      _undoStack.push(_historyCurrent);
+      _historyCurrent = next;
+      applyHistorySnapshot(next);
+      showToast("Redo");
+      return true;
     }
 
     // =====================================================
@@ -2511,7 +2666,7 @@
       syncFitCanvasBtn();
 
       if (count === 0) {
-        layerList.innerHTML = `<div class="layer-empty">No vectors yet — upload or drag &amp; drop .SVG files onto the canvas.</div>`;
+        layerList.innerHTML = `<div class="layer-empty">No vectors yet. Upload or drag &amp; drop .SVG files onto the canvas.</div>`;
         return;
       }
 
@@ -2993,7 +3148,7 @@
       ].filter(Boolean).join("\n");
 
       // Smart combined name: reuse shared shatter prefix if all pieces came from the same parent
-      const prefixes = selList.map((l) => l.name.split(/\s+[—#]\s*/)[0].trim());
+      const prefixes = selList.map((l) => l.name.split(/\s+[-#]\s*/)[0].trim());
       const sharedPrefix = prefixes.every((p) => p && p === prefixes[0]) ? prefixes[0] : "";
       const combinedName = sharedPrefix ? `${sharedPrefix} (combined)` : `Combined (${selList.length} vectors)`;
 
@@ -3423,7 +3578,7 @@
           // Clean readable part name
           const rawId = !isCompoundPathSplit ? (node.getAttribute("id") || "") : "";
           const cleanId = rawId.replace(/^(?:mv\d+_)+/, "").trim();
-          const partName = cleanId ? `${src.name} — ${cleanId}` : `${src.name} #${idx + 1}`;
+          const partName = cleanId ? `${src.name} - ${cleanId}` : `${src.name} #${idx + 1}`;
 
           const pieceLayer = createLayerFromSvgText(pieceSvg, partName, {
             x: Number(canvasX.toFixed(2)),
@@ -4367,6 +4522,23 @@
 
       if (state.secretSettingsOpen) return;
 
+      const mod = e.ctrlKey || e.metaKey;
+      const keyLower = (e.key || "").toLowerCase();
+
+      // Ctrl+Z / Cmd+Z (Undo) and Ctrl+Shift+Z / Cmd+Shift+Z / Ctrl+Y (Redo)
+      if (mod && !isTypingTarget(e.target)) {
+        if (keyLower === "z" && !e.shiftKey) {
+          e.preventDefault();
+          undoHistory();
+          return;
+        }
+        if ((keyLower === "z" && e.shiftKey) || (keyLower === "y" && !e.shiftKey && !e.metaKey)) {
+          e.preventDefault();
+          redoHistory();
+          return;
+        }
+      }
+
       // Ctrl+D / Cmd+D duplicates all selected vectors (even if a non-text button is focused)
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "d") {
         if (state.selectedLayerIds.size > 0) {
@@ -4465,7 +4637,7 @@
         showToast(`Exported ${a.download}`);
       } catch (err) {
         console.error("PNG export error:", err);
-        showToast("PNG export failed — see console for details.");
+        showToast("PNG export failed. See console for details.");
       } finally {
         downloadPngBtn.disabled = false;
         downloadPngBtn.textContent = origText;
@@ -4492,7 +4664,7 @@
         await navigator.clipboard.writeText(state.currentSvgString);
         showToast("Merged SVG code copied to clipboard!");
       } catch (_) {
-        showToast("Could not copy automatically — select from the SVG code box below.");
+        showToast("Could not copy automatically. Select from the SVG code box below.");
       }
     });
 
@@ -4744,6 +4916,7 @@
     syncCanvasInputs();
     showRandomTip();
     updateSvg();
+    initHistoryBaseline();
   </script>
 </body>
 </html>

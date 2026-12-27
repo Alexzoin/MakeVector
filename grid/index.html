@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Grid Vector — Precision SVG &amp; PNG Vector Grid Studio</title>
+  <title>Grid Vector - Precision SVG &amp; PNG Vector Grid Studio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@700&display=swap" rel="stylesheet" />
@@ -1471,7 +1471,7 @@
 <body>
   <header>
     <div class="brand">
-      <button type="button" id="brandLogoBtn" class="brand-logo-btn" aria-label="Grid Vector logo — click to shuffle logo letters and randomize grid colors" title="Click to shuffle logo letters and randomize grid colors">
+      <button type="button" id="brandLogoBtn" class="brand-logo-btn" aria-label="Grid Vector logo: click to shuffle logo letters and randomize grid colors" title="Click to shuffle logo letters and randomize grid colors">
         <svg id="brandLogoSvg" xmlns="http://www.w3.org/2000/svg" width="624" height="252" viewBox="-24 -36 624 252">
           <!-- Subtle vector grid motif behind the wordmark (9 cols × 3 rows) -->
           <g data-logo-layer="grid-bg" fill="none" stroke="#44f89b" stroke-width="4" stroke-opacity="0.45">
@@ -2147,7 +2147,7 @@
                   <button type="button" id="grabGoogleFontBtn" class="primary">Grab</button>
                 </div>
                 <div class="kit-chips" id="googleGrabbedChips" style="display: none;"></div>
-                <div class="helper-note">Click any font below to load &amp; apply immediately—no API key needed.</div>
+                <div class="helper-note">Click any font below to load &amp; apply immediately, with no API key needed.</div>
               </div>
 
               <div class="control-group">
@@ -2434,25 +2434,27 @@
     const NON_LATIN_OR_SYMBOL_FONT_RE = /\b(wingdings|webdings|symbol|marlett|mdl2|fluent icons|emoji|dings|hololens)\b/i;
 
     const APP_TIPS = [
-      "Press Esc anytime to open Secret Settings with a live Theme Color picker, Blueprint Mode, and Randomize Colors.",
-      "Use 'Square / Rect' for individual square/rectangle cell shapes with adjustable Cell Padding and Corner Radius.",
-      "Use 'Intersecting Lines' to generate a grid purely from continuous horizontal and vertical vector lines — ideal for pen plotters, laser cutters, and line art.",
+      "Press Esc anytime to open Secret Settings with a live Theme Color picker, Blueprint Mode, Randomize Colors, and Reset All.",
+      "Use 'Square / Rect' for individual square or rectangle cell shapes with adjustable Cell Padding and Corner Radius.",
+      "Use 'Intersecting Lines' to generate a grid purely from continuous horizontal and vertical vector lines, ideal for pen plotters, laser cutters, and line art.",
       "Switch Sizing Mode to 'Exact Canvas (px)' when you need a grid that hits exact pixel dimensions like 1920×1080 or Letter/A4.",
-      "Use Compact (<path>) mode for the smallest SVG file sizes — ideal for Figma, Illustrator, pen plotters, and laser cutters.",
-      "Switch to Editable Shapes in the code drawer to export every cell or horizontal/vertical line as individual SVG elements in named <g> layers.",
-      "Set Major Every to 5 and Subdivisions to 5 in Intersecting Lines mode for classic 5×5 engineering graph paper.",
+      "Use 'Compact (<path>)' mode for the smallest SVG file sizes, ideal for Figma, Illustrator, pen plotters, and laser cutters.",
+      "Switch to 'Editable Shapes' in the code drawer to export every cell or horizontal/vertical line as individual SVG elements in named <g> layers.",
+      "Set 'Major Every' to 5 and 'Subdivisions' to 5 in Intersecting Lines mode for classic 5×5 engineering graph paper.",
       "Toggle '☀️ Light Grid' on the canvas stage when designing dark ink lines on a transparent background.",
       "In Hexagonal mode, switch Label Mode to 'A1, B2' with 'Inside Cells' placement to generate instant tabletop RPG hex maps.",
-      "Polar / Radial grids use Width for radial spokes and Height for concentric rings — try adding a Center Hole Radius for radar charts!",
-      "Dot Matrix mode creates clean bullet-journal and sketching dot grids with highlighted major intersections.",
+      "Polar / Radial grids use Width for radial spokes and Height for concentric rings. Try adding a Center Hole Radius for radar charts!",
+      "Dot Matrix mode creates clean bullet-journal and sketching dot grids with highlighted major intersections and optional intersection markers.",
+      "Set Line Thickness, Dot Size, or Dot Radius to 0 px to hide primary lines or dots while preserving markers, major subdivisions, center axes, cell fills, labels, and borders.",
       "Choose 'Crosses' under Line Style on Intersecting Lines to draw minimalist engineering crosshair ticks at every intersection.",
       "Click the Grid Vector logo in the top-left corner to shuffle its letters and randomize your grid colors.",
       "Use the PNG 1× / 2× / 4× selector in the header to control exported raster resolution while keeping transparent backgrounds crisp.",
       "Unlock 'Linked' under Cell Dimensions to build rectangular non-square grids for music sequencers, calendars, or widescreen tiles.",
-      "Triangular grid lines are mathematically clipped to the outer frame — no ugly SVG clip-path artifacts in CAD tools.",
+      "Triangular grid lines are mathematically clipped to the outer frame, avoiding SVG clip-path artifacts in CAD tools.",
       "Enable 'Highlight Center Axes' to emphasize the exact midpoint X and Y axes on technical and coordinate grids.",
       "Blueprint Mode inside Secret Settings (Esc) applies classic cobalt-and-white architectural drafting aesthetics in one click.",
-      "You can type grid dimensions up to 200 × 200 directly in the Width and Height number boxes even beyond the slider's 100 range."
+      "You can type grid dimensions up to 200 × 200 directly in the Width and Height number boxes even beyond the slider's 100 range.",
+      "Press Ctrl+Z (or Cmd+Z) to undo changes and Ctrl+Shift+Z (or Cmd+Shift+Z / Ctrl+Y) to redo."
     ];
 
     const state = {
@@ -4715,7 +4717,7 @@
       const markerLayer = renderMarkersGroup(markerPoints, state.markerMode, state.markerColor, state.markerSize, compact);
       if (markerLayer) orderedGroups.push(markerLayer);
 
-      // 8b. Coordinate Pip indicators (pure vector shapes — crisp in both SVG and PNG!)
+      // 8b. Coordinate Pip indicators (pure vector shapes, crisp in both SVG and PNG!)
       if (pipBorderRects.length || pipDotRecords.length || rotatedPipGroups.length) {
         const pipParts = [];
         if (pipBorderRects.length) {
@@ -5257,6 +5259,126 @@
       }
 
       fitSvgPreviewToStage();
+      if (!_isApplyingHistory) {
+        scheduleHistoryCapture();
+      }
+    }
+
+    // =====================================================
+    // UNDO / REDO HISTORY (Ctrl+Z / Ctrl+Shift+Z)
+    // =====================================================
+    const MAX_HISTORY_STEPS = 80;
+    const GRID_HISTORY_KEYS = [
+      "cols", "rows", "squareGridLinked", "gridType",
+      "linesCornerRadius", "linesOverhang", "edgeLeft", "edgeRight", "edgeTop", "edgeBottom",
+      "waveH", "waveV", "waveIncludeEdges", "waveAmplitude", "waveCycles", "waveLineOffset", "waveDrift", "waveSeed",
+      "hexOrient", "hexGap", "polarInnerPct",
+      "sizingMode", "cellW", "cellH", "cellLinked", "canvasW", "canvasH",
+      "lineColor", "lineOpacity", "strokeWidth", "lineStyle", "dashLen", "dotRadius", "dashGap",
+      "majorEvery", "minorSub", "majorColor", "majorColorIsDefault", "majorWidth", "minorOpacity",
+      "cellFillMode", "cellFillColor", "cellFillColorIsDefault", "cellFillOpacity", "cellGap", "cellRadius",
+      "markerMode", "markerColor", "markerColorIsDefault", "markerSize", "centerAxes",
+      "labelMode", "labelColor", "labelSize", "labelPlacement",
+      "labelEdgeLeft", "labelEdgeRight", "labelEdgeTop", "labelEdgeBottom", "labelEdgePadding",
+      "labelStartZero", "pipBorder", "labelRotRand", "labelRotSeed", "labelLetterSpacing",
+      "selectedFontId", "selectedFamily", "selectedVariantIndex",
+      "padding", "outerBorder", "borderColor", "borderWidth",
+      "bgMode", "bgColor", "bgRadius",
+      "exportMode", "pngScale", "blueprintMode"
+    ];
+    const _undoStack = [];
+    const _redoStack = [];
+    let _historyCurrent = null;
+    let _historyTimer = 0;
+    let _isApplyingHistory = false;
+
+    function serializeHistoryState() {
+      const snap = {};
+      for (const k of GRID_HISTORY_KEYS) snap[k] = state[k];
+      return JSON.stringify(snap);
+    }
+
+    function applyHistorySnapshot(json) {
+      let snap;
+      try { snap = JSON.parse(json); } catch (_) { return; }
+      _isApplyingHistory = true;
+      try {
+        for (const k of GRID_HISTORY_KEYS) {
+          if (Object.prototype.hasOwnProperty.call(snap, k)) {
+            state[k] = snap[k];
+          }
+        }
+        if (state.selectedFontId && !state.fonts.some((f) => f.id === state.selectedFontId)) {
+          state.selectedFontId = null;
+          state.selectedFamily = "System UI";
+          state.selectedVariantIndex = 0;
+        }
+        syncAllInputsFromState();
+        renderFontList();
+        renderVariantSelector();
+        updateSvg();
+      } finally {
+        _isApplyingHistory = false;
+      }
+    }
+
+    function commitHistorySnapshot() {
+      if (_isApplyingHistory || _historyCurrent === null) return;
+      const next = serializeHistoryState();
+      if (next === _historyCurrent) return;
+      _undoStack.push(_historyCurrent);
+      if (_undoStack.length > MAX_HISTORY_STEPS) _undoStack.shift();
+      _historyCurrent = next;
+      _redoStack.length = 0;
+    }
+
+    function scheduleHistoryCapture() {
+      if (_isApplyingHistory || _historyCurrent === null) return;
+      clearTimeout(_historyTimer);
+      _historyTimer = setTimeout(() => {
+        _historyTimer = 0;
+        commitHistorySnapshot();
+      }, 240);
+    }
+
+    function flushHistoryCapture() {
+      if (_historyTimer) {
+        clearTimeout(_historyTimer);
+        _historyTimer = 0;
+      }
+      commitHistorySnapshot();
+    }
+
+    function initHistoryBaseline() {
+      clearTimeout(_historyTimer);
+      _historyTimer = 0;
+      _undoStack.length = 0;
+      _redoStack.length = 0;
+      _historyCurrent = serializeHistoryState();
+    }
+
+    function undoHistory() {
+      flushPendingColorCommit();
+      flushHistoryCapture();
+      if (!_undoStack.length) return false;
+      const prev = _undoStack.pop();
+      _redoStack.push(_historyCurrent);
+      _historyCurrent = prev;
+      applyHistorySnapshot(prev);
+      showToast("Undo");
+      return true;
+    }
+
+    function redoHistory() {
+      flushPendingColorCommit();
+      flushHistoryCapture();
+      if (!_redoStack.length) return false;
+      const next = _redoStack.pop();
+      _undoStack.push(_historyCurrent);
+      _historyCurrent = next;
+      applyHistorySnapshot(next);
+      showToast("Redo");
+      return true;
     }
 
     function getPngExportDimensions(width, height) {
@@ -5442,7 +5564,7 @@
         await navigator.clipboard.writeText(state.currentSvgString);
         showToast("SVG code copied to clipboard!");
       } catch (_) {
-        showToast("Could not copy automatically — select from the SVG code box below.");
+        showToast("Could not copy automatically. Select from the SVG code box below.");
       }
     });
 
@@ -6210,10 +6332,42 @@
       }
     }
 
+    const TEXT_INPUT_TYPES = new Set(["text", "number", "search", "email", "url", "tel", "password"]);
+
+    function isTypingTarget(el) {
+      if (!el) return false;
+      if (el.isContentEditable) return true;
+      const tag = el.tagName;
+      if (tag === "TEXTAREA") return true;
+      if (tag === "INPUT") {
+        const type = (el.type || "text").toLowerCase();
+        return TEXT_INPUT_TYPES.has(type);
+      }
+      return false;
+    }
+
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
         e.preventDefault();
         setSecretSettingsOpen(!state.secretSettingsOpen);
+        return;
+      }
+
+      if (state.secretSettingsOpen) return;
+
+      const mod = e.ctrlKey || e.metaKey;
+      const keyLower = (e.key || "").toLowerCase();
+      if (mod && !isTypingTarget(e.target)) {
+        if (keyLower === "z" && !e.shiftKey) {
+          e.preventDefault();
+          undoHistory();
+          return;
+        }
+        if ((keyLower === "z" && e.shiftKey) || (keyLower === "y" && !e.shiftKey && !e.metaKey)) {
+          e.preventDefault();
+          redoHistory();
+          return;
+        }
       }
     });
 
@@ -6270,7 +6424,7 @@
       state.blueprintMode = blueprintModeInput.checked;
       if (state.blueprintMode) {
         applyBlueprintModeRules({ render: true });
-        showToast("Blueprint Mode ON — architectural cobalt & white drafting style.");
+        showToast("Blueprint Mode ON: architectural cobalt & white drafting style.");
       } else {
         showToast("Blueprint Mode OFF.");
       }
@@ -6821,7 +6975,7 @@
       }
     }
 
-    // ===== Google Fonts (Fontsource Public API — no API key needed) =====
+    // ===== Google Fonts (Fontsource Public API, no API key needed) =====
     function extractGoogleFontQuery(raw) {
       const str = String(raw || "").trim();
       if (!str) return "";
@@ -7143,7 +7297,7 @@
         const more = document.createElement("div");
         more.className = "empty-state";
         more.style.padding = "6px 10px";
-        more.textContent = `Showing first ${MAX_RENDER} of ${matches.length.toLocaleString()} — type to narrow down.`;
+        more.textContent = `Showing first ${MAX_RENDER} of ${matches.length.toLocaleString()}. Type to narrow down.`;
         fragment.appendChild(more);
       }
       googleFontListBox.appendChild(fragment);
@@ -7619,6 +7773,7 @@
     syncAllInputsFromState();
     showRandomTip();
     updateSvg();
+    initHistoryBaseline();
     restoreSavedFonts();
   </script>
 </body>
